@@ -34,6 +34,111 @@
     ctx.closePath();
   }
 
+  function shadeHex(hex, percent) {
+    const clean = String(hex || '#3b82f6').replace('#', '');
+    const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+    const r = Math.min(255, Math.max(0, ((num >> 16) & 255) + Math.round(2.55 * percent)));
+    const g = Math.min(255, Math.max(0, ((num >> 8) & 255) + Math.round(2.55 * percent)));
+    const b = Math.min(255, Math.max(0, (num & 255) + Math.round(2.55 * percent)));
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  const TECH_STACK_CATALOG = {
+    client: [
+      { id: 'web_browser', name: 'Web Browser (Next/Nuxt)', short: 'Web Browser', shape: 'laptop', capacity: 25000, accent: '#2563eb', analogy: 'Pengguna membuka web dari laptop/desktop' },
+      { id: 'mobile_app', name: 'Mobile App (iOS/Android)', short: 'Mobile App', shape: 'smartphone', capacity: 30000, accent: '#0ea5e9', analogy: 'Pengguna mengakses lewat aplikasi HP di jaringan 4G/5G' },
+      { id: 'iot_fleet', name: 'IoT Sensor Fleet', short: 'IoT Fleet', shape: 'iot_hub', capacity: 50000, accent: '#10b981', analogy: 'Ribuan perangkat sensor mengirim telemetri otomatis' }
+    ],
+    edge: [
+      { id: 'cloudflare_waf', name: 'Cloudflare WAF + Edge', short: 'Cloudflare WAF', shape: 'shield_gate', capacity: 12000, accent: '#f97316', analogy: 'Gerbang keamanan global & rate limit di tepi internet' },
+      { id: 'nginx_proxy', name: 'Nginx Reverse Proxy', short: 'Nginx Proxy', shape: 'router_box', capacity: 8500, accent: '#059669', analogy: 'Pengatur antrean & proxy ringan berkecepatan tinggi' },
+      { id: 'kong_gateway', name: 'API Gateway (Kong/Envoy)', short: 'Kong Gateway', shape: 'hex_gateway', capacity: 9500, accent: '#6366f1', analogy: 'Pintu masuk terpusat untuk auth, routing & circuit breaker' }
+    ],
+    compute: [
+      { id: 'go_http', name: 'Go (net/http)', short: 'Go HTTP', shape: 'server_compact', capacity: 9000, accent: '#06b6d4', analogy: 'Server goroutine ringan dengan throughput tinggi' },
+      { id: 'rust_axum', name: 'Rust (Actix / Axum)', short: 'Rust Axum', shape: 'server_blade', capacity: 12000, accent: '#ea580c', analogy: 'Server native super cepat tanpa jeda Garbage Collector' },
+      { id: 'node_express', name: 'Node.js (Express/Fastify)', short: 'Node.js', shape: 'server_rack', capacity: 4800, accent: '#16a34a', analogy: 'Event-loop non-blocking ideal untuk I/O & real-time' },
+      { id: 'java_spring', name: 'Java Spring Boot', short: 'Spring Boot', shape: 'server_enterprise', capacity: 6800, accent: '#d97706', analogy: 'Server enterprise multi-thread matang untuk skala besar' },
+      { id: 'php_laravel', name: 'PHP Laravel', short: 'PHP Laravel', shape: 'server_rack', capacity: 3200, accent: '#e11d48', analogy: 'Framework fullstack produktif, butuh cache/queue saat spike' }
+    ],
+    cache_queue: [
+      { id: 'redis', name: 'Redis (In-Memory)', short: 'Redis', shape: 'memory_chip', capacity: 15000, accent: '#dc2626', analogy: 'Memori RAM super cepat untuk cache & atomic lock' },
+      { id: 'memcached', name: 'Memcached', short: 'Memcached', shape: 'ram_stick', capacity: 14000, accent: '#0284c7', analogy: 'Cache key-value multi-thread sederhana & ringan' },
+      { id: 'kafka', name: 'Apache Kafka', short: 'Kafka', shape: 'pipeline', capacity: 12000, accent: '#7c3aed', analogy: 'Pipa conveyor event berkapasitas masif' },
+      { id: 'rabbitmq', name: 'RabbitMQ', short: 'RabbitMQ', shape: 'exchange_box', capacity: 6500, accent: '#f97316', analogy: 'Kantor pos pintar untuk routing pesan antar-worker' }
+    ],
+    storage: [
+      { id: 'postgres', name: 'PostgreSQL (ACID)', short: 'PostgreSQL', shape: 'cylinder_db', capacity: 1800, accent: '#2563eb', analogy: 'Database relasional ACID kokoh untuk transaksi presisi' },
+      { id: 'mysql', name: 'MySQL / InnoDB', short: 'MySQL', shape: 'cylinder_db', capacity: 1600, accent: '#0d9488', analogy: 'Database relasional populer untuk aplikasi web' },
+      { id: 'mongodb', name: 'MongoDB (Document)', short: 'MongoDB', shape: 'hex_vault', capacity: 3800, accent: '#16a34a', analogy: 'Penyimpanan dokumen JSON fleksibel untuk baca/tulis cepat' },
+      { id: 'cassandra', name: 'Cassandra / ScyllaDB (LSM)', short: 'Cassandra', shape: 'cluster_rings', capacity: 9500, accent: '#0284c7', analogy: 'Klaster 3 node terdistribusi untuk tulis masif tanpa henti' },
+      { id: 'sqlite_wal', name: 'SQLite (WAL Local)', short: 'SQLite WAL', shape: 'disk_cube', capacity: 1200, accent: '#475569', analogy: 'Database 1 file lokal ultra-ringkas tanpa loncatan jaringan' }
+    ]
+  };
+
+  const ROLE_TO_STACK_GROUP = {
+    traffic_source: 'client',
+    rate_limiter: 'edge',
+    circuit_breaker: 'edge',
+    stateless_compute: 'compute',
+    external_api: 'compute',
+    fallback_service: 'compute',
+    memory_lock: 'cache_queue',
+    load_leveler: 'cache_queue',
+    coalescer: 'cache_queue',
+    acid_storage: 'storage'
+  };
+
+  const STACK_GROUP_META = {
+    client: { label: 'Client / Sumber Trafik' },
+    edge: { label: 'Edge / Gateway / Proteksi' },
+    compute: { label: 'Compute / Server Aplikasi' },
+    cache_queue: { label: 'Cache & Message Queue' },
+    storage: { label: 'Database / Storage' }
+  };
+
+  const SHAPE_LABELS = {
+    laptop: 'Laptop 3D',
+    smartphone: 'Smartphone 3D',
+    iot_hub: 'IoT Sensor Hub',
+    shield_gate: 'Shield Gate',
+    router_box: 'Router Box',
+    hex_gateway: 'Hex Gateway',
+    server_compact: 'Compact Twin',
+    server_blade: 'Finned Blade',
+    server_rack: 'Server Rack',
+    server_enterprise: '5-Bay Tower',
+    memory_chip: 'Silicon Chip',
+    ram_stick: 'DIMM RAM',
+    pipeline: 'Conveyor Pipe',
+    exchange_box: 'Exchange Cube',
+    cylinder_db: 'Cylinder DB',
+    hex_vault: 'Hex Vault',
+    cluster_rings: '3-Node Cluster',
+    disk_cube: 'Disk Cube',
+    fallback_node: 'Fallback Node'
+  };
+
+  function getStackGroupForRole(role) {
+    return ROLE_TO_STACK_GROUP[role] || 'compute';
+  }
+
+  function getDefaultShapeForRole(role) {
+    switch (role) {
+      case 'traffic_source': return 'laptop';
+      case 'stateless_compute':
+      case 'external_api': return 'server_rack';
+      case 'acid_storage': return 'cylinder_db';
+      case 'memory_lock': return 'memory_chip';
+      case 'rate_limiter':
+      case 'circuit_breaker': return 'shield_gate';
+      case 'load_leveler':
+      case 'coalescer': return 'pipeline';
+      case 'fallback_service': return 'fallback_node';
+      default: return 'server_rack';
+    }
+  }
+
   const SCENARIOS = {
     flash_sale: {
       id: 'flash_sale',
@@ -524,6 +629,8 @@
       this.lostEventsCount = 0;
       this.rejectedCount = 0;
       this.hoveredNodeId = null;
+      this.selectedNodeId = null;
+      this.customNodeOverrides = new Map();
 
       this.rafId = null;
       this.lastTime = performance.now();
@@ -624,6 +731,12 @@
             <div class="sim-node-inspector" id="simInspector" hidden></div>
           </div>
 
+          <!-- Interactive Mix & Match Tech Stack Mixer -->
+          <div class="sim-mixer-panel" id="simMixerPanel">
+            <div class="sim-mixer-bar" id="simMixerBar" aria-label="Pilih node untuk mengganti tech stack"></div>
+            <div class="sim-swap-tray" id="simSwapTray" hidden></div>
+          </div>
+
           <!-- Compact Visual Asset Legend -->
           <div class="sim-asset-legend" aria-label="Legenda Bentuk Aset 3D" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:7px 12px;margin:-6px 0 12px;border-radius:8px;background:var(--color-surface-soft);border:1px solid var(--color-border-subtle);font-size:11px;font-weight:600;color:var(--color-ink-muted, var(--color-muted));">
             <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="10" height="7" rx="1.2" fill="#0ea5e9" stroke="#0284c7" stroke-width="1"/><path d="M1.5 11.5h13l-1 2h-11l-1-2z" fill="#64748b"/></svg><span><strong style="color:var(--color-ink, inherit);">Laptop</strong> = Client/User</span></span>
@@ -669,10 +782,29 @@
       this.updateHeaderControls();
     }
 
+    getOverrideKey(nodeId) {
+      return `${this.scenarioId}:${this.archMode}:${nodeId}`;
+    }
+
     resetSimulationState() {
       const topology = this.getCurrentTopology();
       this.nodeStates.clear();
-      topology.nodes.forEach(node => {
+      topology.nodes.forEach(baseNode => {
+        const override = this.customNodeOverrides.get(this.getOverrideKey(baseNode.id));
+        const node = override
+          ? {
+              ...baseNode,
+              baseLabel: baseNode.label,
+              label: override.short,
+              capacity: override.capacity,
+              customShape: override.shape,
+              customAccent: override.accent,
+              stackId: override.id,
+              stackName: override.name,
+              stackAnalogy: override.analogy
+            }
+          : { ...baseNode, baseLabel: baseNode.label };
+
         this.nodeStates.set(node.id, {
           node,
           incomingRps: 0,
@@ -681,9 +813,14 @@
           queueDepth: 0,
           status: 'NORMAL',
           pulsePhase: 0,
-          screenPos: { x: 0, y: 0 }
+          screenPos: { x: 0, y: 0 },
+          centerPos: { x: 0, y: 0 }
         });
       });
+
+      if (this.selectedNodeId && !this.nodeStates.has(this.selectedNodeId)) {
+        this.selectedNodeId = null;
+      }
 
       this.packets = [];
       this.lostEventsCount = 0;
@@ -694,6 +831,143 @@
       this.taxDegraded = true;
       this.networkGlitch = true;
       this.gcPauseActive = true;
+      this.renderMixerUI();
+    }
+
+    applyStackToNode(nodeId, stackId) {
+      const st = this.nodeStates.get(nodeId);
+      if (!st) return;
+      const group = getStackGroupForRole(st.node.role);
+      const list = TECH_STACK_CATALOG[group] || [];
+      const stack = list.find(item => item.id === stackId);
+      if (!stack) return;
+
+      this.customNodeOverrides.set(this.getOverrideKey(nodeId), stack);
+      st.node.label = stack.short;
+      st.node.capacity = stack.capacity;
+      st.node.customShape = stack.shape;
+      st.node.customAccent = stack.accent;
+      st.node.stackId = stack.id;
+      st.node.stackName = stack.name;
+      st.node.stackAnalogy = stack.analogy;
+      st.effectiveCap = stack.capacity;
+      st.loadRatio = stack.capacity > 0 ? st.incomingRps / stack.capacity : 0;
+      if (st.loadRatio <= 1.0) st.queueDepth = Math.min(st.queueDepth, 2);
+
+      this.renderMixerUI();
+      this.updateInspector();
+    }
+
+    resetStackOverrides() {
+      const prefix = `${this.scenarioId}:${this.archMode}:`;
+      for (const key of Array.from(this.customNodeOverrides.keys())) {
+        if (key.startsWith(prefix)) this.customNodeOverrides.delete(key);
+      }
+      const topology = this.getCurrentTopology();
+      topology.nodes.forEach(baseNode => {
+        const st = this.nodeStates.get(baseNode.id);
+        if (!st) return;
+        st.node = { ...baseNode, baseLabel: baseNode.label };
+        st.effectiveCap = baseNode.capacity;
+        st.loadRatio = baseNode.capacity > 0 ? st.incomingRps / baseNode.capacity : 0;
+      });
+      this.renderMixerUI();
+      this.updateInspector();
+    }
+
+    findNodeAtCanvasPoint(mx, my) {
+      let closest = null;
+      let minDist = 48;
+      for (const [id, st] of this.nodeStates.entries()) {
+        const dTop = Math.hypot(mx - st.screenPos.x, my - (st.screenPos.y - 14));
+        const dMid = st.centerPos ? Math.hypot(mx - st.centerPos.x, my - st.centerPos.y) : Infinity;
+        const d = Math.min(dTop, dMid);
+        if (d < minDist) {
+          minDist = d;
+          closest = id;
+        }
+      }
+      return closest;
+    }
+
+    renderMixerUI() {
+      const barEl = this.mountEl.querySelector('#simMixerBar');
+      const trayEl = this.mountEl.querySelector('#simSwapTray');
+      if (!barEl || !trayEl) return;
+
+      const topo = this.getCurrentTopology();
+      const prefix = `${this.scenarioId}:${this.archMode}:`;
+      let hasCustom = false;
+      for (const key of this.customNodeOverrides.keys()) {
+        if (key.startsWith(prefix)) { hasCustom = true; break; }
+      }
+
+      const pillsHtml = topo.nodes.map(baseNode => {
+        const st = this.nodeStates.get(baseNode.id);
+        const node = st ? st.node : baseNode;
+        const isSelected = this.selectedNodeId === baseNode.id;
+        const isSwapped = Boolean(node.stackId);
+        const dotColor = node.customAccent || '#2563eb';
+        const rolePrefix = node.baseLabel || baseNode.label;
+        const display = isSwapped ? `${rolePrefix.split(' ')[0]}: ${node.label}` : node.label;
+        return `
+          <button type="button" class="sim-mixer-node-btn ${isSelected ? 'is-selected' : ''} ${isSwapped ? 'is-swapped' : ''}" data-sim-mixer-node="${baseNode.id}" title="Klik untuk ganti tech stack ${rolePrefix}">
+            <span class="sim-mixer-dot" style="background:${dotColor};"></span>
+            <span>${display}</span>
+          </button>
+        `;
+      }).join('');
+
+      barEl.innerHTML = `
+        <span class="sim-mixer-label">Mix &amp; Match Stack:</span>
+        <div class="sim-mixer-pills">${pillsHtml}</div>
+        ${hasCustom ? '<button type="button" class="sim-mixer-reset-btn" id="simMixerResetBtn">↺ Reset Default</button>' : '<span class="sim-mixer-hint">Klik objek 3D atau node untuk swap stack</span>'}
+      `;
+
+      if (!this.selectedNodeId || !this.nodeStates.has(this.selectedNodeId)) {
+        trayEl.hidden = true;
+        trayEl.innerHTML = '';
+        return;
+      }
+
+      const st = this.nodeStates.get(this.selectedNodeId);
+      const group = getStackGroupForRole(st.node.role);
+      const groupMeta = STACK_GROUP_META[group] || { label: 'Tech Stack' };
+      const options = TECH_STACK_CATALOG[group] || [];
+      const activeShape = st.node.customShape || getDefaultShapeForRole(st.node.role);
+      const capText = st.node.capacity >= 1000 ? `${(st.node.capacity / 1000).toFixed(1)}k RPS` : `${st.node.capacity} RPS`;
+
+      const chipsHtml = options.map(opt => {
+        const isActive = st.node.stackId === opt.id;
+        const optCap = opt.capacity >= 1000 ? `${(opt.capacity / 1000).toFixed(1)}k RPS` : `${opt.capacity} RPS`;
+        const shapeTag = SHAPE_LABELS[opt.shape] || opt.shape;
+        return `
+          <button type="button" class="sim-stack-chip ${isActive ? 'active' : ''}" data-sim-stack-id="${opt.id}" data-sim-target-node="${st.node.id}" title="${opt.analogy}">
+            <span class="sim-stack-chip-top">
+              <i class="sim-stack-dot" style="background:${opt.accent};"></i>
+              <strong>${opt.name}</strong>
+            </span>
+            <span class="sim-stack-chip-meta">
+              <span>${optCap}</span>
+              <span class="sim-stack-shape-tag">${shapeTag}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      trayEl.hidden = false;
+      trayEl.innerHTML = `
+        <div class="sim-swap-tray-head">
+          <div class="sim-swap-tray-title">
+            <span class="sim-swap-badge">${groupMeta.label}</span>
+            <strong>${st.node.baseLabel || st.node.label}</strong>
+            <span class="sim-swap-current">Aktif: <b>${st.node.stackName || st.node.label}</b> (${capText} &middot; ${SHAPE_LABELS[activeShape] || activeShape})</span>
+          </div>
+          <button type="button" class="sim-swap-close" id="simSwapCloseBtn" aria-label="Tutup panel ganti stack">&times;</button>
+        </div>
+        ${st.node.stackAnalogy ? `<p class="sim-swap-analogy">${st.node.stackAnalogy}</p>` : ''}
+        <div class="sim-stack-chips">${chipsHtml}</div>
+      `;
     }
 
     bindEvents() {
@@ -726,6 +1000,39 @@
 
         if (e.target.id === 'simTriggerActionBtn') {
           this.triggerScenarioAction();
+          return;
+        }
+
+        const mixerNodeBtn = e.target.closest('[data-sim-mixer-node]');
+        if (mixerNodeBtn) {
+          const id = mixerNodeBtn.dataset.simMixerNode;
+          this.selectedNodeId = this.selectedNodeId === id ? null : id;
+          this.renderMixerUI();
+          return;
+        }
+
+        const stackChip = e.target.closest('[data-sim-stack-id]');
+        if (stackChip) {
+          this.applyStackToNode(stackChip.dataset.simTargetNode, stackChip.dataset.simStackId);
+          return;
+        }
+
+        if (e.target.id === 'simMixerResetBtn') {
+          this.resetStackOverrides();
+          return;
+        }
+
+        if (e.target.id === 'simSwapCloseBtn') {
+          this.selectedNodeId = null;
+          this.renderMixerUI();
+          return;
+        }
+
+        if (e.target === this.canvas) {
+          const rect = this.canvas.getBoundingClientRect();
+          const hit = this.findNodeAtCanvasPoint(e.clientX - rect.left, e.clientY - rect.top);
+          this.selectedNodeId = hit === this.selectedNodeId ? null : hit;
+          this.renderMixerUI();
         }
       });
 
@@ -743,18 +1050,8 @@
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
 
-        let closest = null;
-        let minDist = 42;
-        for (const [id, st] of this.nodeStates.entries()) {
-          const dx = mx - st.screenPos.x;
-          const dy = my - (st.screenPos.y - 16);
-          const d = Math.hypot(dx, dy);
-          if (d < minDist) {
-            minDist = d;
-            closest = id;
-          }
-        }
-        this.hoveredNodeId = closest;
+        this.hoveredNodeId = this.findNodeAtCanvasPoint(mx, my);
+        this.canvas.style.cursor = this.hoveredNodeId ? 'pointer' : 'default';
         this.updateInspector();
       });
 
@@ -1326,11 +1623,15 @@
       if (!st) return;
       box.hidden = false;
       const loadPct = Math.round(st.loadRatio * 100);
+      const shapeKey = st.node.customShape || getDefaultShapeForRole(st.node.role);
+      const shapeName = SHAPE_LABELS[shapeKey] || this.getRoleFriendlyName(st.node.role);
       box.innerHTML = `
-        <strong>${st.node.label}</strong>
-        <span>Aset: ${this.getRoleFriendlyName(st.node.role)}</span>
+        <strong>${st.node.stackName || st.node.label}</strong>
+        <span>Bentuk 3D: ${shapeName}</span>
         <span>Kapasitas: ${st.effectiveCap.toLocaleString('id-ID')} RPS</span>
         <span>Beban: <b style="color:${loadPct > 100 ? '#fb7185' : (loadPct > 80 ? '#f59e0b' : '#10b981')}">${loadPct}%</b></span>
+        ${st.node.stackAnalogy ? `<span style="opacity:0.85;font-size:10px;">${st.node.stackAnalogy}</span>` : ''}
+        <span style="color:#38bdf8;font-size:10px;font-weight:700;">Klik untuk ganti tech stack</span>
       `;
     }
 
@@ -2191,6 +2492,550 @@
       ctx.restore();
     }
 
+    // Pulsing Cobalt selection halo under active 3D node
+    drawSelectionHalo(wx, wz) {
+      const ctx = this.ctx;
+      const c = this.isoProject(wx, 0.02, wz);
+      const pulse = 0.5 + 0.5 * Math.sin(this.animTime * 5.2);
+      const rx = (1.18 + pulse * 0.14) * c.scale * 1.15;
+      const ry = rx * 0.5;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(c.x, c.y, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(37, 99, 235, ${0.14 + pulse * 0.10})`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(56, 189, 248, ${0.72 + pulse * 0.28})`;
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.ellipse(c.x, c.y, rx * 0.78, ry * 0.78, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(37, 99, 235, 0.55)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Shared 3D Isometric Hexagonal Prism helper (for hex_gateway & hex_vault)
+    drawIsoHexPrism(wx, wy, wz, radius, height, colors) {
+      const ctx = this.ctx;
+      const topPts = [];
+      const botPts = [];
+      for (let i = 0; i < 6; i++) {
+        const ang = (Math.PI / 3) * i + Math.PI / 6;
+        const vx = wx + Math.cos(ang) * radius;
+        const vz = wz + Math.sin(ang) * radius;
+        topPts.push(this.isoProject(vx, wy + height, vz));
+        botPts.push(this.isoProject(vx, wy, vz));
+      }
+
+      ctx.save();
+      ctx.lineJoin = 'round';
+      // Draw front-facing side quads (indices where midpoint is toward camera)
+      const faces = [
+        { a: 0, b: 1, col: colors.left },
+        { a: 1, b: 2, col: colors.left },
+        { a: 2, b: 3, col: colors.right },
+        { a: 5, b: 0, col: colors.right }
+      ];
+      for (const f of faces) {
+        ctx.fillStyle = f.col;
+        ctx.beginPath();
+        ctx.moveTo(topPts[f.a].x, topPts[f.a].y);
+        ctx.lineTo(topPts[f.b].x, topPts[f.b].y);
+        ctx.lineTo(botPts[f.b].x, botPts[f.b].y);
+        ctx.lineTo(botPts[f.a].x, botPts[f.a].y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = colors.stroke;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Top hexagon face
+      ctx.fillStyle = colors.top;
+      ctx.beginPath();
+      topPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = colors.stroke;
+      ctx.lineWidth = 1.15;
+      ctx.stroke();
+      ctx.restore();
+
+      return topPts;
+    }
+
+    // 7. smartphone: Sleek angled 3D mobile phone with screen cards & home indicator
+    drawSmartphone(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 0.78, 0.72);
+
+      // Compact stand dock
+      this.drawIsoBox(wx, wy, wz + 0.04, 0.72, 0.10, 0.56, {
+        top: '#475569', left: '#0f172a', right: '#1e293b', stroke: colors.stroke
+      });
+
+      const xL = wx - 0.36, xR = wx + 0.38;
+      const yBot = wy + 0.10, yTop = wy + 1.48;
+      const zBot = wz + 0.04, zTop = wz - 0.22;
+      const thick = 0.10;
+
+      const fTL = this.isoProject(xL, yTop, zTop);
+      const fTR = this.isoProject(xR, yTop, zTop);
+      const fBR = this.isoProject(xR, yBot, zBot);
+      const fBL = this.isoProject(xL, yBot, zBot);
+      const bTL = this.isoProject(xL, yTop, zTop - thick);
+      const bTR = this.isoProject(xR, yTop, zTop - thick);
+      const bBR = this.isoProject(xR, yBot, zBot - thick);
+
+      ctx.save();
+      ctx.lineJoin = 'round';
+      // Phone body bevels
+      ctx.fillStyle = colors.top;
+      ctx.strokeStyle = colors.stroke;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(bTL.x, bTL.y); ctx.lineTo(bTR.x, bTR.y); ctx.lineTo(fTR.x, fTR.y); ctx.lineTo(fTL.x, fTL.y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = colors.right;
+      ctx.beginPath();
+      ctx.moveTo(fTR.x, fTR.y); ctx.lineTo(bTR.x, bTR.y); ctx.lineTo(bBR.x, bBR.y); ctx.lineTo(fBR.x, fBR.y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Front glass bezel
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(fTL.x, fTL.y); ctx.lineTo(fTR.x, fTR.y); ctx.lineTo(fBR.x, fBR.y); ctx.lineTo(fBL.x, fBL.y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      const lerp2D = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      const bilerp = (u, v) => lerp2D(lerp2D(fTL, fTR, u), lerp2D(fBL, fBR, u), v);
+
+      // Screen display
+      const sTL = bilerp(0.08, 0.06), sTR = bilerp(0.92, 0.06), sBR = bilerp(0.92, 0.93), sBL = bilerp(0.08, 0.93);
+      const scrGrad = ctx.createLinearGradient(sTL.x, sTL.y, sBR.x, sBR.y);
+      scrGrad.addColorStop(0, colors.top);
+      scrGrad.addColorStop(0.5, '#0c4a6e');
+      scrGrad.addColorStop(1, '#082f49');
+      ctx.fillStyle = scrGrad;
+      ctx.beginPath();
+      ctx.moveTo(sTL.x, sTL.y); ctx.lineTo(sTR.x, sTR.y); ctx.lineTo(sBR.x, sBR.y); ctx.lineTo(sBL.x, sBL.y);
+      ctx.closePath(); ctx.fill();
+
+      // Dynamic Island / notch pill
+      const n1 = bilerp(0.36, 0.11), n2 = bilerp(0.64, 0.11);
+      ctx.strokeStyle = '#020617';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(n1.x, n1.y); ctx.lineTo(n2.x, n2.y); ctx.stroke();
+
+      // Two crisp app UI cards on phone screen
+      for (const [v1, v2, fill] of [[0.22, 0.48, 'rgba(224,242,254,0.85)'], [0.55, 0.78, 'rgba(125,211,252,0.65)']]) {
+        const c1 = bilerp(0.16, v1), c2 = bilerp(0.84, v1), c3 = bilerp(0.84, v2), c4 = bilerp(0.16, v2);
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y);
+        ctx.closePath(); ctx.fill();
+      }
+
+      // Home indicator bar
+      const h1 = bilerp(0.32, 0.88), h2 = bilerp(0.68, 0.88);
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(h1.x, h1.y); ctx.lineTo(h2.x, h2.y); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 8. iot_hub: Compact isometric sensor cube with antenna + animated concentric radio waves
+    drawIotHub(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 0.86, 0.86);
+
+      // Sensor cube chassis
+      this.drawIsoBox(wx, wy, wz, 1.04, 0.72, 1.04, colors);
+      this.drawIsoBox(wx, wy + 0.72, wz, 0.74, 0.14, 0.74, {
+        top: '#1e293b', left: '#0f172a', right: '#091124', stroke: colors.stroke
+      });
+
+      ctx.save();
+      // Vertical antenna mast
+      const antBase = this.isoProject(wx, wy + 0.86, wz);
+      const antTip = this.isoProject(wx, wy + 1.56, wz);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(antBase.x, antBase.y); ctx.lineTo(antTip.x, antTip.y); ctx.stroke();
+
+      // Glowing transmitter orb
+      ctx.fillStyle = colors.led;
+      ctx.shadowColor = colors.led;
+      ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(antTip.x, antTip.y, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Animated concentric radio waves expanding from antenna tip
+      for (let i = 0; i < 3; i++) {
+        const prog = (this.animTime * 0.9 + i * 0.33) % 1;
+        const rad = 6 + prog * 22;
+        ctx.strokeStyle = colors.top;
+        ctx.globalAlpha = (1 - prog) * 0.85;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(antTip.x, antTip.y, rad, rad * 0.55, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Front telemetry LEDs
+      for (let i = 0; i < 3; i++) {
+        const led = this.isoProject(wx - 0.24 + i * 0.24, wy + 0.36, wz + 0.53);
+        const on = Math.sin(this.animTime * 6 + i * 2.1) > -0.2;
+        ctx.fillStyle = on ? colors.led : 'rgba(255,255,255,0.28)';
+        ctx.beginPath(); ctx.arc(led.x, led.y, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 9. router_box: Low-profile network router chassis with front port LEDs & dual antennas
+    drawRouterBox(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 1.12, 0.88);
+
+      // Dual rear antennas
+      ctx.save();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      for (const xOff of [-0.46, 0.46]) {
+        const a1 = this.isoProject(wx + xOff, wy + 0.38, wz - 0.38);
+        const a2 = this.isoProject(wx + xOff * 1.18, wy + 1.28, wz - 0.48);
+        ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(a2.x, a2.y); ctx.stroke();
+        ctx.fillStyle = colors.top;
+        ctx.beginPath(); ctx.arc(a2.x, a2.y, 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      // Main router chassis
+      this.drawIsoBox(wx, wy, wz, 1.48, 0.44, 0.96, colors);
+
+      // Dark front panel + 4 blinking Ethernet port LEDs
+      ctx.save();
+      const fp1 = this.isoProject(wx - 0.62, wy + 0.32, wz + 0.49);
+      const fp2 = this.isoProject(wx + 0.62, wy + 0.32, wz + 0.49);
+      const fp3 = this.isoProject(wx + 0.62, wy + 0.12, wz + 0.49);
+      const fp4 = this.isoProject(wx - 0.62, wy + 0.12, wz + 0.49);
+      ctx.fillStyle = 'rgba(9, 17, 36, 0.84)';
+      ctx.beginPath();
+      ctx.moveTo(fp1.x, fp1.y); ctx.lineTo(fp2.x, fp2.y); ctx.lineTo(fp3.x, fp3.y); ctx.lineTo(fp4.x, fp4.y);
+      ctx.closePath(); ctx.fill();
+
+      for (let i = 0; i < 4; i++) {
+        const p = this.isoProject(wx - 0.42 + i * 0.28, wy + 0.22, wz + 0.50);
+        const blink = Math.sin(this.animTime * 9 + i * 1.7) > -0.3;
+        ctx.fillStyle = blink ? colors.led : 'rgba(255,255,255,0.22)';
+        ctx.shadowColor = colors.led;
+        ctx.shadowBlur = blink ? 6 : 0;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+
+      // Top routing arrows emblem
+      const tc = this.isoProject(wx, wy + 0.45, wz);
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(tc.x - 10, tc.y); ctx.lineTo(tc.x + 10, tc.y);
+      ctx.moveTo(tc.x + 5, tc.y - 3.5); ctx.lineTo(tc.x + 10, tc.y); ctx.lineTo(tc.x + 5, tc.y + 3.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 10. hex_gateway: Isometric 3D hexagonal prism with glowing top ring
+    drawHexGateway(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 1.05, 1.05);
+      this.drawIsoHexPrism(wx, wy, wz, 0.84, 1.18, colors);
+
+      const topC = this.isoProject(wx, wy + 1.20, wz);
+      const pulse = 0.75 + 0.25 * Math.sin(this.animTime * 5);
+      ctx.save();
+      ctx.strokeStyle = colors.led;
+      ctx.shadowColor = colors.led;
+      ctx.shadowBlur = 10;
+      ctx.lineWidth = 2.4;
+      ctx.globalAlpha = pulse;
+      ctx.beginPath();
+      ctx.ellipse(topC.x, topC.y, 16, 8.5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.ellipse(topC.x, topC.y, 8, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 11. server_compact: Slim twin-unit microservice server (Go net/http)
+    drawServerCompact(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 0.96, 0.90);
+
+      this.drawIsoBox(wx, wy, wz, 1.24, 0.42, 1.04, colors);
+      this.drawIsoBox(wx, wy + 0.50, wz, 1.24, 0.42, 1.04, colors);
+
+      ctx.save();
+      for (const yMid of [wy + 0.21, wy + 0.71]) {
+        const s1 = this.isoProject(wx - 0.46, yMid, wz + 0.53);
+        const s2 = this.isoProject(wx + 0.22, yMid, wz + 0.53);
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.lineTo(s2.x, s2.y); ctx.stroke();
+
+        const led = this.isoProject(wx + 0.42, yMid, wz + 0.54);
+        ctx.fillStyle = colors.led;
+        ctx.shadowColor = colors.led;
+        ctx.shadowBlur = 6;
+        ctx.beginPath(); ctx.arc(led.x, led.y, 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 12. server_blade: Sharp carbon-accented finned vertical blade (Rust Actix/Axum)
+    drawServerBlade(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 0.92, 0.92);
+
+      const carbon = { top: '#334155', left: '#0f172a', right: '#1e293b', stroke: colors.stroke };
+      this.drawIsoBox(wx, wy, wz, 1.12, 0.14, 1.12, carbon);
+      // Three thin vertical cooling blade fins with glowing gaps
+      for (let i = -1; i <= 1; i++) {
+        this.drawIsoBox(wx + i * 0.34, wy + 0.14, wz, 0.22, 1.38, 1.04, i === 0 ? colors : carbon);
+      }
+      // Top glowing accent spine
+      ctx.save();
+      const sp1 = this.isoProject(wx, wy + 1.54, wz - 0.46);
+      const sp2 = this.isoProject(wx, wy + 1.54, wz + 0.46);
+      ctx.strokeStyle = colors.top;
+      ctx.shadowColor = colors.top;
+      ctx.shadowBlur = 9;
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(sp1.x, sp1.y); ctx.lineTo(sp2.x, sp2.y); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 13. server_enterprise: Tall 5-bay enterprise monolith tower (Java Spring Boot)
+    drawServerEnterprise(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 1.04, 1.04);
+
+      const dark = { top: '#334155', left: '#0f172a', right: '#1e293b', stroke: colors.stroke };
+      this.drawIsoBox(wx, wy, wz, 1.34, 0.14, 1.34, dark);
+      this.drawIsoBox(wx, wy + 0.14, wz, 1.26, 1.98, 1.26, colors);
+      this.drawIsoBox(wx, wy + 2.12, wz, 1.30, 0.09, 1.30, dark);
+
+      ctx.save();
+      for (let i = 0; i < 5; i++) {
+        const yBot = wy + 0.22 + i * 0.37;
+        const yTop = yBot + 0.26;
+        const yMid = (yBot + yTop) * 0.5;
+        const p1 = this.isoProject(wx - 0.54, yTop, wz + 0.64);
+        const p2 = this.isoProject(wx + 0.54, yTop, wz + 0.64);
+        const p3 = this.isoProject(wx + 0.54, yBot, wz + 0.64);
+        const p4 = this.isoProject(wx - 0.54, yBot, wz + 0.64);
+        ctx.fillStyle = 'rgba(9, 17, 36, 0.82)';
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
+        ctx.closePath(); ctx.fill();
+
+        const blink = Math.sin(this.animTime * 5 + i * 1.3) > -0.3;
+        const led = this.isoProject(wx + 0.42, yMid, wz + 0.65);
+        ctx.fillStyle = blink ? colors.led : 'rgba(255,255,255,0.24)';
+        ctx.beginPath(); ctx.arc(led.x, led.y, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 14. ram_stick: Sleek elongated dual-channel DIMM memory stick with gold edge connectors
+    drawRamStick(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 1.18, 0.52);
+
+      // Gold edge-connector pins along the bottom
+      ctx.save();
+      for (let i = 0; i < 8; i++) {
+        const xOff = -0.66 + i * 0.19;
+        const g1 = this.isoProject(wx + xOff, wy + 0.16, wz + 0.10);
+        const g2 = this.isoProject(wx + xOff, wy + 0.02, wz + 0.10);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(g1.x, g1.y); ctx.lineTo(g2.x, g2.y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Main vertical PCB body
+      this.drawIsoBox(wx, wy + 0.14, wz, 1.62, 0.66, 0.24, colors);
+      // Glowing top heatspreader bar
+      this.drawIsoBox(wx, wy + 0.80, wz, 1.66, 0.12, 0.28, {
+        top: colors.led, left: colors.top, right: colors.right, stroke: colors.stroke
+      });
+
+      // 4 dark DRAM IC modules on front face
+      ctx.save();
+      for (let i = 0; i < 4; i++) {
+        const cx = wx - 0.54 + i * 0.36;
+        const m1 = this.isoProject(cx - 0.11, wy + 0.66, wz + 0.13);
+        const m2 = this.isoProject(cx + 0.11, wy + 0.66, wz + 0.13);
+        const m3 = this.isoProject(cx + 0.11, wy + 0.28, wz + 0.13);
+        const m4 = this.isoProject(cx - 0.11, wy + 0.28, wz + 0.13);
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.moveTo(m1.x, m1.y); ctx.lineTo(m2.x, m2.y); ctx.lineTo(m3.x, m3.y); ctx.lineTo(m4.x, m4.y);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 15. exchange_box: Isometric postal-routing cube with 3 outgoing routing arrows on top
+    drawExchangeBox(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 0.96, 0.96);
+
+      this.drawIsoBox(wx, wy, wz, 1.24, 0.94, 1.24, colors);
+
+      ctx.save();
+      const tc = this.isoProject(wx, wy + 0.96, wz);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.9;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // 3 fan-out routing arrows on top face
+      const targets = [
+        this.isoProject(wx + 0.42, wy + 0.96, wz - 0.34),
+        this.isoProject(wx + 0.46, wy + 0.96, wz),
+        this.isoProject(wx + 0.42, wy + 0.96, wz + 0.34)
+      ];
+      const origin = this.isoProject(wx - 0.38, wy + 0.96, wz);
+      for (const t of targets) {
+        ctx.beginPath();
+        ctx.moveTo(origin.x, origin.y);
+        ctx.lineTo(t.x, t.y);
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(t.x, t.y, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Front mail-slot indicator
+      const s1 = this.isoProject(wx - 0.34, wy + 0.56, wz + 0.63);
+      const s2 = this.isoProject(wx + 0.34, wy + 0.56, wz + 0.63);
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.lineTo(s2.x, s2.y); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 16. hex_vault: Emerald 3D hexagonal document vault with leaf/doc emblem
+    drawHexVault(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 1.04, 1.04);
+      this.drawIsoHexPrism(wx, wy, wz, 0.80, 1.38, colors);
+
+      // Leaf / JSON document emblem on top face
+      const topC = this.isoProject(wx, wy + 1.40, wz);
+      ctx.save();
+      ctx.fillStyle = '#052e16';
+      ctx.strokeStyle = '#bbf7d0';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(topC.x, topC.y, 11, 6.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(topC.x - 5, topC.y + 2);
+      ctx.quadraticCurveTo(topC.x, topC.y - 5, topC.x + 6, topC.y - 1);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 17. cluster_rings: 3 mini isometric cylinders arranged in a triangle connected by sync lines
+    drawClusterRings(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 1.22, 1.15);
+
+      const offsets = [
+        [0, -0.52],
+        [-0.52, 0.38],
+        [0.52, 0.38]
+      ];
+
+      // Sync ring connecting all 3 nodes
+      ctx.save();
+      const pts = offsets.map(([ox, oz]) => this.isoProject(wx + ox, wy + 0.45, wz + oz));
+      ctx.strokeStyle = colors.led;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      ctx.lineTo(pts[1].x, pts[1].y);
+      ctx.lineTo(pts[2].x, pts[2].y);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+
+      // Draw 3 mini cylinders sorted back-to-front
+      const sorted = offsets
+        .map(([ox, oz]) => ({ x: wx + ox, z: wz + oz }))
+        .sort((a, b) => (a.x + a.z) - (b.x + b.z));
+
+      for (const n of sorted) {
+        this.drawIsoCylinder(n.x, wy, n.z, 0.34, 0.96, colors, st);
+      }
+    }
+
+    // 18. disk_cube: Compact metallic single-file storage cube with crisp disk icon on top
+    drawDiskCube(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 0.84, 0.84);
+
+      this.drawIsoBox(wx, wy, wz, 0.96, 0.88, 0.96, colors);
+
+      const topC = this.isoProject(wx, wy + 0.90, wz);
+      ctx.save();
+      // Platter disc ring on top
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(topC.x, topC.y, 13, 6.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.ellipse(topC.x, topC.y, 3.6, 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Single front activity LED
+      const led = this.isoProject(wx + 0.28, wy + 0.24, wz + 0.49);
+      ctx.fillStyle = colors.led;
+      ctx.shadowColor = colors.led;
+      ctx.shadowBlur = 6;
+      ctx.beginPath(); ctx.arc(led.x, led.y, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
     getNodeColors(st) {
       const role = st.node.role;
       if (st.status === 'OVERLOAD') {
@@ -2205,6 +3050,17 @@
       }
       if (st.status === 'COALESCING') {
         return { top: '#facc15', left: '#854d0e', right: '#ca8a04', stroke: '#fef08a', led: '#facc15' };
+      }
+
+      if (st.node.customAccent) {
+        const base = st.node.customAccent;
+        return {
+          top: shadeHex(base, 14),
+          left: shadeHex(base, -28),
+          right: shadeHex(base, -12),
+          stroke: shadeHex(base, 36),
+          led: '#10b981'
+        };
       }
 
       // Healthy state (load <= 80%): distinct role identity + crisp contrast in Light & Dark Mode
@@ -2295,9 +3151,11 @@
         ctx.shadowOffsetY = 2;
       }
 
+      const isSelected = this.selectedNodeId === st.node.id;
+      const isHovered = this.hoveredNodeId === st.node.id;
       ctx.fillStyle = theme.labelBg;
-      ctx.strokeStyle = this.hoveredNodeId === st.node.id ? theme.labelHoverStroke : badgeColor;
-      ctx.lineWidth = this.hoveredNodeId === st.node.id ? 1.8 : 1.1;
+      ctx.strokeStyle = isSelected ? '#2563eb' : (isHovered ? theme.labelHoverStroke : badgeColor);
+      ctx.lineWidth = isSelected ? 2.2 : (isHovered ? 1.8 : 1.1);
       drawRoundRect(ctx, boxX, boxY, textW, 34, 6);
       ctx.fill();
       ctx.shadowBlur = 0;
@@ -2343,39 +3201,89 @@
 
         const [wx, , wz] = node.pos;
         const colors = this.getNodeColors(st);
+        const shape = st.node.customShape || getDefaultShapeForRole(node.role);
         let labelHeight = 1.4;
+
+        if (this.selectedNodeId === node.id) {
+          this.drawSelectionHalo(wx, wz);
+        }
 
         this.drawPhysicalQueue(st);
 
-        switch (node.role) {
-          case 'traffic_source':
+        switch (shape) {
+          case 'laptop':
             this.drawClientWorkstation(wx, 0, wz, colors, st);
             labelHeight = 1.65;
             break;
-          case 'stateless_compute':
-          case 'external_api':
-            this.drawServerRack(wx, 0, wz, colors, st);
-            labelHeight = 1.82;
-            break;
-          case 'acid_storage':
-            this.drawIsoCylinder(wx, 0, wz, 0.72, 1.65, colors, st);
+          case 'smartphone':
+            this.drawSmartphone(wx, 0, wz, colors, st);
             labelHeight = 1.72;
             break;
-          case 'memory_lock':
-            this.drawMemoryChip(wx, 0, wz, colors, st);
-            labelHeight = 0.92;
+          case 'iot_hub':
+            this.drawIotHub(wx, 0, wz, colors, st);
+            labelHeight = 1.78;
             break;
-          case 'rate_limiter':
-          case 'circuit_breaker':
+          case 'shield_gate':
             this.drawSecurityGate(wx, 0, wz, colors, st);
             labelHeight = 1.82;
             break;
-          case 'load_leveler':
-          case 'coalescer':
+          case 'router_box':
+            this.drawRouterBox(wx, 0, wz, colors, st);
+            labelHeight = 1.42;
+            break;
+          case 'hex_gateway':
+            this.drawHexGateway(wx, 0, wz, colors, st);
+            labelHeight = 1.56;
+            break;
+          case 'server_compact':
+            this.drawServerCompact(wx, 0, wz, colors, st);
+            labelHeight = 1.28;
+            break;
+          case 'server_blade':
+            this.drawServerBlade(wx, 0, wz, colors, st);
+            labelHeight = 1.74;
+            break;
+          case 'server_enterprise':
+            this.drawServerEnterprise(wx, 0, wz, colors, st);
+            labelHeight = 2.24;
+            break;
+          case 'server_rack':
+            this.drawServerRack(wx, 0, wz, colors, st);
+            labelHeight = 1.82;
+            break;
+          case 'memory_chip':
+            this.drawMemoryChip(wx, 0, wz, colors, st);
+            labelHeight = 0.92;
+            break;
+          case 'ram_stick':
+            this.drawRamStick(wx, 0, wz, colors, st);
+            labelHeight = 1.22;
+            break;
+          case 'pipeline':
             this.drawMessagePipeline(wx, 0, wz, colors, st);
             labelHeight = 1.25;
             break;
-          case 'fallback_service':
+          case 'exchange_box':
+            this.drawExchangeBox(wx, 0, wz, colors, st);
+            labelHeight = 1.28;
+            break;
+          case 'cylinder_db':
+            this.drawIsoCylinder(wx, 0, wz, 0.72, 1.65, colors, st);
+            labelHeight = 1.72;
+            break;
+          case 'hex_vault':
+            this.drawHexVault(wx, 0, wz, colors, st);
+            labelHeight = 1.68;
+            break;
+          case 'cluster_rings':
+            this.drawClusterRings(wx, 0, wz, colors, st);
+            labelHeight = 1.38;
+            break;
+          case 'disk_cube':
+            this.drawDiskCube(wx, 0, wz, colors, st);
+            labelHeight = 1.22;
+            break;
+          case 'fallback_node':
             this.drawFallbackNode(wx, 0, wz, colors, st);
             labelHeight = 1.22;
             break;
@@ -2387,6 +3295,7 @@
 
         const topProj = this.isoProject(wx, labelHeight, wz);
         st.screenPos = topProj;
+        st.centerPos = this.isoProject(wx, labelHeight * 0.45, wz);
       }
 
       this.drawPackets(topo);
