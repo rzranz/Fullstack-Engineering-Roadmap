@@ -632,6 +632,20 @@
       this.selectedNodeId = null;
       this.customNodeOverrides = new Map();
 
+      // Camera Zoom & Pan state
+      this.userZoom = 1.0;
+      this.panX = 0;
+      this.panY = 0;
+      this.isDragging = false;
+      this.dragMoved = false;
+      this.dragStartX = 0;
+      this.dragStartY = 0;
+      this.panStartX = 0;
+      this.panStartY = 0;
+      this.pinchStartDist = 0;
+      this.pinchStartZoom = 1.0;
+      this.suppressNextClick = false;
+
       this.rafId = null;
       this.lastTime = performance.now();
       this.animTime = 0;
@@ -728,7 +742,12 @@
           <!-- Isometric 3D Canvas Viewport -->
           <div class="sim-canvas-wrap" id="simCanvasWrap">
             <canvas id="simIsoCanvas"></canvas>
-            <div class="sim-node-inspector" id="simInspector" hidden></div>
+            <div class="sim-zoom-controls" role="group" aria-label="Kontrol Zoom dan Posisi Kamera 3D">
+              <button type="button" class="sim-zoom-btn" id="simZoomOutBtn" aria-label="Zoom Out" title="Zoom Out (−)">−</button>
+              <button type="button" class="sim-zoom-btn sim-zoom-reset" id="simZoomResetBtn" aria-label="Reset Zoom dan Posisi Kamera" title="Reset Fit (100%)">${Math.round(this.userZoom * 100)}%</button>
+              <button type="button" class="sim-zoom-btn" id="simZoomInBtn" aria-label="Zoom In" title="Zoom In (+)">+</button>
+            </div>
+            <div class="sim-node-inspector sim-hover-inspector" id="simInspector" hidden></div>
           </div>
 
           <!-- Interactive Mix & Match Tech Stack Mixer -->
@@ -877,7 +896,7 @@
 
     findNodeAtCanvasPoint(mx, my) {
       let closest = null;
-      let minDist = 48;
+      let minDist = Math.max(34, Math.min(76, 48 * this.userZoom));
       for (const [id, st] of this.nodeStates.entries()) {
         const dTop = Math.hypot(mx - st.screenPos.x, my - (st.screenPos.y - 14));
         const dMid = st.centerPos ? Math.hypot(mx - st.centerPos.x, my - st.centerPos.y) : Infinity;
@@ -888,6 +907,23 @@
         }
       }
       return closest;
+    }
+
+    setZoom(nextZoom) {
+      this.userZoom = Math.max(0.55, Math.min(1.85, Math.round(nextZoom * 100) / 100));
+      this.updateZoomLabel();
+    }
+
+    resetCamera() {
+      this.userZoom = 1.0;
+      this.panX = 0;
+      this.panY = 0;
+      this.updateZoomLabel();
+    }
+
+    updateZoomLabel() {
+      const btn = this.mountEl.querySelector('#simZoomResetBtn');
+      if (btn) btn.textContent = `${Math.round(this.userZoom * 100)}%`;
     }
 
     renderMixerUI() {
@@ -977,6 +1013,9 @@
           this.scenarioId = scBtn.dataset.simScenario;
           const sc = this.getCurrentScenario();
           this.incomingRps = sc.defaultRps;
+          this.userZoom = 1.0;
+          this.panX = 0;
+          this.panY = 0;
           this.renderShell();
           this.resetSimulationState();
           this.handleResize();
@@ -986,9 +1025,27 @@
         const archBtn = e.target.closest('[data-sim-arch]');
         if (archBtn) {
           this.archMode = archBtn.dataset.simArch;
+          this.userZoom = 1.0;
+          this.panX = 0;
+          this.panY = 0;
           this.renderShell();
           this.resetSimulationState();
           this.handleResize();
+          return;
+        }
+
+        if (e.target.closest('#simZoomInBtn')) {
+          this.setZoom(this.userZoom + 0.15);
+          return;
+        }
+
+        if (e.target.closest('#simZoomOutBtn')) {
+          this.setZoom(this.userZoom - 0.15);
+          return;
+        }
+
+        if (e.target.closest('#simZoomResetBtn')) {
+          this.resetCamera();
           return;
         }
 
@@ -1029,6 +1086,10 @@
         }
 
         if (e.target === this.canvas) {
+          if (this.suppressNextClick) {
+            this.suppressNextClick = false;
+            return;
+          }
           const rect = this.canvas.getBoundingClientRect();
           const hit = this.findNodeAtCanvasPoint(e.clientX - rect.left, e.clientY - rect.top);
           this.selectedNodeId = hit === this.selectedNodeId ? null : hit;
@@ -1044,14 +1105,113 @@
         }
       });
 
+      this.mountEl.addEventListener('mousedown', e => {
+        if (e.target !== this.canvas || e.button !== 0) return;
+        this.isDragging = true;
+        this.dragMoved = false;
+        this.dragStartX = e.clientX;
+        this.dragStartY = e.clientY;
+        this.panStartX = this.panX;
+        this.panStartY = this.panY;
+      });
+
+      this._windowMouseMoveHandler = e => {
+        if (!this.isDragging) return;
+        const dx = e.clientX - this.dragStartX;
+        const dy = e.clientY - this.dragStartY;
+        if (!this.dragMoved && Math.hypot(dx, dy) > 5) {
+          this.dragMoved = true;
+        }
+        if (this.dragMoved) {
+          this.panX = this.panStartX + dx;
+          this.panY = this.panStartY + dy;
+          if (this.canvas) this.canvas.style.cursor = 'grabbing';
+        }
+      };
+      window.addEventListener('mousemove', this._windowMouseMoveHandler);
+
+      this._windowMouseUpHandler = () => {
+        if (!this.isDragging) return;
+        if (this.dragMoved) {
+          this.suppressNextClick = true;
+        }
+        this.isDragging = false;
+        this.dragMoved = false;
+        if (this.canvas) this.canvas.style.cursor = this.hoveredNodeId ? 'pointer' : 'grab';
+      };
+      window.addEventListener('mouseup', this._windowMouseUpHandler);
+
+      this.mountEl.addEventListener('touchstart', e => {
+        if (e.touches.length === 1 && e.target === this.canvas) {
+          const t = e.touches[0];
+          this.isDragging = true;
+          this.dragMoved = false;
+          this.dragStartX = t.clientX;
+          this.dragStartY = t.clientY;
+          this.panStartX = this.panX;
+          this.panStartY = this.panY;
+          this.pinchStartDist = 0;
+        } else if (e.touches.length === 2 && (e.target === this.canvas || this.isDragging || this.pinchStartDist > 0)) {
+          e.preventDefault();
+          this.isDragging = false;
+          this.dragMoved = true;
+          this.suppressNextClick = true;
+          this.pinchStartDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          this.pinchStartZoom = this.userZoom;
+        }
+      }, { passive: false });
+
+      this.mountEl.addEventListener('touchmove', e => {
+        if (e.touches.length === 2 && this.pinchStartDist > 0) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          if (dist > 0) {
+            this.setZoom(this.pinchStartZoom * (dist / this.pinchStartDist));
+          }
+          return;
+        }
+        if (e.touches.length === 1 && this.isDragging) {
+          const t = e.touches[0];
+          const dx = t.clientX - this.dragStartX;
+          const dy = t.clientY - this.dragStartY;
+          if (!this.dragMoved && Math.hypot(dx, dy) > 5) {
+            this.dragMoved = true;
+          }
+          if (this.dragMoved) {
+            e.preventDefault();
+            this.panX = this.panStartX + dx;
+            this.panY = this.panStartY + dy;
+          }
+        }
+      }, { passive: false });
+
+      const endTouch = e => {
+        if (e.touches.length < 2) {
+          this.pinchStartDist = 0;
+        }
+        if (e.touches.length === 0) {
+          if (this.dragMoved) this.suppressNextClick = true;
+          this.isDragging = false;
+          this.dragMoved = false;
+        }
+      };
+      this.mountEl.addEventListener('touchend', endTouch);
+      this.mountEl.addEventListener('touchcancel', endTouch);
+
       this.mountEl.addEventListener('mousemove', e => {
-        if (!this.canvas) return;
+        if (!this.canvas || this.isDragging) return;
         const rect = this.canvas.getBoundingClientRect();
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
 
         this.hoveredNodeId = this.findNodeAtCanvasPoint(mx, my);
-        this.canvas.style.cursor = this.hoveredNodeId ? 'pointer' : 'default';
+        this.canvas.style.cursor = this.hoveredNodeId ? 'pointer' : 'grab';
         this.updateInspector();
       });
 
@@ -1676,9 +1836,11 @@
     }
 
     isoProject(wx, wy, wz) {
-      const scale = Math.min(this.viewW / 18.5, this.viewH / 9.2);
-      const cx = this.viewW * 0.5;
-      const cy = this.viewH * 0.56;
+      const widthDivisor = this.viewW < 640 ? 19.6 : 19.0;
+      const baseScale = Math.min(this.viewW / widthDivisor, this.viewH / 10.8);
+      const scale = baseScale * this.userZoom;
+      const cx = this.viewW * 0.5 + this.panX;
+      const cy = this.viewH * 0.56 + 22 + this.panY;
       return {
         x: cx + (wx - wz) * COS30 * scale,
         y: cy + (wx + wz) * SIN30 * scale - wy * scale,
@@ -3323,6 +3485,8 @@
     destroy() {
       if (this.rafId) cancelAnimationFrame(this.rafId);
       if (this._resizeHandler) window.removeEventListener('resize', this._resizeHandler);
+      if (this._windowMouseMoveHandler) window.removeEventListener('mousemove', this._windowMouseMoveHandler);
+      if (this._windowMouseUpHandler) window.removeEventListener('mouseup', this._windowMouseUpHandler);
     }
   }
 
