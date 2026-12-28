@@ -331,6 +331,15 @@
       } else if (e.key === 'Escape') {
         closeSearchModal();
         closeDrawer();
+      } else if (
+        e.key.toLowerCase() === 't' &&
+        !e.ctrlKey && !e.metaKey && !e.altKey &&
+        !(e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) &&
+        !window.location.hash.startsWith('#/present')
+      ) {
+        e.preventDefault();
+        state.toggleSpeakerMode();
+        handleRoute();
       }
     });
 

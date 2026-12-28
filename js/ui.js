@@ -432,21 +432,16 @@
         return renderTrackCard(t, idx, firstIncompleteTrack && t.id === firstIncompleteTrack.id);
       }).join('');
 
-      // Add a soft-violet Companion Action Card when FDE/FDS Triad section has 1-2 cards (just like Design Playground!)
       const companionHTML = (mode === 'fdefds' && catIdx === visibleCategories.length - 1 && groupTracks.length % 3 !== 0) ? `
         <article class="lp-companion-card">
-          <div class="lp-companion-kicker">SPEAKER &amp; DEMO PRAKTIK</div>
+          <div class="lp-companion-kicker">MODE PRESENTASI</div>
           <h4 class="lp-companion-title">Presentasikan ke Audiens</h4>
-          <p class="lp-companion-desc">Buka 7 slide siap proyektor lengkap dengan navigasi keyboard dan toggle Catatan Pembicara.</p>
+          <p class="lp-companion-desc">Buka 7 slide siap proyektor lengkap dengan navigasi keyboard panah kiri/kanan dan mode layar penuh.</p>
           <div class="lp-companion-actions">
             <a class="lp-companion-btn-primary" href="#/present">
               <span>Buka Mode Presentasi</span>
               <span>→</span>
             </a>
-            <button class="lp-companion-btn-secondary" id="companionSpeakerBtn" type="button">
-              <span>${state.isSpeakerMode() ? 'Catatan Speaker: ON' : 'Aktifkan Catatan Speaker'}</span>
-              <span>→</span>
-            </button>
           </div>
         </article>
       ` : '';
@@ -533,13 +528,10 @@
         <section class="minimal-panel" aria-label="Ringkasan Singkat FDE dan FDS">
           <div class="minimal-panel-head">
             <h2 class="minimal-panel-title">Ringkasan Peran (60 Detik)</h2>
-            <button class="btn btn-outline btn-sm" id="homeSpeakerToggleBtn">
-              ${state.isSpeakerMode() ? 'Catatan Speaker: ON' : 'Catatan Speaker: OFF'}
-            </button>
           </div>
           ${state.isSpeakerMode() ? `
             <div class="minimal-speaker-note">
-              <strong>Catatan Speaker:</strong> Jelaskan 3 peran ini secara singkat (FDS = Arsitek, FDE = Builder, QA = Penguji) sebelum membuka daftar jalur di bawah.
+              <strong>Catatan Pembicara (Tekan T untuk sembunyikan):</strong> Jelaskan 3 peran ini secara singkat (FDS = Arsitek, FDE = Builder, QA = Penguji) sebelum membuka daftar jalur di bawah.
             </div>
           ` : ''}
           <div class="minimal-role-grid">${pitchCols}</div>
@@ -584,8 +576,12 @@
           </div>
         </div>
 
-        <div class="lp-filter-pills" aria-label="Filter Kategori">
-          ${phasePillsHTML}
+        <div class="lp-filter-carousel" aria-label="Filter Kategori">
+          <button class="lp-scroll-btn" id="filterScrollLeft" type="button" aria-label="Geser filter ke kiri">‹</button>
+          <div class="lp-filter-pills" id="lpFilterPills">
+            ${phasePillsHTML}
+          </div>
+          <button class="lp-scroll-btn" id="filterScrollRight" type="button" aria-label="Geser filter ke kanan">›</button>
         </div>
       </header>
 
@@ -610,6 +606,28 @@
         renderHome(container, mode);
       });
     });
+
+    // Left/Right arrow controls for filter strip
+    const filterTrack = container.querySelector('#lpFilterPills');
+    const scrollLeftBtn = container.querySelector('#filterScrollLeft');
+    const scrollRightBtn = container.querySelector('#filterScrollRight');
+    if (filterTrack && scrollLeftBtn && scrollRightBtn) {
+      const updateScrollArrows = () => {
+        const hasOverflow = filterTrack.scrollWidth > filterTrack.clientWidth + 4;
+        scrollLeftBtn.hidden = !hasOverflow;
+        scrollRightBtn.hidden = !hasOverflow;
+        scrollLeftBtn.disabled = filterTrack.scrollLeft <= 2;
+        scrollRightBtn.disabled = filterTrack.scrollLeft + filterTrack.clientWidth >= filterTrack.scrollWidth - 2;
+      };
+      scrollLeftBtn.addEventListener('click', () => {
+        filterTrack.scrollBy({ left: -280, behavior: 'smooth' });
+      });
+      scrollRightBtn.addEventListener('click', () => {
+        filterTrack.scrollBy({ left: 280, behavior: 'smooth' });
+      });
+      filterTrack.addEventListener('scroll', updateScrollArrows, { passive: true });
+      window.requestAnimationFrame(updateScrollArrows);
+    }
 
     container.querySelectorAll('[data-triad-step]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1232,13 +1250,9 @@
             </div>
           </header>
 
-          ${module.speakerNote ? `
-            <div class="module-speaker-box ${state.isSpeakerMode() ? 'is-open' : ''}">
-              <button class="module-speaker-toggle" id="moduleSpeakerToggleBtn" type="button">
-                <span>Catatan Pembicara (Cara Jelaskan ke Audiens)</span>
-                <span>${state.isSpeakerMode() ? 'Sembunyikan' : 'Tampilkan'}</span>
-              </button>
-              ${state.isSpeakerMode() ? `<p class="module-speaker-text">${escapeHTML(module.speakerNote)}</p>` : ''}
+          ${module.speakerNote && state.isSpeakerMode() ? `
+            <div class="module-speaker-box is-open">
+              <p class="module-speaker-text"><strong>Catatan Pembicara (T):</strong> ${escapeHTML(module.speakerNote)}</p>
             </div>
           ` : ''}
 
@@ -1728,7 +1742,6 @@
               <span class="presentation-counter" id="slideCounter">Slide 1 / ${total}</span>
             </div>
             <div class="presentation-controls">
-              <button class="btn btn-outline btn-sm" id="slideNotesToggleBtn" type="button">Catatan Speaker: OFF</button>
               <button class="btn btn-outline btn-sm" id="slideFullscreenBtn" type="button">⛶ Layar Penuh</button>
             </div>
           </div>
@@ -1835,6 +1848,10 @@
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goTo(currentIdx - 1);
+      } else if (e.key.toLowerCase() === 't' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        state.toggleSpeakerMode();
+        updateSlideView();
       }
     };
     document.addEventListener('keydown', activePresentationKeyHandler);
