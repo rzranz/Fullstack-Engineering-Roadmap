@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <title>Analytics Insights | Engineering Academy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    .an-wrap { max-width: 1200px; margin: 0 auto; padding: 36px 24px 80px; }
+    .an-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+    .an-back { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--color-border-strong); background: var(--color-surface); font-size: 13px; font-weight: 600; color: var(--color-ink); }
+    .an-badge-hidden { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 9999px; background: var(--color-surface-soft); border: 1px solid var(--color-border-subtle); color: var(--color-muted); }
+
+    .an-head { margin-bottom: 32px; }
+    .an-title { font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; color: var(--color-ink); margin-bottom: 8px; }
+    .an-sub { font-size: 15px; color: var(--color-muted); max-width: 68ch; line-height: 1.65; }
+
+    .an-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 28px; }
+    @media (min-width: 820px) { .an-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .an-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .an-card { background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .an-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .an-card-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--color-ink); }
+    .an-status-pill { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 9999px; }
+    .an-status-pill.is-ok { background: var(--color-brand-lime-bg); color: var(--color-brand-lime); border: 1px solid var(--color-brand-lime-border); }
+    .an-status-pill.is-warn { background: var(--color-brand-amber-soft); color: var(--color-brand-amber); border: 1px solid var(--color-brand-amber-border); }
+
+    .an-kpi-label { font-size: 12.5px; color: var(--color-muted); font-weight: 600; }
+    .an-kpi-value { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--color-ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .an-note { font-size: 13px; color: var(--color-muted); line-height: 1.6; margin: 0; }
+
+    .an-ga-form { display: flex; flex-wrap: wrap; gap: 8px; }
+    .an-input { flex: 1; min-width: 180px; min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--color-border-strong); background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-mono); font-size: 13px; }
+    .an-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+    .an-bar-list { display: flex; flex-direction: column; gap: 12px; }
+    .an-bar-row { display: flex; flex-direction: column; gap: 6px; }
+    .an-bar-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--color-ink-secondary); }
+    .an-bar-track { height: 7px; border-radius: 9999px; background: var(--color-surface-soft); overflow: hidden; }
+    .an-bar-fill { height: 100%; background: var(--color-brand-blue); border-radius: 9999px; }
+
+    .an-log-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .an-log-table th, .an-log-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--color-border-subtle); }
+    .an-log-table th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-muted); background: var(--color-surface-soft); }
+    .an-mono { font-family: var(--font-mono); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main class="an-wrap">
+    <div class="an-topbar">
+      <a href="../" class="an-back">← Kembali ke Engineering Academy</a>
+      <span class="an-badge-hidden">HIDDEN OWNER ROUTE · /analytics (noindex)</span>
+    </div>
+
+    <header class="an-head">
+      <h1 class="an-title">Learning Analytics &amp; Insights</h1>
+      <p class="an-sub">
+        Pusat kontrol <strong>Google Analytics 4 (GA4)</strong>, <strong>Vercel Web Analytics</strong>, dan telemetri pembelajaran real-time. Data global lintas pengunjung direkam langsung ke dashboard GA4 &amp; Vercel; metrik di bawah menampilkan aktivitas nyata yang terekam dari browser ini.
+      </p>
+    </header>
+
+    <!-- Provider Status & Configuration -->
+    <section class="an-grid-2">
+      <article class="an-card">
+        <div class="an-card-head">
+          <h2 class="an-card-title">Google Analytics 4 (GA4)</h2>
+          <span class="an-status-pill is-warn" id="gaStatusPill">Memeriksa...</span>
+        </div>
+        <p class="an-note">
+          Masukkan Measurement ID GA4 Anda (<code>G-XXXXXXXXXX</code>) untuk mengaktifkan tracking otomatis <code>page_view</code>, <code>mode_switch</code>, <code>module_open</code>, dan <code>module_complete</code>. Untuk produksi global semua pengunjung, simpan juga ID tersebut di <code>js/analytics.js</code> (<code>DEFAULT_GA4_ID</code>).
+        </p>
+        <form class="an-ga-form" id="gaConfigForm">
+          <input type="text" id="gaIdInput" class="an-input" placeholder="G-XXXXXXXXXX" autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-sm">Simpan ID</button>
+        </form>
+        <div id="gaMsg" class="an-note" style="color:var(--color-brand-blue);"></div>
+        <div class="an-actions">
+          <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Buka Dashboard GA4 →</a>
+        </div>
+      </article>
+
+      <article class="an-card">
+        <div class="an-card-head">
+          <h2 class="an-card-title">Vercel Web Analytics</h2>
+          <span class="an-status-pill is-ok" id="vercelStatusPill">Terpasang</span>
+        </div>
+        <p class="an-note" id="vercelNoteText">
+          Skrip resmi <code>/_vercel/insights/script.js</code> otomatis aktif saat situs berjalan di domain Vercel (<code>fullstackroadmap-one.vercel.app</code>). Aktifkan tab <strong>Analytics</strong> di dashboard proyek Vercel Anda untuk melihat pengunjung global, negara, perangkat, dan halaman terpopuler secara real-time.
+        </p>
+        <div class="an-actions">
+          <a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Vercel Analytics →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Local Real Telemetry KPIs -->
+    <section class="an-kpi-grid" aria-label="Ringkasan Telemetri Lokal">
+      <article class="an-card">
+        <span class="an-kpi-label">Sesi Belajar (Browser Ini)</span>
+        <span class="an-kpi-value" id="kpiSessions">0</span>
+      </article>
+      <article class="an-card">
+        <span class="an-kpi-label">Total Halaman Dibuka</span>
+        <span class="an-kpi-value" id="kpiPageViews">0</span>
+      </article>
+      <article class="an-card">
+        <span class="an-kpi-label">Modul Unik Dibuka</span>
+        <span class="an-kpi-value" id="kpiUniqueModules">0</span>
+      </article>
+      <article class="an-card">
+        <span class="an-kpi-label">Modul Selesai (Progres)</span>
+        <span class="an-kpi-value" id="kpiCompleted">0</span>
+      </article>
+    </section>
+
+    <!-- Mode Breakdown & Top Modules -->
+    <section class="an-grid-2">
+      <article class="an-card">
+        <h2 class="an-card-title">Distribusi Minat per Mode</h2>
+        <div class="an-bar-list" id="modeBreakdownList"></div>
+      </article>
+
+      <article class="an-card">
+        <h2 class="an-card-title">Modul Paling Sering Dibuka</h2>
+        <div class="an-bar-list" id="topModulesList"></div>
+      </article>
+    </section>
+
+    <!-- Recent Event Stream -->
+    <section class="an-card">
+      <div class="an-card-head">
+        <h2 class="an-card-title">Log Event Terbaru (GA4 &amp; Vercel Mirror)</h2>
+        <div class="an-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="exportTelemetryBtn">Export JSON</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resetTelemetryBtn">Reset Log Lokal</button>
+        </div>
+      </div>
+      <div class="data-table-wrap" style="margin:0;">
+        <table class="an-log-table">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Event</th>
+              <th>Rute</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody id="eventLogBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-bottom" style="padding-top:0; border-top:none;">
+        <div>© 2026 <strong>Engineering Academy</strong> · Analytics</div>
+        <div style="font-family:var(--font-mono); font-size:11px;">learn to be better · R</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/analytics.js"></script>
+  <script>
+    (function () {
+      const api = window.eaAnalytics;
+      if (!api) return;
+
+      function render() {
+        const st = api.getStatus();
+        const data = api.loadTelemetry();
+
+        const gaPill = document.getElementById('gaStatusPill');
+        const gaInput = document.getElementById('gaIdInput');
+        if (st.ga4Active) {
+          gaPill.textContent = 'Aktif · ' + st.ga4Id;
+          gaPill.className = 'an-status-pill is-ok';
+          gaInput.value = st.ga4Id;
+        } else {
+          gaPill.textContent = 'Belum Diisi (G-XXXX)';
+          gaPill.className = 'an-status-pill is-warn';
+        }
+
+        const vPill = document.getElementById('vercelStatusPill');
+        if (st.isLocalhost) {
+          vPill.textContent = 'Siap di Vercel (Localhost)';
+          vPill.className = 'an-status-pill is-warn';
+        } else {
+          vPill.textContent = 'Aktif di ' + st.hostname;
+          vPill.className = 'an-status-pill is-ok';
+        }
+
+        // Completed count from academy state
+        let completedCount = 0;
+        try {
+          const rawState = localStorage.getItem('engineering-academy.v6');
+          if (rawState) {
+            const parsed = JSON.parse(rawState);
+            if (Array.isArray(parsed.completed)) completedCount = parsed.completed.length;
+          }
+        } catch (_) {}
+
+        const mods = Object.values(data.moduleCounts || {});
+        document.getElementById('kpiSessions').textContent = data.sessions;
+        document.getElementById('kpiPageViews').textContent = data.pageViews;
+        document.getElementById('kpiUniqueModules').textContent = mods.length;
+        document.getElementById('kpiCompleted').textContent = completedCount;
+
+        // Mode breakdown
+        const modeEntries = Object.entries(data.modeCounts || {}).sort((a, b) => b[1] - a[1]);
+        const modeMax = modeEntries.length ? modeEntries[0][1] : 1;
+        const modeList = document.getElementById('modeBreakdownList');
+        modeList.innerHTML = modeEntries.length ? modeEntries.map(([m, c]) => `
+          <div class="an-bar-row">
+            <div class="an-bar-meta"><strong>${m.toUpperCase()}</strong><span class="an-mono">${c} aksi</span></div>
+            <div class="an-bar-track"><div class="an-bar-fill" style="width:${Math.round((c / modeMax) * 100)}%"></div></div>
+          </div>
+        `).join('') : '<p class="an-note">Belum ada aktivitas mode yang tercatat di browser ini.</p>';
+
+        // Top modules
+        const topMods = mods.sort((a, b) => b.views - a.views).slice(0, 6);
+        const modMax = topMods.length ? topMods[0].views : 1;
+        const topList = document.getElementById('topModulesList');
+        topList.innerHTML = topMods.length ? topMods.map(m => `
+          <div class="an-bar-row">
+            <div class="an-bar-meta"><span>${m.title}</span><span class="an-mono">${m.views}x</span></div>
+            <div class="an-bar-track"><div class="an-bar-fill" style="width:${Math.round((m.views / modMax) * 100)}%"></div></div>
+          </div>
+        `).join('') : '<p class="an-note">Belum ada modul yang dibuka di browser ini.</p>';
+
+        // Event log
+        const tbody = document.getElementById('eventLogBody');
+        const evs = (data.events || []).slice(0, 25);
+        tbody.innerHTML = evs.length ? evs.map(ev => `
+          <tr>
+            <td class="an-mono">${new Date(ev.ts).toLocaleTimeString('id-ID')}</td>
+            <td class="an-mono"><strong>${ev.name}</strong></td>
+            <td class="an-mono">${ev.path}</td>
+            <td class="an-mono">${JSON.stringify(ev.params || {})}</td>
+          </tr>
+        `).join('') : '<tr><td colspan="4" class="an-note">Belum ada event terekam. Buka beberapa modul di beranda untuk melihat log live.</td></tr>';
+      }
+
+      document.getElementById('gaConfigForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = document.getElementById('gaIdInput').value;
+        const res = api.setConfiguredGaId(val);
+        const msg = document.getElementById('gaMsg');
+        if (res.ok) {
+          msg.textContent = res.id ? 'GA4 aktif untuk ' + res.id + '!' : 'GA4 ID dihapus.';
+          render();
+        } else {
+          msg.textContent = res.error;
+        }
+      });
+
+      document.getElementById('exportTelemetryBtn').addEventListener('click', function () {
+        const blob = new Blob([JSON.stringify(api.loadTelemetry(), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'engineering-academy-telemetry.json';
+        a.click();
+      });
+
+      document.getElementById('resetTelemetryBtn').addEventListener('click', function () {
+        if (confirm('Reset seluruh log telemetri lokal di browser ini?')) {
+          api.resetTelemetry();
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

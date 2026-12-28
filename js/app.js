@@ -86,23 +86,28 @@
       syncModeUI('fullstack');
       updateNavHighlight('home');
       ui.renderHome(mainStage, 'fullstack');
+      window.eaAnalytics?.trackEvent('page_view', { mode: 'fullstack', view: 'home' });
     } else if (parts[0] === 'qa') {
       syncModeUI('qa');
       updateNavHighlight('home');
       ui.renderHome(mainStage, 'qa');
+      window.eaAnalytics?.trackEvent('page_view', { mode: 'qa', view: 'home' });
     } else if (parts[0] === 'sa') {
       syncModeUI('sa');
       updateNavHighlight('home');
       ui.renderHome(mainStage, 'sa');
+      window.eaAnalytics?.trackEvent('page_view', { mode: 'sa', view: 'home' });
     } else if (parts[0] === 'fdefds') {
       syncModeUI('fdefds');
       updateNavHighlight('home');
       ui.renderHome(mainStage, 'fdefds');
+      window.eaAnalytics?.trackEvent('page_view', { mode: 'fdefds', view: 'home' });
     } else if (parts[0] === 'present') {
       syncModeUI('fdefds');
       updateNavHighlight('present');
       const slideIdx = parts[1] !== undefined ? Math.max(0, Number(parts[1]) - 1) : 0;
       ui.renderPresentation(mainStage, slideIdx);
+      window.eaAnalytics?.trackEvent('presentation_start', { mode: 'fdefds', slide: slideIdx + 1 });
     } else if (parts[0] === 'track' && parts[1]) {
       const trackId = decodeURIComponent(parts[1]);
       const track = (window.TRACKS || []).find(t => t.id === trackId);
@@ -110,6 +115,7 @@
       syncModeUI(mode);
       updateNavHighlight('track', trackId);
       ui.renderTrack(mainStage, trackId);
+      window.eaAnalytics?.trackEvent('page_view', { mode, view: 'track', track: trackId });
     } else if (parts[0] === 'module' && parts[1]) {
       const moduleId = parts[1];
       const mod = (window.MODULES || []).find(m => m.id === moduleId);
@@ -118,14 +124,17 @@
       syncModeUI(mode);
       updateNavHighlight('module', mod?.track || '');
       ui.renderModule(mainStage, moduleId, stepIndex);
+      window.eaAnalytics?.trackEvent('module_open', { mode, module_id: moduleId, module_title: mod?.title || moduleId });
     } else if (parts[0] === 'bookmarks') {
       syncModeUI(state.getMode());
       updateNavHighlight('bookmarks');
       ui.renderBookmarksPage(mainStage);
+      window.eaAnalytics?.trackEvent('page_view', { mode: state.getMode(), view: 'bookmarks' });
     } else if (parts[0] === 'glossary') {
       syncModeUI(state.getMode());
       updateNavHighlight('glossary');
       ui.renderGlossaryPage(mainStage);
+      window.eaAnalytics?.trackEvent('glossary_open', { mode: state.getMode() });
     } else if (parts[0] === 'search') {
       const q = query.get('q') || '';
       syncModeUI(state.getMode());
