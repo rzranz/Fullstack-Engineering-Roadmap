@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta name="description" content="Profil Developer Engineering Academy — Randi Zakaria Putra, Fullstack Software Engineer berbasis di Bandung.">
+  <title>Developer — Randi Zakaria Putra | Engineering Academy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    .dev-page-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 80px; }
+    .dev-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
+    .dev-back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 9999px; border: 1px solid var(--color-border-strong); background: var(--color-surface); font-size: 13.5px; font-weight: 600; color: var(--color-ink); }
+    .dev-back-link:hover { background: var(--color-surface-soft); }
+
+    .dev-hero-card { background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: 20px; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; margin-bottom: 48px; }
+    @media (min-width: 780px) { .dev-hero-card { grid-template-columns: 180px minmax(0, 1fr); gap: 36px; } }
+    .dev-avatar { width: 160px; height: 160px; border-radius: 20px; object-fit: cover; border: 1px solid var(--color-border-subtle); background: var(--color-surface-soft); }
+    .dev-kicker { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--color-brand-blue); text-transform: uppercase; margin-bottom: 8px; }
+    .dev-name { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: var(--color-ink); margin-bottom: 10px; }
+    .dev-bio { font-size: 15.5px; line-height: 1.7; color: var(--color-muted); max-width: 64ch; margin-bottom: 20px; }
+
+    .dev-social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .dev-social-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 9999px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-ink); transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease; }
+    .dev-social-btn:hover { background: var(--color-surface-soft); border-color: var(--color-ink); transform: translateY(-1px); }
+    .dev-social-btn.is-primary { background: var(--color-ink); color: var(--color-surface); border-color: var(--color-ink); }
+    .dev-social-btn.is-primary:hover { opacity: 0.9; }
+
+    .dev-section { margin-bottom: 52px; }
+    .dev-section-head { margin-bottom: 20px; }
+    .dev-section-title { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--color-ink); margin-bottom: 4px; }
+    .dev-section-sub { font-size: 14px; color: var(--color-muted); }
+
+    .dev-grid-3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    @media (min-width: 768px) { .dev-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1040px) { .dev-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .dev-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    @media (min-width: 768px) { .dev-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .dev-card { background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .dev-card-meta { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--color-brand-blue); }
+    .dev-card-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--color-ink); line-height: 1.3; }
+    .dev-card-desc { font-size: 14px; line-height: 1.65; color: var(--color-muted); margin: 0; flex: 1; }
+    .dev-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .dev-chip { font-size: 11.5px; font-weight: 500; padding: 3px 9px; border-radius: 6px; background: var(--color-surface-soft); border: 1px solid var(--color-border-subtle); color: var(--color-ink-secondary); }
+    .dev-card-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--color-ink); padding-top: 10px; border-top: 1px solid var(--color-border-subtle); margin-top: 6px; }
+    .dev-card-link:hover { color: var(--color-brand-blue); }
+  </style>
+</head>
+<body>
+  <main class="dev-page-wrap">
+    <div class="dev-topbar">
+      <a href="../" class="dev-back-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Kembali ke Engineering Academy</span>
+      </a>
+      <button class="icon-action-btn" id="devThemeBtn" type="button" aria-label="Ganti Tema Warna" title="Ganti Tema">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+
+    <section class="dev-hero-card">
+      <img src="../assets/randi.jpg" alt="Randi Zakaria Putra" class="dev-avatar" width="160" height="160">
+      <div>
+        <div class="dev-kicker">CREATOR · FULLSTACK SOFTWARE ENGINEER · BANDUNG (UTC+7)</div>
+        <h1 class="dev-name">Randi Zakaria Putra</h1>
+        <p class="dev-bio">
+          Lulusan Teknik Informatika UNIKOM dengan fokus pada Fullstack &amp; Backend Web Development, System Design, QA Engineering, dan integrasi sistem produksi (Go, Laravel, Spring Boot, Vue/Nuxt, React/Next.js, Docker, serta Payment Gateway &amp; IoT).
+        </p>
+
+        <div class="dev-social-row" aria-label="Tautan Media Sosial dan Kontak">
+          <a href="https://randizp.my.id" target="_blank" rel="noopener noreferrer" class="dev-social-btn is-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>randizp.my.id</span>
+          </a>
+          <a href="https://github.com/rzranz" target="_blank" rel="noopener noreferrer" class="dev-social-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>GitHub (@rzranz)</span>
+          </a>
+          <a href="https://www.linkedin.com/in/randizakariaputra" target="_blank" rel="noopener noreferrer" class="dev-social-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:randizakariaputra22@gmail.com" class="dev-social-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dev-section">
+      <div class="dev-section-head">
+        <h2 class="dev-section-title">Proyek Pilihan</h2>
+        <p class="dev-section-sub">Beberapa sistem produksi dan rekayasa arsitektur yang pernah dibangun.</p>
+      </div>
+      <div class="dev-grid-3">
+        <article class="dev-card">
+          <div class="dev-card-meta">BACKEND &amp; WEBGIS · 2026</div>
+          <h3 class="dev-card-title">SIGAP JABAR — WebGIS Forest Conservation</h3>
+          <p class="dev-card-desc">Arsitektur backend performa tinggi dan pemetaan spasial konservasi hutan untuk Dinas Kehutanan Jawa Barat dengan pipeline Docker &amp; CI/CD.</p>
+          <div class="dev-chips"><span class="dev-chip">Go</span><span class="dev-chip">PostgreSQL</span><span class="dev-chip">Laravel</span><span class="dev-chip">Docker</span></div>
+          <a href="https://dishut.public.unikom.my.id/" target="_blank" rel="noopener noreferrer" class="dev-card-link">Lihat Live →</a>
+        </article>
+
+        <article class="dev-card">
+          <div class="dev-card-meta">EDTECH &amp; AI · 2025–2026</div>
+          <h3 class="dev-card-title">IC Game-Z — Gamified Learning &amp; AI</h3>
+          <p class="dev-card-desc">Platform pembelajaran interaktif dengan AI Mentor kontekstual, playground coding, validasi otomatis, dan leaderboard global bersama iCraft DS.</p>
+          <div class="dev-chips"><span class="dev-chip">Vue.js</span><span class="dev-chip">Vite</span><span class="dev-chip">Tailwind</span><span class="dev-chip">AI Mentor</span></div>
+          <a href="https://gamez.icraftds.id/" target="_blank" rel="noopener noreferrer" class="dev-card-link">Lihat Live →</a>
+        </article>
+
+        <article class="dev-card">
+          <div class="dev-card-meta">CLEAN ARCHITECTURE · 2026</div>
+          <h3 class="dev-card-title">FlowLedger — Financial Engine</h3>
+          <p class="dev-card-desc">Aplikasi pencatatan keuangan local-first memakai Go net/http, Vue 3, dan SQLite WAL dengan Idempotency-Key dan aritmatika integer deterministik.</p>
+          <div class="dev-chips"><span class="dev-chip">Go 1.22</span><span class="dev-chip">Vue 3</span><span class="dev-chip">SQLite WAL</span><span class="dev-chip">embed.FS</span></div>
+          <a href="https://github.com/rzranz/flowledger" target="_blank" rel="noopener noreferrer" class="dev-card-link">Lihat Repository →</a>
+        </article>
+
+        <article class="dev-card">
+          <div class="dev-card-meta">FULLSTACK FINTECH · 2026</div>
+          <h3 class="dev-card-title">SPP Darul Fikri — Payment &amp; WA Automation</h3>
+          <p class="dev-card-desc">Otomatisasi pembayaran SPP sekolah terintegrasi Payment Gateway dan notifikasi WhatsApp API real-time ke orang tua.</p>
+          <div class="dev-chips"><span class="dev-chip">Laravel</span><span class="dev-chip">Vue.js</span><span class="dev-chip">Payment Gateway</span><span class="dev-chip">WhatsApp API</span></div>
+          <a href="https://ra.darulfikri.sch.id/" target="_blank" rel="noopener noreferrer" class="dev-card-link">Lihat Live →</a>
+        </article>
+
+        <article class="dev-card">
+          <div class="dev-card-meta">FULLSTACK NUXT · 2026</div>
+          <h3 class="dev-card-title">FinVault — Cash &amp; Investment Ledger</h3>
+          <p class="dev-card-desc">Ledger arus kas dan investasi real-time dengan pemisahan saldo cair vs principal terkunci di Nuxt (Vue 3 &amp; Nitro Server).</p>
+          <div class="dev-chips"><span class="dev-chip">Nuxt</span><span class="dev-chip">TypeScript</span><span class="dev-chip">Nitro</span><span class="dev-chip">Vercel</span></div>
+          <a href="https://financialtracker-orcin-six.vercel.app/login" target="_blank" rel="noopener noreferrer" class="dev-card-link">Lihat Live →</a>
+        </article>
+
+        <article class="dev-card">
+          <div class="dev-card-meta">ENTERPRISE JAVA · 2026</div>
+          <h3 class="dev-card-title">CineMax TIX — High-Concurrency Ticketing</h3>
+          <p class="dev-card-desc">Re-engineering sistem tiket bioskop menggunakan Spring Boot 4 (Java 25) dengan Pessimistic Write Locking, TTL 300s, dan Strategy Pattern.</p>
+          <div class="dev-chips"><span class="dev-chip">Java 25</span><span class="dev-chip">Spring Boot 4</span><span class="dev-chip">JPA Locking</span><span class="dev-chip">JUnit 5</span></div>
+          <a href="https://github.com/rzranz/TiketBioskop" target="_blank" rel="noopener noreferrer" class="dev-card-link">Lihat Repository →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="dev-section">
+      <div class="dev-section-head">
+        <h2 class="dev-section-title">Keahlian, Pendidikan &amp; Sertifikasi</h2>
+      </div>
+      <div class="dev-grid-2">
+        <article class="dev-card">
+          <div class="dev-card-meta">TECH STACK UTAMA</div>
+          <h3 class="dev-card-title">Fullstack, QA &amp; Infrastructure</h3>
+          <div class="dev-chips">
+            <span class="dev-chip">Go</span><span class="dev-chip">Laravel</span><span class="dev-chip">Spring Boot</span><span class="dev-chip">Django</span>
+            <span class="dev-chip">Vue / Nuxt</span><span class="dev-chip">React / Next.js</span><span class="dev-chip">TypeScript</span><span class="dev-chip">Tailwind CSS</span>
+            <span class="dev-chip">PostgreSQL</span><span class="dev-chip">MySQL</span><span class="dev-chip">Docker</span><span class="dev-chip">Git &amp; CI/CD</span>
+            <span class="dev-chip">Playwright</span><span class="dev-chip">Selenium</span><span class="dev-chip">Postman</span><span class="dev-chip">JUnit 5</span>
+          </div>
+        </article>
+
+        <article class="dev-card">
+          <div class="dev-card-meta">PENDIDIKAN &amp; SERTIFIKASI</div>
+          <h3 class="dev-card-title">Universitas Komputer Indonesia (UNIKOM)</h3>
+          <p class="dev-card-desc">
+            Sarjana Teknik Informatika (IPK 3.43) · Kepala Divisi Komunikasi &amp; Informasi HMIF UNIKOM (2025).
+          </p>
+          <div class="dev-chips">
+            <span class="dev-chip">Web Developer (BNSP)</span>
+            <span class="dev-chip">Web Developer (LSP Informatika)</span>
+            <span class="dev-chip">CCNA: Intro to Networks</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-bottom" style="padding-top:0; border-top:none;">
+        <div>© 2026 <strong>Randi Zakaria Putra</strong> · Engineering Academy</div>
+        <div style="font-family:var(--font-mono); font-size:11px;">learn to be better · R</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/analytics.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('devThemeBtn');
+      const saved = localStorage.getItem('engineering-academy.v6');
+      try {
+        const parsed = saved ? JSON.parse(saved) : null;
+        if (parsed && parsed.theme === 'dark') document.body.classList.add('dark');
+      } catch (_) {}
+      if (btn) {
+        btn.addEventListener('click', function () {
+          document.body.classList.toggle('dark');
+        });
+      }
+      if (window.eaAnalytics) {
+        window.eaAnalytics.trackEvent('page_view', { page: 'developer' });
+      }
+    })();
+  </script>
+</body>
+</html>
