@@ -13,11 +13,11 @@
   --color-elevated: #ffffff;
   --color-elevated-hover: #fcfdff;
   
-  /* iCraft Deep Navy Ink & Typography */
+  /* iCraft Deep Navy Ink & Typography (WCAG AA Reading Comfort) */
   --color-ink: #0f172a;            /* Rich Obsidian Navy */
-  --color-ink-secondary: #334155;  /* Slate */
-  --color-muted: #64748b;          /* Muted Slate */
-  --color-muted-surface: #475569;
+  --color-ink-secondary: #1e293b;  /* Deep Slate */
+  --color-muted: #475569;          /* Readable Slate */
+  --color-muted-surface: #334155;
   --color-subtle: #94a3b8;
   --color-on-dark: #ffffff;
   --color-on-dark-muted: #cbd5e1;
@@ -79,8 +79,8 @@
   --color-code-function: #c084fc;
   --color-code-number: #f472b6;
 
-  /* Typography Scales */
-  --font-sans: 'Montserrat', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Typography Scales (Plus Jakarta Sans for calm body reading, Montserrat for display) */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-display: 'Montserrat', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;

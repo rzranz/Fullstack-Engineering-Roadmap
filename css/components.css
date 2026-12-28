@@ -2368,3 +2368,573 @@
   color: #94a3b8;
   padding-left: 18px;
 }
+
+
+/* ==========================================================================
+   Reading Comfort Upgrade (All Modes) & FDE/FDS Speaker Presentation UI
+   ========================================================================== */
+
+/* Improved prose measure, line-height & calm visual hierarchy across all modes */
+.hero-lead-text,
+.lesson-main-summary {
+  font-size: 15.5px;
+  line-height: 1.75;
+  max-width: 68ch;
+  color: var(--color-ink-secondary);
+}
+
+.folder-summary,
+.stage-card-desc,
+.methodology-subcopy {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.folder-title {
+  font-size: 15.5px;
+  line-height: 1.38;
+}
+
+.lesson-stage-card {
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.lesson-stage-card p,
+.lesson-stage-card li {
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 72ch;
+}
+
+.lesson-stage-card pre code,
+.code-specimen-body pre {
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.data-table th,
+.data-table td {
+  font-size: 13.5px;
+  line-height: 1.6;
+  padding: 12px 14px;
+}
+
+.mobile-drawer-quick {
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+}
+
+.mode-pill-badge.fdefds {
+  background: var(--color-brand-lime-bg);
+  color: var(--color-brand-lime);
+  border: 1px solid var(--color-brand-lime-border);
+}
+
+/* --- FDE & FDS 60-Second Visual Pitch Section --- */
+.speaker-pitch-section,
+.triad-interactive-section {
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border-ice);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 3vw, 30px);
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.speaker-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+  .speaker-section-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.speaker-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.speaker-cue-banner {
+  background: var(--color-brand-amber-soft);
+  border: 1px solid var(--color-brand-amber-border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+
+.pitch-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .pitch-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pitch-role-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 4px solid var(--color-brand-blue);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pitch-role-card.accent-emerald { border-top-color: var(--color-brand-lime); }
+.pitch-role-card.accent-purple { border-top-color: var(--color-brand-purple); }
+
+.pitch-role-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pitch-role-code {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.pitch-role-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-ink-secondary);
+}
+
+.pitch-role-analogy {
+  font-size: 13px;
+  color: var(--color-brand-blue);
+  background: var(--color-brand-blue-soft);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.pitch-role-card.accent-emerald .pitch-role-analogy {
+  color: var(--color-brand-lime);
+  background: var(--color-brand-lime-bg);
+}
+
+.pitch-role-card.accent-purple .pitch-role-analogy {
+  color: var(--color-brand-purple);
+  background: var(--color-brand-purple-soft);
+}
+
+.pitch-role-lead {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+}
+
+.pitch-role-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.pitch-role-guard {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border-strong);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--color-ink-secondary);
+}
+
+/* --- Interactive Triad Stepper --- */
+.triad-stepper-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.triad-step-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 44px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.triad-step-pill:hover {
+  border-color: var(--color-brand-blue);
+  transform: translateY(-1px);
+}
+
+.triad-step-pill.active {
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.triad-step-pill.active.accent-emerald {
+  background: var(--color-brand-lime);
+  border-color: var(--color-brand-lime);
+  color: #06281e;
+}
+
+.triad-step-pill.active.accent-purple {
+  background: var(--color-brand-purple);
+  border-color: var(--color-brand-purple);
+  color: #ffffff;
+}
+
+.triad-step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.triad-step-actor {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.triad-step-short {
+  font-size: 12px;
+  line-height: 1.35;
+  opacity: 0.9;
+}
+
+.triad-focus-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-ice);
+  border-left: 5px solid var(--color-brand-blue);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.triad-focus-panel.accent-emerald { border-left-color: var(--color-brand-lime); }
+.triad-focus-panel.accent-purple { border-left-color: var(--color-brand-purple); }
+
+.triad-focus-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+
+.triad-focus-tag {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-brand-blue);
+}
+
+.triad-focus-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.triad-focus-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  max-width: 70ch;
+}
+
+.triad-focus-guard {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-soft);
+  font-size: 13.5px;
+  color: var(--color-ink-secondary);
+}
+
+/* --- Module Inline Speaker Note Box --- */
+.module-speaker-box {
+  background: var(--color-brand-amber-soft);
+  border: 1px solid var(--color-brand-amber-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.module-speaker-toggle {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-align: left;
+}
+
+.module-speaker-text {
+  padding: 0 16px 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+/* --- Dedicated Mode Presentasi (7-Slide Speaker Deck) --- */
+.presentation-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 4px 0 24px;
+}
+
+.presentation-shell:fullscreen {
+  background: var(--color-canvas);
+  padding: clamp(20px, 4vw, 48px);
+  overflow-y: auto;
+}
+
+.presentation-topbar,
+.presentation-bottombar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.presentation-meta,
+.presentation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.presentation-counter {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-brand-blue);
+  background: var(--color-brand-blue-soft);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+}
+
+.presentation-stage-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-ice);
+  border-radius: var(--radius-xl);
+  padding: clamp(26px, 4.5vw, 52px);
+  box-shadow: var(--shadow-lg);
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-brand-blue);
+  margin-bottom: 10px;
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.6vw, 40px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  margin-bottom: 12px;
+}
+
+.slide-subtitle {
+  font-size: clamp(15px, 1.8vw, 19px);
+  line-height: 1.65;
+  color: var(--color-muted);
+  max-width: 64ch;
+  margin-bottom: 28px;
+}
+
+.slide-bullets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slide-bullet-card {
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 4px solid var(--color-brand-blue);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+}
+
+.slide-bullet-label {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+.slide-bullet-text {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+}
+
+.slide-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.slide-step-card {
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slide-step-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-brand-blue);
+}
+
+.slide-steps-grid.accent-emerald .slide-step-num {
+  color: var(--color-brand-lime);
+}
+
+.slide-step-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.slide-step-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-secondary);
+}
+
+.slide-triad-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.slide-triad-node {
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-subtle);
+  border-top: 4px solid var(--color-brand-blue);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slide-triad-node.accent-emerald { border-top-color: var(--color-brand-lime); }
+.slide-triad-node.accent-purple { border-top-color: var(--color-brand-purple); }
+
+.slide-triad-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.slide-triad-node h4 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.slide-triad-node p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-ink-secondary);
+}
+
+.slide-dots-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.slide-dot-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--color-elevated);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-muted);
+  transition: all var(--transition-fast);
+}
+
+.slide-dot-btn.active {
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .triad-step-pill,
+  .slide-dot-btn {
+    transition: none;
+    transform: none;
+  }
+}
