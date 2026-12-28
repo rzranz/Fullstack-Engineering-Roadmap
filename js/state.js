@@ -56,6 +56,9 @@
       }
 
       const mode = VALID_MODES.includes(parsed.activeMode) ? parsed.activeMode : 'fullstack';
+      const theme = parsed.themeMigratedLightV1
+        ? (parsed.theme === 'dark' ? 'dark' : 'light')
+        : 'light';
 
       return {
         completed: new Set(Array.isArray(parsed.completed) ? parsed.completed : []),
@@ -65,7 +68,8 @@
         implChecks: parsed.implChecks && typeof parsed.implChecks === 'object' ? parsed.implChecks : {},
         labPassed: parsed.labPassed && typeof parsed.labPassed === 'object' ? parsed.labPassed : {},
         current: typeof parsed.current === 'string' ? parsed.current : null,
-        theme: parsed.theme === 'dark' ? 'dark' : 'light',
+        theme,
+        themeMigratedLightV1: true,
         activeMode: mode,
         speakerMode: Boolean(parsed.speakerMode)
       };
@@ -81,6 +85,7 @@
         labPassed: this.data.labPassed,
         current: this.data.current,
         theme: this.data.theme,
+        themeMigratedLightV1: true,
         activeMode: this.data.activeMode,
         speakerMode: Boolean(this.data.speakerMode)
       };
