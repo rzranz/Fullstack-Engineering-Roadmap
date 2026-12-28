@@ -386,5 +386,59 @@ window.TRACKS = [
     "desc": "5 Pilar Operasional Handling (Overload, Failure, Concurrency, Cache/Storage, Incident) serta Spesifikasi Simulasi Kausalitas Visual & Topologi Flash Sale (Unhandled vs Handled).",
     "icon": "OPS",
     "outcome": "Mampu menerapkan standar handling insiden produksi dan memvisualisasikan perilaku kausal arsitektur."
+  },
+  {
+    "id": "FDE Fase 1-2: Fondasi Lapangan & Prototyping",
+    "name": "FDE 1-2: Fondasi Lapangan & Rapid Prototyping",
+    "mode": "fdefds",
+    "category": "Jalur FDE (Builder Lapangan)",
+    "desc": "Peran Forward Deployed Engineer, prinsip KISS/DRY/YAGNI, membaca FDS dari FDS Specialist, serta membangun prototipe Web/API siap demo klien dengan cepat dan bersih.",
+    "icon": "FDE1",
+    "outcome": "Mampu menerjemahkan FDS menjadi prototipe kerja bersih tanpa over-engineering dan siap direview klien."
+  },
+  {
+    "id": "FDE Fase 3: API, Webhook, Bot & MCP Engineering",
+    "name": "FDE 3: Integrasi API, Webhook, Bot & MCP",
+    "mode": "fdefds",
+    "category": "Jalur FDE (Builder Lapangan)",
+    "desc": "Integrasi sistem klien (REST/GraphQL, Webhook idempotent, Slack/Messaging Bot, MCP Server untuk Plane/Jira/Taiga) lengkap dengan hygiene secret .env dan allowlist.",
+    "icon": "MCP",
+    "outcome": "Mampu menghubungkan aplikasi dan AI agent ke sistem PM/operasional klien secara aman dan andal."
+  },
+  {
+    "id": "FDE Fase 4-5: Forensics, Production & Field Excellence",
+    "name": "FDE 4-5: Forensics, Rilis & Field Excellence",
+    "mode": "fdefds",
+    "category": "Jalur FDE (Builder Lapangan)",
+    "desc": "Investigasi root-cause (stack trace, network payload, state mismatch), developer sanity check, strategi rollback, dan Outbound Handoff Contract ke QA tanpa self-certify.",
+    "icon": "OPS",
+    "outcome": "Mampu menyelesaikan bug sampai akar masalah, menjaga kesiapan environment, dan menyerahkan build rapi ke QA."
+  },
+  {
+    "id": "FDS Fase 1-2: Discovery, FDS Spec & System Modeling",
+    "name": "FDS 1-2: Discovery, FDS Spec & System Modeling",
+    "mode": "fdefds",
+    "category": "Jalur FDS (Arsitek & Delivery)",
+    "desc": "Menggali kebutuhan mentah klien, menyusun Functional Design Spec (aktor, RBAC, state machine, diagram Mermaid, API contract), dan Acceptance Criteria terukur (DoR).",
+    "icon": "FDS1",
+    "outcome": "Mampu mengubah permintaan ambigu klien menjadi FDS yang siap dieksekusi FDE dan siap diuji QA."
+  },
+  {
+    "id": "FDS Fase 3-5: Tiket Tool-Agnostic, Re-Open & Client Delivery",
+    "name": "FDS 3-5: Tiket, Anti-Duplicate, Re-Open & Delivery",
+    "mode": "fdefds",
+    "category": "Jalur FDS (Arsitek & Delivery)",
+    "desc": "Standar tiket lintas PM tool (Plane/Jira/Taiga/Linear), cek Anti-Duplicate semua status board, protokol Re-Open non-destruktif, pisah Bug vs Missed Requirement, dan UAT klien.",
+    "icon": "DLV",
+    "outcome": "Mampu mengelola siklus tiket tanpa duplikasi, memimpin Re-Open berbasis bukti QA, dan mengawal UAT hingga go-live."
+  },
+  {
+    "id": "Kolaborasi Triad (FDS + FDE + QA) & Rencana 30-60-90 Hari",
+    "name": "Playbook Triad (FDS + FDE + QA) & 30-60-90 Hari",
+    "mode": "fdefds",
+    "category": "Playbook Triad & Evaluasi",
+    "desc": "Alur kerja end-to-end Fitur Baru, Bug Pilot Test, dan Integrasi MCP, batas kewenangan keras antar peran (Anti Self-Certify), serta target evaluasi diri 30-60-90 hari.",
+    "icon": "TRI",
+    "outcome": "Mampu menjalankan kolaborasi Triad secara disiplin dan mempresentasikan peran FDE/FDS dengan jelas ke tim atau klien."
   }
 ];
