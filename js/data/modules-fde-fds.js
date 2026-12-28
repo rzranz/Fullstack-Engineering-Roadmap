@@ -13,7 +13,7 @@ window.FDE_FDS_MODULES = [
     summary: 'Pahami apa itu Forward Deployed Engineer (FDE), bedanya dengan Software Engineer biasa, dan mengapa prinsip KISS, DRY, dan YAGNI menjadi senjata utama di proyek klien.',
     speakerNote: 'Jelaskan ke audiens dengan analogi: jika FDS adalah arsitek yang menggambar cetak biru rumah sesuai mau pemilik, maka FDE adalah teknisi lapangan yang turun langsung membangun, memasang listrik/pipa, dan memastikan rumah bisa dipakai hari itu juga.',
     concepts: [
-      ['Definisi Forward Deployed Engineer (FDE)', 'Engineer yang bekerja sangat dekat dengan masalah bisnis klien di lapangan: membangun prototipe cepat, menghubungkan sistem legacy/eksternal, dan menuntaskan bug operasional nyata.'],
+      ['Definisi Forward Deployed Engineer (FDE)', 'Engineer "Fullstack+" lintas disiplin yang terjun langsung ke masalah klien: menguasai Frontend/UI-UX, Backend, Database, Integrasi API/Webhook/MCP, DevOps/Deploy, dasar QA/Testing, serta peka terhadap konteks bisnis & sistem.'],
       ['FDE vs SWE Konvensional', 'SWE produk fokus pada roadmap jangka panjang di balik layar; FDE fokus pada dampak langsung klien (time-to-value cepat) sambil menjaga kode tetap bersih dan aman.'],
       ['KISS, DRY & YAGNI di Lapangan', 'Selesaikan masalah klien yang nyata hari ini. Hindari abstraksi spekulatif atau framework berlapis yang memperlambat iterasi dan menyulitkan tim penerus.'],
       ['Batas Kewenangan FDE (Guardrail)', 'FDE wajib menjalankan developer sanity check (build, lint, unit/smoke test), tetapi TIDAK BOLEH menyatakan pekerjaannya QA Passed. Perubahan scope bisnis wajib dikembalikan ke FDS.']
@@ -368,7 +368,7 @@ async function handleClientWebhook(req, res) {
     summary: 'Memahami peran FDS sebagai jembatan bisnis dan rekayasa: menggali akar masalah klien, memisahkan kebutuhan inti dari keinginan sesaat, dan menjaga kejernihan scope.',
     speakerNote: 'Sampaikan ke audiens: sering kali klien datang membawa "solusi" ("buatin tombol X"), tugas FDS adalah bertanya "masalah apa yang ingin diselesaikan?" agar sistem tidak penuh fitur salah sasaran.',
     concepts: [
-      ['Definisi Forward Deployed Systems (FDS)', 'Spesialis sistem & delivery yang menerjemahkan kebutuhan klien mentah menjadi Functional Design Specification (FDS), tiket terstandar, dan alur rilis yang terukur.'],
+      ['Definisi Forward Deployed Systems (FDS)', 'Jembatan Business Analyst (BA), System Analyst (SA), Arsitektur Informasi UI/UX, dan Delivery Lead: menerjemahkan kebutuhan klien mentah menjadi FDS, kontrak sistem/API, tiket terstandar, dan pengiriman UAT yang terukur.'],
       ['Problem Discovery vs Order Taking', 'Gali konteks operasional, frekuensi kejadian, aktor terdampak, dan dampak bisnis sebelum menulis spesifikasi fitur.'],
       ['Memisahkan Bug vs Missed Requirement', 'Permintaan baru atau aturan yang belum pernah disepakati BUKAN Bug; catat sebagai Task / Enhancement atau Missed Requirement agar metrik kualitas tetap adil.'],
       ['Guardrail FDS', 'FDS menentukan APA yang harus dilakukan sistem dan MENGAPA; detail teknis implementasi (BAGAIMANA) diserahkan ke FDE, dan verifikasi lulus tetap milik QA.']
@@ -825,7 +825,7 @@ window.FDE_FDS_PRESENTATION = {
       badge: 'Arsitek & Delivery',
       accent: 'blue',
       analogy: 'Arsitek Cetak Biru & Manajer Rilis',
-      oneLiner: 'Menerjemahkan masalah klien menjadi FDS yang jelas, tiket rapi, dan pengiriman UAT yang tenang.',
+      oneLiner: 'Jembatan BA + SA + UI/UX Flow + Delivery: menerjemahkan masalah klien menjadi FDS jelas, tiket rapi, dan UAT tenang.',
       owns: ['Functional Design Spec & Mermaid', 'Tiket tool-agnostic & Anti-Duplicate', 'Protokol Re-Open & UAT klien'],
       mustNotDo: 'Tidak boleh menutup tiket sebagai selesai tanpa verifikasi QA Passed.'
     },
@@ -834,7 +834,7 @@ window.FDE_FDS_PRESENTATION = {
       badge: 'Builder Lapangan',
       accent: 'emerald',
       analogy: 'Teknisi & Builder Lapangan',
-      oneLiner: 'Membangun kode bersih, integrasi API/Webhook/MCP, dan menuntaskan bug sampai akar masalah.',
+      oneLiner: 'Engineer Fullstack+ (FE/UI-UX, BE, DB, DevOps, Integrasi MCP/API, dasar QA & peka bisnis) yang membangun solusi dan bereskan bug sampai akar.',
       owns: ['Prototipe cepat (KISS/DRY/YAGNI)', 'Integrasi API, Bot & MCP aman', 'Root-cause forensics & Handoff QA'],
       mustNotDo: 'Tidak boleh self-certify QA Passed atau mengubah scope bisnis diam-diam.'
     },
@@ -843,7 +843,7 @@ window.FDE_FDS_PRESENTATION = {
       badge: 'Penguji Independen',
       accent: 'purple',
       analogy: 'Inspektor Mutu Independen',
-      oneLiner: 'Memastikan setiap fitur dan perbaikan benar-benar lulus uji nyata sebelum sampai ke klien.',
+      oneLiner: 'Gerbang verifikasi independen wajib dalam Agentic AI Team: memastikan setiap fitur dan fix benar-benar lulus uji nyata sebelum ke klien.',
       owns: ['Shift-Left review DoR & edge cases', 'Uji SIT/UAT/Automation/Performance', 'Keputusan Pass/Fail berbasis bukti'],
       mustNotDo: 'Tidak boleh melaporkan bug tanpa bukti nyata atau melewatkan regresi.'
     }
