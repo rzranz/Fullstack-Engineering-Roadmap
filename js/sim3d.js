@@ -44,6 +44,7 @@
       defaultRps: 3600,
       maxRps: 12000,
       actionLabel: '⚡ Spike 10.000 RPS',
+      fundamentalExplain: 'Bayangkan kasir toko hanya bisa melayani 1 orang per detik, tapi 10.000 pembeli menyerbu pintu bersamaan. Sebelum masuk ke brankas stok (Database), kita butuh satpam antrean (Waiting Room) dan papan tulis cepat (Redis) agar kasir tidak pingsan dan stok tidak terjual ganda.',
       unhandledExplain: 'Semua request menembus App Server langsung berebut baris stok di Primary DB (kapasitas 800 RPS). DB mengantre (Row Lock), paket melambat & menumpuk merah.',
       handledExplain: 'Waiting Room/Rate Limiter memantulkan kelebihan RPS (HTTP 429 Fail-Fast). Redis Lua mengunci stok atomik di RAM (15k/s), lalu Kafka meratakan penulisan ke Primary DB.',
       unhandled: {
@@ -84,6 +85,7 @@
       defaultRps: 4200,
       maxRps: 10000,
       actionLabel: '💥 Expire Hot Cache Key',
+      fundamentalExplain: 'Cache itu seperti catatan contekan di meja agar tidak perlu bolak-balik ke perpustakaan (Database). Jika catatan contekan tiba-tiba hilang saat ribuan murid bertanya soal yang sama, semua orang berlari ke perpustakaan bersamaan dan membuat macet total.',
       unhandledExplain: 'Saat TTL kunci Redis habis, ribuan request cache-miss langsung menembus ke Primary DB secara serentak (Thundering Herd) hingga DB tumbang.',
       handledExplain: 'Singleflight Coalescing menahan ribuan miss di memori App, mengirim hanya 1 Leader Packet emas ke DB, lalu mengisi ulang Redis dengan TTL Jitter.',
       unhandled: {
@@ -124,6 +126,7 @@
       defaultRps: 3000,
       maxRps: 8000,
       actionLabel: '🔥 Toggle Degradasi Tax API',
+      fundamentalExplain: 'Sama seperti sekring listrik (MCB) di rumah: saat satu alat korsleting, sekring langsung memutus arus bagian itu saja supaya seluruh rumah tidak ikut padam. Di backend, Circuit Breaker memutus panggilan ke API luar yang macet agar fitur lain tetap hidup.',
       unhandledExplain: 'Timeout 30s tanpa isolasi thread: seluruh thread pool Checkout tersandera menunggu External Tax API yang lambat hingga fitur login ikut lumpuh.',
       handledExplain: 'Bulkhead mengisolasi pool + Timeout 2s + Circuit Breaker terbuka (OPEN <1ms) mengalirkan request ke Fallback Tax Estimator hijau agar Checkout tetap sehat.',
       unhandled: {
@@ -164,6 +167,7 @@
       defaultRps: 2400,
       maxRps: 6000,
       actionLabel: '🌐 Toggle Glitch Jaringan',
+      fundamentalExplain: 'Menulis ke dua tempat terpisah (Database lalu Kafka) ibarat mencatat transaksi di buku kas lalu menelepon gudang secara manual—kalau sinyal putus di tengah jalan, uang sudah masuk tapi barang tidak pernah dikirim. Pola Outbox memastikan keduanya selalu sinkron.',
       unhandledExplain: 'Aplikasi menulis ke PostgreSQL lalu memanggil Kafka secara terpisah. Saat jaringan berkedip, paket ke Kafka rontok merah -> pesanan tersimpan tapi gudang tidak tahu!',
       handledExplain: 'Order + catatan Outbox ditulis dalam 1 transaksi ACID DB yang sama. Debezium CDC membaca WAL log lalu mengirim At-Least-Once ke Kafka (0 hilang).',
       unhandled: {
@@ -206,6 +210,7 @@
       defaultRps: 3200,
       maxRps: 8000,
       actionLabel: '📶 Simulasi Packet Loss Mobile',
+      fundamentalExplain: 'Bayangkan jalan tol satu lajur: jika 1 mobil mogok di depan, semua mobil di belakang ikut macet (Head-of-Line Blocking). HTTP/3 membuka banyak lajur independen sekaligus, sementara Edge Proxy membantu memeriksa tiket enkripsi (SSL) di gerbang depan agar server utama tidak kelelahan.',
       unhandledExplain: 'HTTP/1.1 + dekripsi TLS dilakukan langsung di CPU App Server: satu paket lambat menahan antrean di belakangnya (HoL Blocking) dan CPU habis mendekripsi SSL.',
       handledExplain: 'Anycast Edge + HTTP/3 QUIC (UDP 0-RTT) membebaskan koneksi dari HoL Blocking, melakukan SSL Offloading di L7 Proxy, lalu memakai mTLS aman di internal.',
       unhandled: {
@@ -244,6 +249,7 @@
       defaultRps: 4500,
       maxRps: 10000,
       actionLabel: '🛰️ Burst GPS 8.000 RPS',
+      fundamentalExplain: 'Short Polling itu seperti penumpang yang bertanya "sudah sampai?" setiap 1 detik meski tidak ada perubahan—boros tenaga dan bikin server penuh. Dengan gRPC dan SSE, data dikirim ringkas dan server cukup mengirim kabar otomatis hanya saat posisi kurir benar-benar bergerak.',
       unhandledExplain: 'Operator memakai Short Polling tiap 1 detik dan kurir mengirim JSON besar berulang: Load Balancer & server penuh oleh ribuan respons kosong dan overhead header.',
       handledExplain: 'Kurir mengirim biner ringan via gRPC (HTTP/2), diproses Location Engine, lalu dialirkan satu arah dengan HTTP/2 Server-Sent Events (SSE) ke browser operator.',
       unhandled: {
@@ -282,6 +288,7 @@
       defaultRps: 3800,
       maxRps: 8000,
       actionLabel: '📱 Gelombang User 1 IP NAT',
+      fundamentalExplain: 'Jika data login disimpan di memori satu server tertentu, ribuan pengguna dari Wi-Fi kantor/operator yang sama (1 IP NAT) akan dipaksa masuk ke satu loket saja sampai jebol, sementara loket lain kosong. Dengan memindah sesi ke Redis bersama, semua loket bisa melayani secara adil.',
       unhandledExplain: 'Sesi tersimpan di RAM lokal sehingga LB memakai IP Hash: ribuan user seluler dari 1 IP NAT publik semuanya dilempar ke App-1 (100% OVERLOAD) sementara App-2 & App-3 menganggur!',
       handledExplain: 'Sesi dipindah ke klaster Redis eksternal sehingga App menjadi Stateless. LB memakai Least Connections dan membagi paket merata ke ketiga server (~45% beban masing-masing).',
       unhandled: {
@@ -330,6 +337,7 @@
       defaultRps: 5000,
       maxRps: 10000,
       actionLabel: '📡 Lonjakan Sensor 9.000/s',
+      fundamentalExplain: 'Menulis data sensor ke Database B-Tree biasa ibarat merapikan buku ke 6 rak abjad berbeda setiap kali 1 halaman datang—sangat lambat karena bolak-balik disk. LSM-Tree cukup menumpuk catatan berurutan di kertas cepat (RAM) dulu, baru dirapikan ke rak secara berkala.',
       unhandledExplain: 'PostgreSQL tunggal dengan 6 secondary index harus memperbarui 7 struktur pohon B-Tree secara acak di disk di tiap INSERT -> Disk I/O jenuh & antrean meluap!',
       handledExplain: 'Mesin LSM-Tree (Cassandra/TimescaleDB) menulis cepat secara berurutan ke MemTable (RAM) + WAL, lalu menggabungkan SSTables secara periodik di latar belakang.',
       unhandled: {
@@ -368,6 +376,7 @@
       defaultRps: 4500,
       maxRps: 9000,
       actionLabel: '🌟 Simulasi Celebrity Hotspot',
+      fundamentalExplain: 'Jika semua pelanggan satu kota hanya belanja di 1 kasir (Single DB / Hotspot), antrean pasti meledak. Sharding memecah data secara merata ke banyak kasir paralel, dan Read Replica menyediakan layar informasi terpisah agar orang yang sekadar membaca tidak mengganggu antrean bayar.',
       unhandledExplain: 'Range-based sharding atau 1 Primary DB menyebabkan seluruh trafik baca & tulis terpusat di Shard-1 (OVERLOAD 100%+) sementara Shard-2 hampir kosong.',
       handledExplain: 'Consistent Hashing dengan Virtual Nodes memecah tulis merata ke 3 Shard, sementara Read Replicas menyerap mayoritas kueri baca dengan konsistensi Quorum (R+W>N).',
       unhandled: {
@@ -410,6 +419,7 @@
       defaultRps: 2000,
       maxRps: 5000,
       actionLabel: '⏸️ Simulasikan GC Pause 14s',
+      fundamentalExplain: 'Bayangkan kunci kamar hotel yang otomatis kedaluwarsa: tamu pertama tertidur lama (GC Pause), lalu tamu kedua sudah masuk memakai kunci baru. Tanpa nomor urut izin (Fencing Token), tamu pertama yang tiba-tiba terbangun bisa mengacak-acak kamar yang sama dan memicu transfer dana ganda.',
       unhandledExplain: 'Worker-1 kena GC Pause 14s melampaui TTL Lock 10s. Worker-2 masuk & transfer dana, lalu Worker-1 bangun dan menulis transfer ke-2 -> DOUBLE DEBIT!',
       handledExplain: 'Lock menerbitkan Fencing Token monotonik (#33, #34). Saat Worker-1 bangun membawa token lama #33, Storage langsung menolak (FAIL-FAST) karena #33 < #34!',
       unhandled: {
@@ -454,6 +464,7 @@
       defaultRps: 3000,
       maxRps: 7000,
       actionLabel: '🕵️ Lacak Trace-ID & Bot WAF',
+      fundamentalExplain: 'Mencari penyebab lemot di puluhan microservice tanpa Trace-ID ibarat melacak paket hilang tanpa nomor resi. OpenTelemetry menempelkan satu nomor resi (Trace-ID) dari depan sampai belakang, sementara WAF menyaring bot nakal di pagar depan dan Canary menguji rilis baru ke 5% user dulu.',
       unhandledExplain: 'Log teks terpisah di tiap service tanpa Trace-ID membuat bottleneck N+1 di Service B tersembunyi (latensi 9s walau CPU < 30%), serta bot menembus origin.',
       handledExplain: 'Cloudflare WAF memantulkan bot di edge (FAIL-FAST), Canary Router mengirim 5% trafik ke v2 aman, dan OpenTelemetry Trace-ID menyorot span lambat secara instan.',
       unhandled: {
@@ -516,6 +527,7 @@
 
       this.rafId = null;
       this.lastTime = performance.now();
+      this.animTime = 0;
 
       this.renderShell();
       this.resetSimulationState();
@@ -564,6 +576,19 @@
 
           <div class="sim-scenario-tabs" aria-label="Pilih topik System Design">
             ${scenarioButtons}
+          </div>
+
+          <!-- Step 1: Dasar Fundamental (Pemula) -> Step 2: Penjelasan Teknis Kausal -->
+          <div class="sim-fundamental-box">
+            <div class="sim-fundamental-head">
+              <span class="sim-fundamental-badge">1. DASAR FUNDAMENTAL (PEMULA)</span>
+              <span class="sim-fundamental-sub">Analogi sederhana sebelum masuk ke arsitektur teknis</span>
+            </div>
+            <p class="sim-fundamental-text">${scenario.fundamentalExplain || ''}</p>
+          </div>
+
+          <div class="sim-tech-divider">
+            <span>2. PENJELASAN TEKNIS KAUSAL (UNHANDLED VS BEST PRACTICE)</span>
           </div>
 
           <!-- Behind-the-Scenes Explanation Comparison -->
@@ -1267,6 +1292,22 @@
       }
     }
 
+    getRoleFriendlyName(role) {
+      const names = {
+        traffic_source: 'Client / Pengguna (Monitor)',
+        stateless_compute: 'Server Aplikasi (Server Rack)',
+        external_api: 'External API Server (Cloud Rack)',
+        acid_storage: 'Database Utama (Silinder DB)',
+        memory_lock: 'Cache / Memori RAM (Chip)',
+        rate_limiter: 'Gerbang Proteksi / Rate Limiter',
+        circuit_breaker: 'Sekring Circuit Breaker (Gate)',
+        load_leveler: 'Antrean Pesan / Pipeline',
+        coalescer: 'Pipeline Penggabung (Coalescer)',
+        fallback_service: 'Node Cadangan / Replika (✓)'
+      };
+      return names[role] || role;
+    }
+
     updateInspector() {
       const box = this.mountEl.querySelector('#simInspector');
       if (!box) return;
@@ -1277,9 +1318,9 @@
       const loadPct = Math.round(st.loadRatio * 100);
       box.innerHTML = `
         <strong>${st.node.label}</strong>
-        <span>Role: ${st.node.role}</span>
+        <span>Aset: ${this.getRoleFriendlyName(st.node.role)}</span>
         <span>Kapasitas: ${st.effectiveCap.toLocaleString('id-ID')} RPS</span>
-        <span>Beban: <b style="color:${loadPct > 100 ? '#fb7185' : '#38bdf8'}">${loadPct}%</b></span>
+        <span>Beban: <b style="color:${loadPct > 100 ? '#fb7185' : (loadPct > 80 ? '#f59e0b' : '#10b981')}">${loadPct}%</b></span>
       `;
     }
 
@@ -1405,7 +1446,7 @@
       return pTop[0];
     }
 
-    drawIsoCylinder(wx, wy, wz, radius, height, colors) {
+    drawIsoCylinder(wx, wy, wz, radius, height, colors, st) {
       const ctx = this.ctx;
       const centerBot = this.isoProject(wx, wy, wz);
       const centerTop = this.isoProject(wx, wy + height, wz);
@@ -1413,14 +1454,14 @@
       const ry = rx * 0.52;
 
       ctx.save();
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
       ctx.beginPath();
-      ctx.ellipse(centerBot.x + 4, centerBot.y + 4, rx, ry, 0, 0, Math.PI * 2);
+      ctx.ellipse(centerBot.x + 4, centerBot.y + 5, rx * 1.04, ry * 1.04, 0, 0, Math.PI * 2);
       ctx.fill();
 
       const grad = ctx.createLinearGradient(centerBot.x - rx, 0, centerBot.x + rx, 0);
       grad.addColorStop(0, colors.left);
-      grad.addColorStop(0.65, colors.right);
+      grad.addColorStop(0.55, colors.right);
       grad.addColorStop(1, colors.left);
 
       ctx.fillStyle = grad;
@@ -1431,24 +1472,413 @@
       ctx.closePath();
       ctx.fill();
       ctx.strokeStyle = colors.stroke;
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.1;
       ctx.stroke();
 
-      for (const frac of [0.35, 0.68]) {
+      // Two prominent stacked platter grooves so beginners immediately recognize a Database Drum
+      for (const frac of [0.34, 0.67]) {
         const ring = this.isoProject(wx, wy + height * frac, wz);
         ctx.beginPath();
         ctx.ellipse(ring.x, ring.y, rx, ry, 0, 0, Math.PI);
-        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.strokeStyle = 'rgba(9, 17, 36, 0.58)';
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(ring.x, ring.y + 2, rx * 0.98, ry * 0.96, 0, 0, Math.PI);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+        ctx.lineWidth = 1;
         ctx.stroke();
       }
 
+      // Top elliptical cap + inner platter ring
       ctx.fillStyle = colors.top;
       ctx.beginPath();
       ctx.ellipse(centerTop.x, centerTop.y, rx, ry, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = colors.stroke;
+      ctx.lineWidth = 1.1;
       ctx.stroke();
 
+      ctx.beginPath();
+      ctx.ellipse(centerTop.x, centerTop.y, rx * 0.62, ry * 0.62, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Status LED on front-top rim
+      const ledPos = this.isoProject(wx, wy + height * 0.84, wz + radius * 0.85);
+      ctx.fillStyle = colors.led;
+      ctx.shadowColor = colors.led;
+      ctx.shadowBlur = 7;
+      ctx.beginPath();
+      ctx.arc(ledPos.x, ledPos.y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // 1. traffic_source: 3D Isometric Laptop / Monitor Workstation + User Icon Badge
+    drawClientWorkstation(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      const baseColors = { top: '#1e293b', left: '#0f172a', right: '#334155', stroke: colors.stroke };
+
+      // Keyboard / desk base pad
+      this.drawIsoBox(wx, wy, wz, 1.42, 0.14, 1.05, baseColors);
+      // Monitor stand neck
+      this.drawIsoBox(wx - 0.18, wy + 0.14, wz - 0.18, 0.28, 0.32, 0.28, baseColors);
+      // Monitor chassis
+      this.drawIsoBox(wx - 0.18, wy + 0.44, wz - 0.18, 1.28, 0.86, 0.24, colors);
+
+      // Glowing display screen face (front-left face of the monitor)
+      const sTL = this.isoProject(wx - 0.18 - 0.54, wy + 1.22, wz - 0.18 + 0.13);
+      const sTR = this.isoProject(wx - 0.18 + 0.54, wy + 1.22, wz - 0.18 + 0.13);
+      const sBR = this.isoProject(wx - 0.18 + 0.54, wy + 0.52, wz - 0.18 + 0.13);
+      const sBL = this.isoProject(wx - 0.18 - 0.54, wy + 0.52, wz - 0.18 + 0.13);
+
+      ctx.save();
+      ctx.fillStyle = '#071426';
+      ctx.beginPath();
+      ctx.moveTo(sTL.x, sTL.y);
+      ctx.lineTo(sTR.x, sTR.y);
+      ctx.lineTo(sBR.x, sBR.y);
+      ctx.lineTo(sBL.x, sBL.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = colors.led;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Subtle glowing UI bars on screen
+      ctx.strokeStyle = colors.led;
+      ctx.globalAlpha = 0.78;
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 3; i++) {
+        const f = 0.28 + i * 0.24;
+        const lx = sTL.x + (sBL.x - sTL.x) * f;
+        const ly = sTL.y + (sBL.y - sTL.y) * f;
+        const rx = sTR.x + (sBR.x - sTR.x) * f;
+        const ry = sTR.y + (sBR.y - sTR.y) * f;
+        const barLen = i === 0 ? 0.55 : (i === 1 ? 0.82 : 0.68);
+        ctx.beginPath();
+        ctx.moveTo(lx + (rx - lx) * 0.12, ly + (ry - ly) * 0.12);
+        ctx.lineTo(lx + (rx - lx) * barLen, ly + (ry - ly) * barLen);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Small keyboard key strip on base
+      const k1 = this.isoProject(wx - 0.48, wy + 0.15, wz + 0.12);
+      const k2 = this.isoProject(wx + 0.48, wy + 0.15, wz + 0.12);
+      const k3 = this.isoProject(wx + 0.48, wy + 0.15, wz + 0.42);
+      const k4 = this.isoProject(wx - 0.48, wy + 0.15, wz + 0.42);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.beginPath();
+      ctx.moveTo(k1.x, k1.y); ctx.lineTo(k2.x, k2.y); ctx.lineTo(k3.x, k3.y); ctx.lineTo(k4.x, k4.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // User Icon Badge floating slightly above monitor
+      const badge = this.isoProject(wx - 0.1, wy + 1.54, wz - 0.1);
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = colors.led;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(badge.x, badge.y, 9.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // User head & shoulders silhouette
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.arc(badge.x, badge.y - 2.6, 2.7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(badge.x, badge.y + 4.8, 4.8, Math.PI, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 2. stateless_compute / external_api: 3D Server Rack Tower with 3 Blade Slots + Blinking LEDs
+    drawServerRack(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      const w = 1.24, h = 1.72, d = 1.24;
+      const hw = w / 2, hd = d / 2;
+
+      // Main tall isometric server chassis
+      this.drawIsoBox(wx, wy, wz, w, h, d, colors);
+
+      ctx.save();
+      // Draw 3 horizontal server blade slots on the front-left face (+z)
+      for (let i = 0; i < 3; i++) {
+        const yBot = wy + 0.22 + i * 0.48;
+        const yTop = yBot + 0.32;
+
+        const p1 = this.isoProject(wx - hw + 0.1, yTop, wz + hd + 0.01);
+        const p2 = this.isoProject(wx + hw - 0.1, yTop, wz + hd + 0.01);
+        const p3 = this.isoProject(wx + hw - 0.1, yBot, wz + hd + 0.01);
+        const p4 = this.isoProject(wx - hw + 0.1, yBot, wz + hd + 0.01);
+
+        ctx.fillStyle = 'rgba(9, 17, 36, 0.72)';
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        // Blinking status LED dots on each blade
+        const blink = Math.sin(this.animTime * (st.status === 'OVERLOAD' ? 12 : 4.5) + i * 1.7) > -0.25;
+        const led1 = this.isoProject(wx + hw - 0.24, (yBot + yTop) * 0.5, wz + hd + 0.02);
+        const led2 = this.isoProject(wx + hw - 0.42, (yBot + yTop) * 0.5, wz + hd + 0.02);
+
+        ctx.fillStyle = blink ? colors.led : 'rgba(255, 255, 255, 0.22)';
+        ctx.shadowColor = colors.led;
+        ctx.shadowBlur = blink ? 6 : 0;
+        ctx.beginPath();
+        ctx.arc(led1.x, led1.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+        ctx.beginPath();
+        ctx.arc(led2.x, led2.y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Subtle side ventilation grille on front-right face (+x)
+      for (let i = 0; i < 4; i++) {
+        const yLine = wy + 0.28 + i * 0.34;
+        const v1 = this.isoProject(wx + hw + 0.01, yLine, wz - hd + 0.18);
+        const v2 = this.isoProject(wx + hw + 0.01, yLine, wz + hd - 0.18);
+        ctx.strokeStyle = 'rgba(9, 17, 36, 0.45)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(v1.x, v1.y); ctx.lineTo(v2.x, v2.y);
+        ctx.stroke();
+      }
+
+      // External API cloud/globe ring emblem on top face
+      if (st.node.role === 'external_api') {
+        const topC = this.isoProject(wx, wy + h + 0.02, wz);
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.ellipse(topC.x, topC.y, 9, 5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(topC.x - 9, topC.y); ctx.lineTo(topC.x + 9, topC.y);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // 3. memory_lock: 3D Fast Memory Chip (Flat IC Package + Metallic Pins + Glowing RAM Bar)
+    drawMemoryChip(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      const w = 1.48, h = 0.54, d = 1.48;
+      const hw = w / 2, hd = d / 2;
+
+      ctx.save();
+      // Metallic IC pins protruding from front-left (+z) and front-right (+x) bottom edges
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2.6;
+      for (let i = 0; i < 4; i++) {
+        const off = -0.45 + i * 0.3;
+        // Front-left pins
+        const pIn1 = this.isoProject(wx + off, wy + 0.16, wz + hd);
+        const pOut1 = this.isoProject(wx + off, wy + 0.02, wz + hd + 0.24);
+        ctx.beginPath(); ctx.moveTo(pIn1.x, pIn1.y); ctx.lineTo(pOut1.x, pOut1.y); ctx.stroke();
+
+        // Front-right pins
+        const pIn2 = this.isoProject(wx + hw, wy + 0.16, wz + off);
+        const pOut2 = this.isoProject(wx + hw + 0.24, wy + 0.02, wz + off);
+        ctx.beginPath(); ctx.moveTo(pIn2.x, pIn2.y); ctx.lineTo(pOut2.x, pOut2.y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Main sleek chip body elevated slightly above pins
+      this.drawIsoBox(wx, wy + 0.14, wz, w, h, d, colors);
+
+      // Etched inner silicon die & glowing RAM utilization bar on top face
+      ctx.save();
+      const d1 = this.isoProject(wx - 0.44, wy + 0.69, wz - 0.44);
+      const d2 = this.isoProject(wx + 0.44, wy + 0.69, wz - 0.44);
+      const d3 = this.isoProject(wx + 0.44, wy + 0.69, wz + 0.44);
+      const d4 = this.isoProject(wx - 0.44, wy + 0.69, wz + 0.44);
+
+      ctx.fillStyle = 'rgba(9, 17, 36, 0.55)';
+      ctx.beginPath();
+      ctx.moveTo(d1.x, d1.y); ctx.lineTo(d2.x, d2.y); ctx.lineTo(d3.x, d3.y); ctx.lineTo(d4.x, d4.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Glowing RAM indicator bar along top center
+      const fillFrac = Math.max(0.28, Math.min(1, st.loadRatio > 0 ? st.loadRatio : 0.45));
+      const bStart = this.isoProject(wx - 0.32, wy + 0.70, wz);
+      const bEnd = this.isoProject(wx - 0.32 + 0.64 * fillFrac, wy + 0.70, wz);
+      ctx.strokeStyle = colors.led;
+      ctx.shadowColor = colors.led;
+      ctx.shadowBlur = 8;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(bStart.x, bStart.y);
+      ctx.lineTo(bEnd.x, bEnd.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 4. rate_limiter / circuit_breaker: 3D Security Shield / Traffic Gate with Barrier Beam
+    drawSecurityGate(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      const isBlocked = st.status === 'FAIL-FAST' || st.status === 'OVERLOAD' || (st.node.role === 'circuit_breaker' && this.breakerState === 'OPEN');
+
+      // Back pillar (-z)
+      this.drawIsoBox(wx, wy, wz - 0.56, 0.36, 1.48, 0.34, colors);
+
+      // Energy status barrier beam between pillars
+      const bTL = this.isoProject(wx, wy + 1.32, wz - 0.4);
+      const bTR = this.isoProject(wx, wy + 1.32, wz + 0.4);
+      const bBR = this.isoProject(wx, wy + 0.12, wz + 0.4);
+      const bBL = this.isoProject(wx, wy + 0.12, wz - 0.4);
+
+      ctx.save();
+      ctx.fillStyle = isBlocked ? 'rgba(239, 68, 68, 0.42)' : 'rgba(16, 185, 129, 0.26)';
+      ctx.beginPath();
+      ctx.moveTo(bTL.x, bTL.y); ctx.lineTo(bTR.x, bTR.y); ctx.lineTo(bBR.x, bBR.y); ctx.lineTo(bBL.x, bBL.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Horizontal glowing laser/barrier bars
+      ctx.strokeStyle = isBlocked ? '#f87171' : colors.led;
+      ctx.shadowColor = isBlocked ? '#ef4444' : colors.led;
+      ctx.shadowBlur = 7;
+      ctx.lineWidth = isBlocked ? 2.4 : 1.5;
+      for (const fy of [0.35, 0.72, 1.08]) {
+        const l1 = this.isoProject(wx, wy + fy, wz - 0.4);
+        const l2 = this.isoProject(wx, wy + fy, wz + 0.4);
+        ctx.beginPath(); ctx.moveTo(l1.x, l1.y); ctx.lineTo(l2.x, l2.y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Front pillar (+z)
+      this.drawIsoBox(wx, wy, wz + 0.56, 0.36, 1.48, 0.34, colors);
+      // Top archway lintel spanning both pillars
+      this.drawIsoBox(wx, wy + 1.46, wz, 0.42, 0.24, 1.52, colors);
+
+      // Shield badge centered on archway top
+      const sh = this.isoProject(wx, wy + 1.72, wz);
+      ctx.save();
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = isBlocked ? '#f87171' : colors.led;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(sh.x, sh.y - 8);
+      ctx.lineTo(sh.x + 7.5, sh.y - 4.5);
+      ctx.lineTo(sh.x + 6, sh.y + 3.5);
+      ctx.lineTo(sh.x, sh.y + 8.5);
+      ctx.lineTo(sh.x - 6, sh.y + 3.5);
+      ctx.lineTo(sh.x - 7.5, sh.y - 4.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. load_leveler / coalescer: 3D Message Pipeline / Conveyor Drum with Moving Slot Bars
+    drawMessagePipeline(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      const baseColors = { top: '#1e293b', left: '#0f172a', right: '#334155', stroke: colors.stroke };
+
+      // Support cradle legs
+      this.drawIsoBox(wx - 0.48, wy, wz, 0.26, 0.32, 0.96, baseColors);
+      this.drawIsoBox(wx + 0.48, wy, wz, 0.26, 0.32, 0.96, baseColors);
+
+      // Horizontal channeled pipeline body
+      this.drawIsoBox(wx, wy + 0.28, wz, 1.62, 0.82, 0.92, colors);
+
+      ctx.save();
+      // Left & right pipe flange rims
+      const leftEnd = this.isoProject(wx - 0.81, wy + 0.69, wz);
+      const rightEnd = this.isoProject(wx + 0.81, wy + 0.69, wz);
+      ctx.fillStyle = '#091124';
+      ctx.strokeStyle = colors.stroke;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(rightEnd.x, rightEnd.y, 7.5, 11.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Translucent inspection window on front face (+z) with animated moving message slot bars
+      const w1 = this.isoProject(wx - 0.64, wy + 0.96, wz + 0.47);
+      const w2 = this.isoProject(wx + 0.64, wy + 0.96, wz + 0.47);
+      const w3 = this.isoProject(wx + 0.64, wy + 0.44, wz + 0.47);
+      const w4 = this.isoProject(wx - 0.64, wy + 0.44, wz + 0.47);
+
+      ctx.fillStyle = 'rgba(9, 17, 36, 0.78)';
+      ctx.beginPath();
+      ctx.moveTo(w1.x, w1.y); ctx.lineTo(w2.x, w2.y); ctx.lineTo(w3.x, w3.y); ctx.lineTo(w4.x, w4.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      // Moving conveyor slot bars inside the window
+      const flowSpeed = st.status === 'OVERLOAD' ? 0.35 : 0.85;
+      for (let i = 0; i < 4; i++) {
+        const prog = ((this.animTime * flowSpeed) + i * 0.25) % 1;
+        const bx = wx - 0.56 + prog * 1.12;
+        const bTop = this.isoProject(bx, wy + 0.88, wz + 0.48);
+        const bBot = this.isoProject(bx, wy + 0.52, wz + 0.48);
+        ctx.strokeStyle = colors.led;
+        ctx.shadowColor = colors.led;
+        ctx.shadowBlur = 5;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(bTop.x, bTop.y);
+        ctx.lineTo(bBot.x, bBot.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 6. fallback_service: 3D Compact Backup Node with Checkmark Badge
+    drawFallbackNode(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      // Compact main chassis + top accent cap
+      this.drawIsoBox(wx, wy, wz, 1.16, 0.84, 1.16, colors);
+      this.drawIsoBox(wx, wy + 0.84, wz, 0.96, 0.16, 0.96, {
+        top: colors.top, left: colors.right, right: colors.left, stroke: colors.stroke
+      });
+
+      // Crisp circular Checkmark Badge on top
+      const topC = this.isoProject(wx, wy + 1.04, wz);
+      ctx.save();
+      ctx.fillStyle = '#064e3b';
+      ctx.strokeStyle = colors.led;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(topC.x, topC.y, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Checkmark stroke
+      ctx.strokeStyle = '#ecfdf5';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(topC.x - 4, topC.y + 0.5);
+      ctx.lineTo(topC.x - 1, topC.y + 3.5);
+      ctx.lineTo(topC.x + 4.5, topC.y - 3);
+      ctx.stroke();
       ctx.restore();
     }
 
@@ -1456,24 +1886,33 @@
       const role = st.node.role;
       if (st.status === 'OVERLOAD') {
         const pulse = 0.5 + 0.5 * Math.sin(st.pulsePhase);
-        return { top: pulse > 0.5 ? '#ef4444' : '#dc2626', left: '#991b1b', right: '#b91c1c', stroke: '#fca5a5' };
+        return { top: pulse > 0.5 ? '#ef4444' : '#dc2626', left: '#991b1b', right: '#b91c1c', stroke: '#fca5a5', led: '#ef4444' };
       }
-      if (st.status === 'FAIL-FAST') return { top: '#f59e0b', left: '#92400e', right: '#b45309', stroke: '#fde68a' };
-      if (st.status === 'COALESCING') return { top: '#facc15', left: '#854d0e', right: '#ca8a04', stroke: '#fef08a' };
+      if (st.status === 'WARNING') {
+        return { top: '#f59e0b', left: '#92400e', right: '#b45309', stroke: '#fde68a', led: '#f59e0b' };
+      }
+      if (st.status === 'FAIL-FAST') {
+        return { top: '#f59e0b', left: '#92400e', right: '#b45309', stroke: '#fde68a', led: '#f59e0b' };
+      }
+      if (st.status === 'COALESCING') {
+        return { top: '#facc15', left: '#854d0e', right: '#ca8a04', stroke: '#fef08a', led: '#facc15' };
+      }
 
+      // Healthy state (load <= 80%): distinct role identity + emerald healthy LED accent
       switch (role) {
-        case 'traffic_source': return { top: '#38bdf8', left: '#0369a1', right: '#0284c7', stroke: '#bae6fd' };
+        case 'traffic_source': return { top: '#38bdf8', left: '#0369a1', right: '#0284c7', stroke: '#bae6fd', led: '#10b981' };
         case 'rate_limiter':
-        case 'circuit_breaker': return { top: '#8b5cf6', left: '#4c1d95', right: '#6d28d9', stroke: '#ddd6fe' };
-        case 'memory_lock': return { top: '#ec4899', left: '#831843', right: '#be185d', stroke: '#fbcfe8' };
-        case 'load_leveler': return { top: '#a855f7', left: '#581c87', right: '#7e22ce', stroke: '#e9d5ff' };
-        case 'acid_storage': return { top: '#2563eb', left: '#1e3a8a', right: '#1d4ed8', stroke: '#93c5fd' };
-        case 'fallback_service': return { top: '#10b981', left: '#064e3b', right: '#047857', stroke: '#a7f3d0' };
+        case 'circuit_breaker': return { top: '#8b5cf6', left: '#4c1d95', right: '#6d28d9', stroke: '#ddd6fe', led: '#10b981' };
+        case 'memory_lock': return { top: '#ec4899', left: '#831843', right: '#be185d', stroke: '#fbcfe8', led: '#10b981' };
+        case 'load_leveler':
+        case 'coalescer': return { top: '#a855f7', left: '#581c87', right: '#7e22ce', stroke: '#e9d5ff', led: '#10b981' };
+        case 'acid_storage': return { top: '#2563eb', left: '#1e3a8a', right: '#1d4ed8', stroke: '#93c5fd', led: '#10b981' };
+        case 'fallback_service': return { top: '#10b981', left: '#064e3b', right: '#047857', stroke: '#a7f3d0', led: '#34d399' };
         case 'external_api':
           return this.taxDegraded
-            ? { top: '#ef4444', left: '#7f1d1d', right: '#991b1b', stroke: '#fca5a5' }
-            : { top: '#06b6d4', left: '#164e63', right: '#0e7490', stroke: '#a5f3fc' };
-        default: return { top: '#3b82f6', left: '#1e3a8a', right: '#1d4ed8', stroke: '#bfdbfe' };
+            ? { top: '#ef4444', left: '#7f1d1d', right: '#991b1b', stroke: '#fca5a5', led: '#ef4444' }
+            : { top: '#06b6d4', left: '#164e63', right: '#0e7490', stroke: '#a5f3fc', led: '#10b981' };
+        default: return { top: '#3b82f6', left: '#1e3a8a', right: '#1d4ed8', stroke: '#bfdbfe', led: '#10b981' };
       }
     }
 
@@ -1569,17 +2008,49 @@
 
         const [wx, , wz] = node.pos;
         const colors = this.getNodeColors(st);
-        const height = node.role === 'acid_storage' ? 1.65 : (node.role === 'rate_limiter' || node.role === 'circuit_breaker' ? 1.35 : 1.15);
+        let labelHeight = 1.4;
 
         this.drawPhysicalQueue(st);
 
-        if (node.role === 'acid_storage') {
-          this.drawIsoCylinder(wx, 0, wz, 0.72, height, colors);
-        } else {
-          this.drawIsoBox(wx, 0, wz, 1.35, height, 1.35, colors);
+        switch (node.role) {
+          case 'traffic_source':
+            this.drawClientWorkstation(wx, 0, wz, colors, st);
+            labelHeight = 1.65;
+            break;
+          case 'stateless_compute':
+          case 'external_api':
+            this.drawServerRack(wx, 0, wz, colors, st);
+            labelHeight = 1.82;
+            break;
+          case 'acid_storage':
+            this.drawIsoCylinder(wx, 0, wz, 0.72, 1.65, colors, st);
+            labelHeight = 1.72;
+            break;
+          case 'memory_lock':
+            this.drawMemoryChip(wx, 0, wz, colors, st);
+            labelHeight = 0.92;
+            break;
+          case 'rate_limiter':
+          case 'circuit_breaker':
+            this.drawSecurityGate(wx, 0, wz, colors, st);
+            labelHeight = 1.82;
+            break;
+          case 'load_leveler':
+          case 'coalescer':
+            this.drawMessagePipeline(wx, 0, wz, colors, st);
+            labelHeight = 1.25;
+            break;
+          case 'fallback_service':
+            this.drawFallbackNode(wx, 0, wz, colors, st);
+            labelHeight = 1.22;
+            break;
+          default:
+            this.drawIsoBox(wx, 0, wz, 1.35, 1.15, 1.35, colors);
+            labelHeight = 1.25;
+            break;
         }
 
-        const topProj = this.isoProject(wx, height + 0.1, wz);
+        const topProj = this.isoProject(wx, labelHeight, wz);
         st.screenPos = topProj;
       }
 
@@ -1595,7 +2066,10 @@
       const loop = (now) => {
         const dt = Math.min(0.05, (now - this.lastTime) / 1000);
         this.lastTime = now;
-        if (this.running) this.stepPhysics(dt);
+        if (this.running) {
+          this.animTime += dt;
+          this.stepPhysics(dt);
+        }
         this.renderFrame();
         this.rafId = requestAnimationFrame(loop);
       };
