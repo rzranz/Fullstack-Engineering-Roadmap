@@ -236,7 +236,7 @@ async function handleClientWebhook(req, res) {
       "args": ["./mcp/pm-server.mjs"],
       "env": {
         "PM_API_BASE_URL": "https://pm.client.internal/api",
-        "PM_API_TOKEN": "${PM_API_TOKEN}",
+        "PM_API_TOKEN": "\${PM_API_TOKEN}",
         "ALLOWED_WORKSPACE": "project-alpha"
       }
     }
