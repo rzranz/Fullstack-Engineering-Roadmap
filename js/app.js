@@ -122,6 +122,10 @@
       syncModeUI(state.getMode());
       updateNavHighlight('bookmarks');
       ui.renderBookmarksPage(mainStage);
+    } else if (parts[0] === 'glossary') {
+      syncModeUI(state.getMode());
+      updateNavHighlight('glossary');
+      ui.renderGlossaryPage(mainStage);
     } else if (parts[0] === 'search') {
       const q = query.get('q') || '';
       syncModeUI(state.getMode());

@@ -5312,3 +5312,176 @@ body.dark .lp-pill-meta {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Contextual Mini Glossary (Right Rail Accordion) & Full Glossary (#/glossary)
+   ========================================================================== */
+
+.reader-rail-glossary {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.reader-rail-glossary summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.reader-rail-glossary summary::-webkit-details-marker {
+  display: none;
+}
+
+.reader-rail-glossary[open] .rail-chevron {
+  transform: rotate(180deg);
+}
+
+.rail-chevron {
+  transition: transform 0.2s var(--ease-editorial);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.rail-glossary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.rail-glossary-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rail-glossary-term {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.rail-glossary-analogy {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-brand-blue);
+  margin: 0;
+}
+
+.rail-glossary-meaning {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.rail-glossary-all-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+  padding: 6px 2px 0;
+}
+
+.rail-glossary-all-link:hover {
+  color: var(--color-brand-blue);
+}
+
+/* Full Glossary Page (#/glossary) */
+.glossary-search-wrap {
+  width: 100%;
+  max-width: 340px;
+}
+
+.glossary-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 14px;
+}
+
+.glossary-search-input:focus {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+  border-color: var(--color-brand-blue);
+}
+
+.glossary-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .glossary-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .glossary-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.glossary-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.glossary-card-cat {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-brand-blue);
+}
+
+.glossary-card-term {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+.glossary-card-analogy {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-ink-secondary);
+  background: var(--color-brand-blue-soft);
+  border: 1px solid var(--color-brand-blue-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.glossary-card-meaning {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  margin: 0;
+}

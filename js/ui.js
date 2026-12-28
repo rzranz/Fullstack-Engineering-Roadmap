@@ -1182,6 +1182,26 @@
     }
   }
 
+  function getModuleGlossaryTerms(module) {
+    const all = window.TECH_GLOSSARY || [];
+    if (!module || !all.length) return [];
+    const blob = [
+      module.title || '',
+      module.track || '',
+      module.summary || '',
+      module.compare || '',
+      module.case || '',
+      (module.concepts || []).flat().join(' '),
+      (module.practices || []).join(' '),
+      module.code?.content || '',
+      'dns quic ssl waf rate limiting least connections stateless storage cache'
+    ].join(' ').toLowerCase();
+
+    return all.filter(item =>
+      (item.keywords || []).some(kw => blob.includes(kw.toLowerCase()))
+    ).slice(0, 8);
+  }
+
   function renderModule(container, moduleId, requestedStep = null) {
     cleanupActiveSim();
     cleanupPresentationKeys();
@@ -1228,6 +1248,26 @@
         <span>${String(i + 1).padStart(2, '0')}. ${escapeHTML(tm.title)}</span>
       </a>
     `).join('');
+
+    const glossaryTerms = getModuleGlossaryTerms(module);
+    const glossaryRailHTML = glossaryTerms.length ? `
+      <details class="reader-rail-glossary">
+        <summary>
+          <span>Kamus Istilah (${glossaryTerms.length})</span>
+          <span class="rail-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="rail-glossary-list">
+          ${glossaryTerms.map(g => `
+            <div class="rail-glossary-item">
+              <div class="rail-glossary-term">${escapeHTML(g.term)}</div>
+              <p class="rail-glossary-analogy"><strong>Analogi:</strong> ${escapeHTML(g.analogy)}</p>
+              <p class="rail-glossary-meaning">${escapeHTML(g.meaning)}</p>
+            </div>
+          `).join('')}
+          <a class="rail-glossary-all-link" href="#/glossary">Buka Kamus Lengkap (A–Z) →</a>
+        </div>
+      </details>
+    ` : '';
 
     container.innerHTML = `
       <div class="reader-split-shell">
@@ -1301,6 +1341,7 @@
               ${siblingLinksHTML}
             </div>
           </details>
+          ${glossaryRailHTML}
         </aside>
       </div>
     `;
@@ -1874,12 +1915,90 @@
     updateSlideView();
   }
 
+  function renderGlossaryPage(container, activeCategory = 'all', searchQuery = '') {
+    cleanupActiveSim();
+    cleanupPresentationKeys();
+    const all = window.TECH_GLOSSARY || [];
+    const categories = [...new Set(all.map(g => g.category))];
+    const q = (searchQuery || '').trim().toLowerCase();
+
+    const filtered = all.filter(item => {
+      if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+      if (q) {
+        const hay = `${item.term} ${item.analogy} ${item.meaning} ${(item.keywords || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      }
+      return true;
+    }).sort((a, b) => a.term.localeCompare(b.term));
+
+    const pillsHTML = [
+      `<button class="roadmap-phase-pill ${activeCategory === 'all' ? 'active' : ''}" data-gl-cat="all">Semua (${all.length})</button>`,
+      ...categories.map(cat => `<button class="roadmap-phase-pill ${activeCategory === cat ? 'active' : ''}" data-gl-cat="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`)
+    ].join('');
+
+    const cardsHTML = filtered.length ? filtered.map(g => `
+      <article class="glossary-card">
+        <div class="glossary-card-cat">${escapeHTML(g.category)}</div>
+        <h3 class="glossary-card-term">${escapeHTML(g.term)}</h3>
+        <div class="glossary-card-analogy"><strong>Analogi:</strong> ${escapeHTML(g.analogy)}</div>
+        <p class="glossary-card-meaning">${escapeHTML(g.meaning)}</p>
+      </article>
+    `).join('') : `
+      <div class="minimal-empty-box">
+        <h4 class="simple-card-title">Istilah tidak ditemukan</h4>
+        <p class="simple-card-desc" style="margin:8px auto 0;">Coba kata kunci lain seperti DNS, WAF, SSL, ACID, atau Ownership.</p>
+      </div>
+    `;
+
+    container.innerHTML = `
+      <div class="reader-wrapper">
+        <div class="reader-breadcrumb">
+          <span class="breadcrumb-back-btn" data-action="home">← Kembali ke Beranda</span>
+          <span style="font-family:var(--font-mono); font-size:12px; color:var(--color-muted);">${filtered.length} dari ${all.length} Istilah</span>
+        </div>
+
+        <header class="lp-header">
+          <div class="lp-header-top">
+            <div class="lp-header-left">
+              <h1 class="lp-title">Kamus Istilah Teknis</h1>
+              <p class="lp-subtitle">Penjelasan bahasa manusia dan analogi sehari-hari untuk istilah teknis di seluruh kurikulum.</p>
+            </div>
+            <div class="glossary-search-wrap">
+              <input type="search" id="glossarySearchInput" class="glossary-search-input" placeholder="Cari istilah (mis: DNS, WAF, SSL, MCP)..." value="${escapeHTML(searchQuery)}" autocomplete="off">
+            </div>
+          </div>
+          <div class="lp-filter-pills">${pillsHTML}</div>
+        </header>
+
+        <div class="glossary-card-grid">${cardsHTML}</div>
+      </div>
+    `;
+
+    const inputEl = container.querySelector('#glossarySearchInput');
+    if (inputEl) {
+      inputEl.addEventListener('input', (e) => {
+        const val = e.target.value;
+        renderGlossaryPage(container, activeCategory, val);
+        const nextInput = container.querySelector('#glossarySearchInput');
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(val.length, val.length);
+        }
+      });
+    }
+
+    container.querySelectorAll('[data-gl-cat]').forEach(btn => {
+      btn.addEventListener('click', () => renderGlossaryPage(container, btn.dataset.glCat, searchQuery));
+    });
+  }
+
   window.academyUI = {
     renderHome,
     renderTrack,
     renderModule,
     renderPresentation,
     renderBookmarksPage,
+    renderGlossaryPage,
     renderSearchPage,
     renderSidebar,
     renderModePillBadge,
