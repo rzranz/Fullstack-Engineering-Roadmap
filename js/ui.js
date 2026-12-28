@@ -577,11 +577,15 @@
         </div>
 
         <div class="lp-filter-carousel" aria-label="Filter Kategori">
-          <button class="lp-scroll-btn" id="filterScrollLeft" type="button" aria-label="Geser filter ke kiri">‹</button>
+          <button class="lp-scroll-btn" id="filterScrollLeft" type="button" aria-label="Geser filter ke kiri">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
           <div class="lp-filter-pills" id="lpFilterPills">
             ${phasePillsHTML}
           </div>
-          <button class="lp-scroll-btn" id="filterScrollRight" type="button" aria-label="Geser filter ke kanan">›</button>
+          <button class="lp-scroll-btn" id="filterScrollRight" type="button" aria-label="Geser filter ke kanan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
       </header>
 
@@ -1261,17 +1265,19 @@
           </div>
 
           <div class="reader-doc-footer">
-            <button class="btn btn-outline" id="prevStepBtn" type="button" ${safeStepIndex === 0 ? 'disabled' : ''}>
-              ← Sebelumnya
+            <button class="nav-pill-btn nav-pill-prev" id="prevStepBtn" type="button" ${safeStepIndex === 0 ? 'disabled' : ''}>
+              <svg class="nav-arrow-left" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <span>Sebelumnya</span>
             </button>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
               ${safeStepIndex === LESSON_STEPS.length - 1 ? `
-                <button class="btn btn-outline" id="finishModuleBtn" type="button">
-                  ${isDone ? '✓ Sudah Selesai' : 'Selesaikan Modul'}
+                <button class="nav-pill-btn nav-pill-prev" id="finishModuleBtn" type="button">
+                  <span>${isDone ? '✓ Sudah Selesai' : 'Selesaikan Modul'}</span>
                 </button>
               ` : ''}
-              <button class="btn btn-primary" id="nextStepBtn" type="button">
-                ${safeStepIndex === LESSON_STEPS.length - 1 ? (trackIdx < trackModules.length - 1 ? 'Modul Berikutnya →' : 'Kembali ke Jalur →') : 'Berikutnya →'}
+              <button class="nav-pill-btn nav-pill-next" id="nextStepBtn" type="button">
+                <span>${safeStepIndex === LESSON_STEPS.length - 1 ? (trackIdx < trackModules.length - 1 ? 'Modul Berikutnya' : 'Kembali ke Jalur') : 'Berikutnya'}</span>
+                <svg class="nav-arrow-right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </button>
             </div>
           </div>
@@ -1751,9 +1757,15 @@
           <aside class="speaker-cue-banner presentation-cue" id="slideCueMount" aria-label="Catatan Pembicara" hidden></aside>
 
           <div class="presentation-bottombar">
-            <button class="btn btn-outline" id="slidePrevBtn" type="button">← Sebelumnya</button>
+            <button class="nav-pill-btn nav-pill-prev" id="slidePrevBtn" type="button">
+              <svg class="nav-arrow-left" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <span>Sebelumnya</span>
+            </button>
             <div class="slide-dots-row" id="slideDotsMount"></div>
-            <button class="btn btn-primary" id="slideNextBtn" type="button">Berikutnya →</button>
+            <button class="nav-pill-btn nav-pill-next" id="slideNextBtn" type="button">
+              <span>Berikutnya</span>
+              <svg class="nav-arrow-right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
           </div>
         </div>
       </section>
@@ -1777,12 +1789,15 @@
       if (notesBtn) notesBtn.textContent = showNotes ? 'Catatan Speaker: ON' : 'Catatan Speaker: OFF';
 
       if (stageEl) {
+        stageEl.classList.remove('is-entering');
+        void stageEl.offsetWidth;
         stageEl.innerHTML = `
           <div class="slide-kicker">${escapeHTML(slide.kicker)}</div>
           <h1 class="slide-title">${escapeHTML(slide.title)}</h1>
           <p class="slide-subtitle">${escapeHTML(slide.subtitle)}</p>
           <div class="slide-content-body">${buildSlideBody(slide)}</div>
         `;
+        stageEl.classList.add('is-entering');
         stageEl.scrollTop = 0;
       }
 

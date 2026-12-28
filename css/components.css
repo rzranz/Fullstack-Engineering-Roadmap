@@ -5160,3 +5160,155 @@ body.dark .lp-pill-meta {
   color: #f8fafc;
   border-color: rgba(255, 255, 255, 0.18);
 }
+
+
+/* ==========================================================================
+   Logo, Polished Next/Before Navigation Buttons & Tasteful Micro-Interactions
+   ========================================================================== */
+
+.brand-logo-svg {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent !important;
+  overflow: hidden;
+  border-radius: 9999px;
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.brand-link:hover .brand-logo-svg {
+  transform: scale(1.06);
+}
+
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.footer-brand-sub {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+/* Polished Next / Before Pill Navigation Buttons */
+.nav-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.18s var(--ease-editorial),
+              border-color 0.18s var(--ease-editorial),
+              color 0.18s var(--ease-editorial),
+              transform 0.14s var(--ease-editorial),
+              box-shadow 0.18s var(--ease-editorial);
+}
+
+.nav-pill-prev {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-strong);
+}
+
+.nav-pill-prev:hover:not(:disabled) {
+  background: var(--color-surface-soft);
+  border-color: var(--color-ink);
+}
+
+.nav-pill-next {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border: 1px solid var(--color-ink);
+}
+
+.nav-pill-next:hover:not(:disabled) {
+  opacity: 0.9;
+  box-shadow: 0 6px 18px rgba(10, 10, 10, 0.14);
+}
+
+.nav-pill-btn:active:not(:disabled),
+.lp-primary-pill-cta:active,
+.lp-scroll-btn:active:not(:disabled),
+.slide-dot-btn:active {
+  transform: scale(0.97);
+}
+
+.nav-pill-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Micro-interaction: Directional Arrow Nudge */
+.nav-arrow-left,
+.nav-arrow-right,
+.lp-card-arrow {
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.nav-pill-prev:hover:not(:disabled) .nav-arrow-left {
+  transform: translateX(-3px);
+}
+
+.nav-pill-next:hover:not(:disabled) .nav-arrow-right,
+.lp-card:hover .lp-card-arrow {
+  transform: translateX(4px);
+}
+
+/* Filter Carousel Scroll Buttons Polish */
+.lp-scroll-btn {
+  width: 38px;
+  height: 38px;
+  box-shadow: 0 2px 6px rgba(10, 10, 10, 0.05);
+}
+
+.lp-scroll-btn:hover:not(:disabled) {
+  border-color: var(--color-ink);
+  box-shadow: 0 4px 10px rgba(10, 10, 10, 0.08);
+}
+
+/* Subtle Content Enter Animation (Slides & Reader Steps) */
+@keyframes calmReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.presentation-stage-card.is-entering > *,
+.reader-stage-body {
+  animation: calmReveal 0.22s var(--ease-editorial) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presentation-stage-card.is-entering > *,
+  .reader-stage-body {
+    animation: none;
+  }
+  .nav-pill-btn,
+  .nav-arrow-left,
+  .nav-arrow-right,
+  .lp-card-arrow,
+  .brand-logo-svg {
+    transition: none;
+    transform: none !important;
+  }
+}
