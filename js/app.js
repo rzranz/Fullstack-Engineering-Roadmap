@@ -73,8 +73,14 @@
 
   function handleRoute() {
     const { parts, query } = parseHash();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
     closeDrawer();
+
+    const appContainer = document.querySelector('.app-container');
+    const isPresentation = parts[0] === 'present';
+    if (appContainer) {
+      appContainer.classList.toggle('is-presentation', isPresentation);
+    }
 
     if (parts.length === 0 || parts[0] === 'home' || parts[0] === 'fullstack') {
       syncModeUI('fullstack');

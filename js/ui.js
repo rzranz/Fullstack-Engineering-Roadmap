@@ -111,7 +111,7 @@
       kicker: 'FULL-STACK ENGINEERING ACADEMY / 29 JALUR · 156 MODUL · PRODUCTION GRADE',
       heading: 'Full-Stack Engineering Roadmap',
       quote: '“From Clean Code to Enterprise Scalability & Edge Security”',
-      lead: 'Kurikulum komprehensif terarah untuk mendalami rekayasa perangkat lunak modern: fondasi browser, request lifecycle, framework frontend (Vue/Nuxt/React/Next), arsitektur backend multi-bahasa (Go/Java/C#), edge security (Cloudflare/Turnstile), AI/RAG, hingga payment & reliability engineering.',
+      lead: '29 jalur terstruktur dari fondasi web dan backend multi-bahasa hingga keamanan produksi.',
       meta: [
         { label: 'Fokus Rekayasa', value: 'Web to Enterprise Scale' },
         { label: 'Cakupan Kurikulum', value: '29 Jalur · 156 Modul' },
@@ -135,7 +135,7 @@
       kicker: 'QA SOFTWARE ENGINEER ROADMAP / 5 FASE · 8 JALUR · 30 MODUL',
       heading: 'QA Software Engineer Roadmap',
       quote: '“From SDLC, DevTools & Postman to Playwright, Java Selenium, Web Vitals & k6 Trend”',
-      lead: 'Panduan lengkap QA Software Engineer dari nol hingga studi kasus proyek nyata: SDLC/STLC, EP/BVA, DevTools, Postman & Newman, Playwright POM, Java RestAssured + Selenium 4 POM + Apache POI DDT + CDP 9223, Web Vitals (Lighthouse & k6/browser), k6 Custom Trend 1.000 VUs, serta Command Runner lokal.',
+      lead: '5 fase terarah dari fundamental QA dan Postman API hingga Playwright, Web Vitals, dan k6.',
       meta: [
         { label: 'Struktur Belajar', value: '5 Fase Terarah + Case Study' },
         { label: 'Cakupan Materi', value: '8 Jalur · 30 Modul Lengkap' },
@@ -161,7 +161,7 @@
       kicker: 'SYSTEM DESIGN & ARCHITECTURE / 6 JALUR · 14 MODUL · 9 TRADE-OFF CASES',
       heading: 'System Design &amp; Architecture',
       quote: '“From L4/L7 & Storage Internals to Consensus, Outbox CDC & Chaos Handling”',
-      lead: 'Master Blueprint System Design dari lapisan jaringan (TCP/QUIC/Anycast), skalabilitas & Load Balancing, mesin penyimpanan (B-Tree vs LSM-Tree & Quorum), caching, CAP/PACELC & Fencing Tokens, Kafka Outbox CDC, Circuit Breaker & Observability, kerangka 4-langkah + 8 kasus klasik, 5 pilar handling produksi, hingga spesifikasi simulasi kausal.',
+      lead: '6 jalur inti system design dari protokol jaringan dan database hingga sistem terdistribusi.',
       meta: [
         { label: 'Kerangka Kerja', value: '4-Step Design & QPS Estimation' },
         { label: 'Cakupan Kurikulum', value: '9 Modul Inti · 5 Pilar Handling' },
@@ -187,7 +187,7 @@
       kicker: 'FDE & FDS TRIAD ACADEMY / 6 JALUR · 16 MODUL · SPEAKER READY',
       heading: 'Forward Deployed Engineer &amp; Systems',
       quote: '“FDS Merancang & Mengawal Delivery, FDE Membangun di Lapangan, QA Memverifikasi Independen”',
-      lead: 'Panduan ringkas, visual, dan siap presentasi untuk menguasai peran FDE (Builder Lapangan: Prototyping, API/Webhook/MCP, Forensics), FDS (Arsitek & Delivery: FDS Spec, Mermaid, Anti-Duplicate, Re-Open, UAT), serta kolaborasi Triad bersama QA.',
+      lead: '6 jalur praktis menguasai peran FDE (Builder), FDS (Arsitek & Delivery), dan kolaborasi Triad.',
       meta: [
         { label: 'Struktur Belajar', value: 'Jalur FDE + Jalur FDS + Triad' },
         { label: 'Cakupan Materi', value: '6 Jalur · 16 Modul Ringkas' },
@@ -247,52 +247,120 @@
     `).join('');
   }
 
-  // --- Clean Minimalist Card Components ---
+  // --- Visual Architectural Thumbnail Generator (Offline-Ready, Crisp Dark/Light Studio Style) ---
 
-  function renderModuleCard(module, index, showModeBadge = false) {
-    const state = window.academyState;
-    const isDone = state.isCompleted(module.id);
+  function renderCardVisualThumb(index, badgeLabel, statusPillHTML, visualSubtitle = '') {
+    const num = String(index + 1).padStart(2, '0');
+    const caption = visualSubtitle || badgeLabel;
+    const shortCap = caption.length > 28 ? caption.slice(0, 27) + '…' : caption;
+    const variant = index % 3;
+
+    let body = '';
+    if (variant === 0) {
+      body = `
+        <div class="lp-thumb-graphic is-tone-a">
+          <div class="lp-thumb-headline">${escapeHTML(shortCap)}</div>
+          <div class="lp-thumb-bar"><span style="width:65%"></span></div>
+        </div>`;
+    } else if (variant === 1) {
+      body = `
+        <div class="lp-thumb-graphic is-tone-b">
+          <div class="lp-thumb-headline">${escapeHTML(shortCap)}</div>
+          <div class="lp-thumb-nodes"><span>Spec</span><span>→</span><span>Build</span><span>→</span><span>Verify</span></div>
+        </div>`;
+    } else {
+      body = `
+        <div class="lp-thumb-graphic is-tone-c">
+          <div class="lp-thumb-headline">${escapeHTML(shortCap)}</div>
+          <div class="lp-thumb-bar"><span style="width:45%"></span></div>
+        </div>`;
+    }
 
     return `
-      <article class="simple-card ${isDone ? 'is-completed' : ''}" 
+      <div class="lp-card-thumb">
+        <div class="lp-thumb-top-bar">
+          <span class="lp-thumb-tag">${num} · ${escapeHTML(badgeLabel)}</span>
+          ${statusPillHTML}
+        </div>
+        ${body}
+      </div>
+    `;
+  }
+
+  function renderModuleCard(module, index, showModeBadge = false, isUpNext = false) {
+    const state = window.academyState;
+    const isDone = state.isCompleted(module.id);
+    const shortTag = (module.level || 'Modul').slice(0, 14);
+    const statusPill = isDone
+      ? `<span class="lp-pill-done">✓ Selesai</span>`
+      : isUpNext
+      ? `<span class="lp-pill-upnext">✦ Up Next</span>`
+      : `<span class="lp-pill-meta">${escapeHTML(module.level || 'Modul')}</span>`;
+
+    const tags = (module.concepts || []).slice(0, 3).map(([t]) =>
+      `<span class="lp-topic-tag">${escapeHTML(t.length > 22 ? t.slice(0, 21) + '…' : t)}</span>`
+    ).join('');
+
+    return `
+      <article class="lp-card ${isUpNext ? 'is-upnext' : ''} ${isDone ? 'is-done' : ''}" 
                tabindex="0" 
                role="button" 
                data-open-module="${module.id}" 
                aria-label="Buka materi ${escapeHTML(module.title)}">
-        <div class="simple-card-meta">
-          <span>${String(index + 1).padStart(2, '0')} · ${escapeHTML(module.level)}</span>
-          ${showModeBadge ? renderModePillBadge(module.mode) : ''}
+        ${renderCardVisualThumb(index, shortTag, statusPill, (module.title || '').replace(/^[A-Z]+-\d+:\s*/i, ''))}
+        <div class="lp-card-body">
+          <div class="lp-card-meta-row">
+            <span>Step ${String(index + 1).padStart(2, '0')} · Modul ${String(index + 1).padStart(2, '0')}</span>
+            <span>${(module.concepts || []).length} topik</span>
+          </div>
+          <h4 class="lp-card-title">${escapeHTML(module.title)}</h4>
+          <p class="lp-card-desc">${escapeHTML(module.summary)}</p>
+          ${tags ? `<div class="lp-card-tags">${tags}</div>` : ''}
         </div>
-        <h4 class="simple-card-title">${escapeHTML(module.title)}</h4>
-        <p class="simple-card-desc">${escapeHTML(module.summary)}</p>
-        <div class="simple-card-foot">
-          <span class="simple-status ${isDone ? 'done' : ''}">${isDone ? '✓ Selesai' : 'Belum dipelajari'}</span>
-          <span class="simple-card-cta">Baca →</span>
+        <div class="lp-card-foot">
+          <span>${isUpNext ? 'Lanjutkan Materi' : 'Buka Modul'}</span>
+          <span class="lp-card-arrow">→</span>
         </div>
       </article>
     `;
   }
 
-  function renderTrackCard(track, index) {
+  function renderTrackCard(track, index, isUpNext = false) {
     const state = window.academyState;
     const counts = state.getTrackStats(track.id);
     const isDone = counts.total > 0 && counts.completed === counts.total;
+    const shortTag = (track.icon || 'Track').slice(0, 14);
+    const statusPill = isDone
+      ? `<span class="lp-pill-done">✓ Selesai</span>`
+      : isUpNext
+      ? `<span class="lp-pill-upnext">✦ Up Next</span>`
+      : `<span class="lp-pill-meta">${counts.total} modul</span>`;
+
+    const trackModules = (window.MODULES || []).filter(m => m.track === track.id).slice(0, 3);
+    const tags = trackModules.map(m => {
+      const clean = (m.title || '').replace(/^[A-Z]+-\d+:\s*/i, '').replace(/^Modul\s+\w+:\s*/i, '');
+      return `<span class="lp-topic-tag">${escapeHTML(clean.length > 22 ? clean.slice(0, 21) + '…' : clean)}</span>`;
+    }).join('');
 
     return `
-      <article class="simple-card ${isDone ? 'is-completed' : ''}" 
+      <article class="lp-card ${isUpNext ? 'is-upnext' : ''} ${isDone ? 'is-done' : ''}" 
                tabindex="0" 
                role="button" 
                data-open-track="${escapeHTML(track.id)}" 
                aria-label="Buka jalur ${escapeHTML(track.name)}">
-        <div class="simple-card-meta">
-          <span>Jalur ${String(index + 1).padStart(2, '0')}</span>
-          <span>${counts.total} Modul</span>
+        ${renderCardVisualThumb(index, shortTag, statusPill, (track.name || '').replace(/^[A-Z]+\s*[\d-]+:\s*/i, ''))}
+        <div class="lp-card-body">
+          <div class="lp-card-meta-row">
+            <span>Step ${String(index + 1).padStart(2, '0')} · Jalur ${String(index + 1).padStart(2, '0')}</span>
+            <span>${counts.completed}/${counts.total} selesai</span>
+          </div>
+          <h4 class="lp-card-title">${escapeHTML(track.name)}</h4>
+          <p class="lp-card-desc">${escapeHTML(track.desc)}</p>
+          ${tags ? `<div class="lp-card-tags">${tags}</div>` : ''}
         </div>
-        <h4 class="simple-card-title">${escapeHTML(track.name)}</h4>
-        <p class="simple-card-desc">${escapeHTML(track.desc)}</p>
-        <div class="simple-card-foot">
-          <span class="simple-status ${isDone ? 'done' : ''}">${counts.completed}/${counts.total} Selesai</span>
-          <span class="simple-card-cta">Buka →</span>
+        <div class="lp-card-foot">
+          <span>${isUpNext ? 'Lanjutkan Jalur' : 'Buka Jalur'}</span>
+          <span class="lp-card-arrow">→</span>
         </div>
       </article>
     `;
@@ -322,19 +390,8 @@
     const nextModule = modeModules.find(m => !state.isCompleted(m.id)) || modeModules[0];
 
     const phasePillsHTML = [
-      `<button class="roadmap-phase-pill ${activeCategory === 'all' ? 'active' : ''}" data-phase-filter="all">
-         <span>Semua Fase</span>
-         <span class="phase-pill-count">${modeTracks.length}</span>
-       </button>`,
-      ...categories.map(cat => {
-        const groupTracks = modeTracks.filter(t => t.category === cat);
-        const groupModIds = new Set(modeModules.filter(m => groupTracks.some(t => t.id === m.track)).map(m => m.id));
-        const doneInCat = [...groupModIds].filter(id => state.isCompleted(id)).length;
-        return `<button class="roadmap-phase-pill ${activeCategory === cat ? 'active' : ''}" data-phase-filter="${escapeHTML(cat)}">
-          <span>${escapeHTML(cat)}</span>
-          <span class="phase-pill-count">${doneInCat}/${groupModIds.size}</span>
-        </button>`;
-      })
+      `<button class="roadmap-phase-pill ${activeCategory === 'all' ? 'active' : ''}" data-phase-filter="all">Semua</button>`,
+      ...categories.map(cat => `<button class="roadmap-phase-pill ${activeCategory === cat ? 'active' : ''}" data-phase-filter="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`)
     ].join('');
 
     const qaPracticeTargetsHTML = mode === 'qa' ? `
@@ -362,23 +419,63 @@
       </div>
     ` : '';
 
-    const clustersHTML = visibleCategories.map(category => {
+    const modeStats = state.getProgressStats(modeModules);
+    const firstIncompleteTrack = modeTracks.find(t => {
+      const st = state.getTrackStats(t.id);
+      return st.completed < st.total;
+    }) || modeTracks[0];
+
+    const clustersHTML = visibleCategories.map((category, catIdx) => {
       const groupTracks = modeTracks.filter(t => t.category === category);
       const cardsHTML = groupTracks.map(t => {
         const idx = modeTracks.findIndex(item => item.id === t.id);
-        return renderTrackCard(t, idx);
+        return renderTrackCard(t, idx, firstIncompleteTrack && t.id === firstIncompleteTrack.id);
       }).join('');
 
+      // Add a soft-violet Companion Action Card when FDE/FDS Triad section has 1-2 cards (just like Design Playground!)
+      const companionHTML = (mode === 'fdefds' && catIdx === visibleCategories.length - 1 && groupTracks.length % 3 !== 0) ? `
+        <article class="lp-companion-card">
+          <div class="lp-companion-kicker">SPEAKER &amp; DEMO PRAKTIK</div>
+          <h4 class="lp-companion-title">Presentasikan ke Audiens</h4>
+          <p class="lp-companion-desc">Buka 7 slide siap proyektor lengkap dengan navigasi keyboard dan toggle Catatan Pembicara.</p>
+          <div class="lp-companion-actions">
+            <a class="lp-companion-btn-primary" href="#/present">
+              <span>Buka Mode Presentasi</span>
+              <span>→</span>
+            </a>
+            <button class="lp-companion-btn-secondary" id="companionSpeakerBtn" type="button">
+              <span>${state.isSpeakerMode() ? 'Catatan Speaker: ON' : 'Aktifkan Catatan Speaker'}</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+      ` : '';
+
+      const rightLinkHTML = mode === 'fdefds'
+        ? `<a class="lp-section-link" href="#/present">Buka Mode Presentasi →</a>`
+        : `<button class="lp-section-link" data-action="search" type="button">Cari Cepat (⌘K) →</button>`;
+
+      const totalCardsInSection = groupTracks.length + (companionHTML ? 1 : 0);
+      const gridColsClass = totalCardsInSection === 1
+        ? 'lp-card-grid cols-1'
+        : totalCardsInSection === 2
+        ? 'lp-card-grid cols-2'
+        : 'lp-card-grid';
+
       return `
-        <div class="section-cluster">
-          <div class="section-cluster-head">
-            <h3 class="cluster-title">${escapeHTML(category)}</h3>
-            <span class="cluster-meta">${groupTracks.length} Jalur</span>
+        <section class="lp-section-block">
+          <div class="lp-section-head">
+            <div>
+              <div class="lp-section-kicker">LEARNING PATH / ${String(catIdx + 1).padStart(2, '0')} ${escapeHTML(cfg.label.toUpperCase())}</div>
+              <h2 class="lp-section-title">${escapeHTML(category)}</h2>
+            </div>
+            ${rightLinkHTML}
           </div>
-          <div class="simple-card-grid">
+          <div class="${gridColsClass}">
             ${cardsHTML}
+            ${companionHTML}
           </div>
-        </div>
+        </section>
       `;
     }).join('');
 
@@ -462,33 +559,46 @@
     })() : '';
 
     container.innerHTML = `
-      <!-- Clean Minimalist Hero -->
-      <section class="minimal-hero">
-        <h1 class="minimal-hero-title">${cfg.heading}</h1>
-        <p class="minimal-hero-lead">${escapeHTML(cfg.lead)}</p>
-        <div class="minimal-hero-actions">
-          <button class="btn btn-primary" id="startLearningBtn" data-open-module="${nextModule?.id || 'w01'}">
-            Mulai Belajar
-          </button>
-          ${thirdButtonHTML}
-        </div>
-      </section>
+      <!-- Learning Path Header (Clean 2-Row Split: Title+CTA aligned, Single-Line Filter Strip below) -->
+      <header class="lp-header">
+        <div class="lp-header-top">
+          <div class="lp-header-left">
+            <h1 class="lp-title">${cfg.heading}</h1>
+            <p class="lp-subtitle">${escapeHTML(cfg.lead)}</p>
+          </div>
 
-      <!-- FDE & FDS Compact Overview -->
+          <div class="lp-header-right">
+            <div class="lp-progress-box">
+              <div class="lp-progress-meta">
+                <span>Progress</span>
+                <strong>${modeStats.completed}/${modeStats.total}</strong>
+              </div>
+              <div class="lp-progress-bar">
+                <div class="lp-progress-fill" style="width:${Math.max(modeStats.percent, modeStats.completed > 0 ? 4 : 0)}%"></div>
+              </div>
+            </div>
+            <button class="lp-primary-pill-cta" id="startLearningBtn" data-open-module="${nextModule?.id || 'w01'}">
+              <span>Mulai Modul 01</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lp-filter-pills" aria-label="Filter Kategori">
+          ${phasePillsHTML}
+        </div>
+      </header>
+
+      <!-- FDE & FDS Compact Overview (Only in FDE/FDS Mode) -->
       ${fdeFdsOverviewHTML}
 
       <!-- Interactive Isometric 3D Causal System Design Studio (SA Mode) -->
       ${mode === 'sa' ? '<div id="saIso3DSimMount"></div>' : ''}
 
-      <!-- Clean Phase Filter Bar -->
-      <section class="minimal-filter-bar" aria-label="Filter Fase Kurikulum">
-        <div class="roadmap-phase-strip">
-          ${phasePillsHTML}
-        </div>
-        ${qaPracticeTargetsHTML}
-      </section>
+      <!-- Practice Targets (QA Mode) -->
+      ${qaPracticeTargetsHTML ? `<div style="margin-bottom:32px;">${qaPracticeTargetsHTML}</div>` : ''}
 
-      <!-- Clean Learning Path List -->
+      <!-- 3-Column Learning Path Sections -->
       <div id="tracksDirectory">
         ${clustersHTML}
       </div>
@@ -504,13 +614,30 @@
     container.querySelectorAll('[data-triad-step]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeTriadStep = Number(btn.dataset.triadStep) || 1;
-        renderHome(container, mode);
+        const pres = window.FDE_FDS_PRESENTATION;
+        const stepObj = pres?.triadSteps?.find(s => s.step === activeTriadStep);
+        if (!stepObj) return;
+        container.querySelectorAll('[data-triad-step]').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.triadStep) === activeTriadStep);
+        });
+        const titleEl = container.querySelector('.minimal-step-detail-title');
+        const textEl = container.querySelector('.minimal-step-detail-text');
+        if (titleEl) titleEl.textContent = `${stepObj.step}. ${stepObj.actor} — ${stepObj.title}`;
+        if (textEl) textEl.innerHTML = `${escapeHTML(stepObj.action)} <strong>Artefak:</strong> ${escapeHTML(stepObj.artifact)}.`;
       });
     });
 
     const homeSpeakerBtn = container.querySelector('#homeSpeakerToggleBtn');
     if (homeSpeakerBtn) {
       homeSpeakerBtn.addEventListener('click', () => {
+        state.toggleSpeakerMode();
+        renderHome(container, mode);
+      });
+    }
+
+    const companionSpeakerBtn = container.querySelector('#companionSpeakerBtn');
+    if (companionSpeakerBtn) {
+      companionSpeakerBtn.addEventListener('click', () => {
         state.toggleSpeakerMode();
         renderHome(container, mode);
       });
@@ -534,6 +661,7 @@
 
   function renderTrack(container, trackId) {
     cleanupActiveSim();
+    cleanupPresentationKeys();
     const tracks = window.TRACKS || [];
     const modules = window.MODULES || [];
     const track = tracks.find(t => t.id === trackId);
@@ -552,39 +680,72 @@
           <span class="breadcrumb-back-btn" data-action="mode-home" data-mode="${trackMode}">
             ← Kembali ke Beranda ${escapeHTML(getModeMeta(trackMode).label)}
           </span>
-          <span style="font-family:var(--font-mono); font-weight:700;">${counts.total} Modul dalam Jalur</span>
+          <span style="font-family:var(--font-mono); font-size:12px; color:var(--color-muted);">${counts.completed}/${counts.total} Selesai</span>
         </div>
 
-        <div class="lesson-hero-box playground-grid-bg">
-          <div class="lesson-eyebrow">
-            ${renderModePillBadge(trackMode)}
-            <span>● JALUR TEKNOLOGI KURIKULUM</span>
-          </div>
-          <h1 class="lesson-main-title">${escapeHTML(track.name)}</h1>
-          <p class="lesson-main-summary">${escapeHTML(track.desc)} ${escapeHTML(track.outcome || '')}</p>
-          
-          <div class="lesson-actions-bar">
-            <div class="lesson-meta-chips">
-              <span class="level-badge beginner">${counts.total} Materi</span>
-              <span class="level-badge intermediate">${counts.completed} Selesai (${counts.percent}%)</span>
-            </div>
-            <div class="progress-track-bar" style="width: 140px;">
-              <div class="progress-fill-bar" style="width: ${counts.percent}%;"></div>
-            </div>
-          </div>
-        </div>
+        <section class="minimal-hero">
+          <h1 class="minimal-hero-title">${escapeHTML(track.name)}</h1>
+          <p class="minimal-hero-lead">${escapeHTML(track.desc)} ${escapeHTML(track.outcome || '')}</p>
+        </section>
 
-        <div class="section-cluster" style="margin-top: 10px;">
+        <div class="section-cluster">
           <div class="section-cluster-head">
-            <h3 class="cluster-title">Daftar Modul Pembelajaran (Berkas Kurikulum)</h3>
-            <span class="cluster-meta">Klik berkas modul untuk membuka materi fokus</span>
+            <h3 class="cluster-title">Daftar Modul</h3>
+            <span class="cluster-meta">${counts.total} Modul</span>
           </div>
-          <div class="bento-grid">
+          <div class="lp-card-grid">
             ${cardsHTML}
           </div>
         </div>
       </div>
     `;
+  }
+
+  function formatScannableText(text) {
+    if (!text || typeof text !== 'string') return '';
+    const cleaned = text.trim();
+    if (!cleaned) return '';
+
+    const sentences = cleaned
+      .split(/(?<=[.!?])\s+(?=[A-Z0-9])/)
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const termClauseRegex = /^([^:]{2,42}):\s+(.+)$/;
+    const termMatches = sentences.filter(s => termClauseRegex.test(s)).length;
+    const shouldList = termMatches >= 2 || (sentences.length >= 2 && cleaned.length > 140);
+
+    if (!shouldList) {
+      const singleMatch = cleaned.match(termClauseRegex);
+      if (singleMatch) {
+        return `<p class="scannable-paragraph"><strong>${escapeHTML(singleMatch[1])}:</strong> ${escapeHTML(singleMatch[2])}</p>`;
+      }
+      return `<p class="scannable-paragraph">${escapeHTML(cleaned)}</p>`;
+    }
+
+    const itemsHTML = sentences.map((item, idx) => {
+      const match = item.match(termClauseRegex);
+      const bodyHTML = match
+        ? `<strong>${escapeHTML(match[1])}:</strong> ${escapeHTML(match[2])}`
+        : escapeHTML(item);
+      return `
+        <li class="scannable-item">
+          <span class="scannable-num">${idx + 1}</span>
+          <span class="scannable-text">${bodyHTML}</span>
+        </li>
+      `;
+    }).join('');
+
+    return `<ol class="scannable-list">${itemsHTML}</ol>`;
+  }
+
+  function formatScannableInline(text) {
+    const cleaned = (text || '').trim();
+    const match = cleaned.match(/^([^:]{2,42}):\s+(.+)$/);
+    if (match) {
+      return `<strong>${escapeHTML(match[1])}:</strong> ${escapeHTML(match[2])}`;
+    }
+    return escapeHTML(cleaned);
   }
 
   function renderLessonStepContent(module, stepIndex) {
@@ -594,12 +755,33 @@
 
     switch (step.id) {
       case 'overview': {
-        const objectives = (module.concepts || []).map(([title]) => 
-          `<li style="margin-bottom:6px;"><strong>${escapeHTML(title)}</strong></li>`
-        ).join('');
+        const objectives = (module.concepts || []).map(([title], i) => `
+          <li class="scannable-item">
+            <span class="scannable-num">${i + 1}</span>
+            <span class="scannable-text"><strong>${escapeHTML(title)}</strong></span>
+          </li>
+        `).join('');
 
-        const refs = (module.refs || []).map(r => 
-          `<li style="margin-bottom:6px;"><a href="${escapeHTML(r)}" target="_blank" rel="noopener" style="color:var(--color-brand-blue); text-decoration:underline; word-break:break-all;">${escapeHTML(r)}</a></li>`
+        const previewCards = [];
+        if (module.case) {
+          previewCards.push(`
+            <div class="editorial-callout-card">
+              <div class="editorial-callout-label">Di Lapangan</div>
+              <p class="editorial-callout-body">${escapeHTML(module.case)}</p>
+            </div>
+          `);
+        }
+        if (module.practices && module.practices[0]) {
+          previewCards.push(`
+            <div class="editorial-callout-card">
+              <div class="editorial-callout-label">Fokus Praktik</div>
+              <p class="editorial-callout-body">${formatScannableInline(module.practices[0])}</p>
+            </div>
+          `);
+        }
+
+        const refs = (module.refs || []).map(r =>
+          `<li><a href="${escapeHTML(r)}" target="_blank" rel="noopener" class="editorial-ref-link">${escapeHTML(r)}</a></li>`
         ).join('');
 
         return `
@@ -607,34 +789,46 @@
             <span class="stage-number">01</span>
             <h3 class="stage-heading">Tujuan &amp; Gambaran Pembelajaran</h3>
           </div>
-          <p style="font-size:14px; line-height:1.65; color:var(--color-ink-secondary); margin-bottom:20px;">
+          <p class="editorial-lead">
             ${escapeHTML(module.summary)}
           </p>
-          
-          <div class="callout-block" style="margin-bottom:24px;">
-            <div class="callout-head">Target Pemahaman:</div>
-            <ul style="padding-left:20px; line-height:1.7; font-size:13px; color:var(--color-ink-secondary);">
-              ${objectives || '<li>Memahami implementasi praktis materi ini.</li>'}
-            </ul>
+
+          <div class="editorial-block">
+            <div class="editorial-section-label">Target Pemahaman</div>
+            <ol class="scannable-list">
+              ${objectives || `
+                <li class="scannable-item">
+                  <span class="scannable-num">1</span>
+                  <span class="scannable-text">Memahami implementasi praktis materi ini.</span>
+                </li>
+              `}
+            </ol>
           </div>
 
+          ${previewCards.length ? `
+            <div class="editorial-callout-grid">
+              ${previewCards.join('')}
+            </div>
+          ` : ''}
+
           ${refs ? `
-            <div style="margin-top:20px;">
-              <h5 style="font-family:var(--font-display); font-size:12px; font-weight:800; text-transform:uppercase; color:var(--color-muted); margin-bottom:10px;">
-                Referensi Dokumentasi &amp; Spesifikasi:
-              </h5>
-              <ul style="padding-left:20px; font-size:13px;">${refs}</ul>
+            <div class="editorial-refs-block">
+              <div class="editorial-section-label">Referensi Dokumentasi &amp; Spesifikasi</div>
+              <ul class="editorial-refs-list">${refs}</ul>
             </div>
           ` : ''}
         `;
       }
 
       case 'concepts': {
-        const conceptCards = (module.concepts || []).map(([title, desc], i) => `
-          <div class="concept-item-card">
-            <h4><span class="concept-bullet-dot"></span> ${String(i + 1).padStart(2, '0')}. ${escapeHTML(title)}</h4>
-            <p>${escapeHTML(desc)}</p>
-          </div>
+        const conceptItems = (module.concepts || []).map(([title, desc], i) => `
+          <article class="concept-editorial-item">
+            <div class="concept-editorial-head">
+              <span class="concept-editorial-kicker">${String(i + 1).padStart(2, '0')}</span>
+              <h4 class="concept-editorial-title">${escapeHTML(title)}</h4>
+            </div>
+            ${formatScannableText(desc)}
+          </article>
         `).join('');
 
         const tablesHTML = renderTablesHTML(module.tables);
@@ -644,28 +838,50 @@
             <span class="stage-number">02</span>
             <h3 class="stage-heading">Konsep Inti &amp; Matriks Referensi</h3>
           </div>
-          <p style="font-size:13px; color:var(--color-muted); margin-bottom:16px;">
+          <p class="editorial-intro">
             Pahami prinsip-prinsip dasar beserta parameter atau ambang batas standarnya secara menyeluruh:
           </p>
-          <div class="concept-grid">
-            ${conceptCards || '<p>Tidak ada konsep tambahan untuk modul ini.</p>'}
+          <div class="concept-editorial-list">
+            ${conceptItems || '<p class="scannable-paragraph">Tidak ada konsep tambahan untuk modul ini.</p>'}
           </div>
           ${tablesHTML}
         `;
       }
 
       case 'architecture': {
+        const compareText = module.compare || 'Di arsitektur modern, setiap framework atau pola memiliki perbandingan trade-off antara kesederhanaan, skalabilitas, dan biaya operasional.';
+        const archCallouts = [];
+        if (module.case) {
+          archCallouts.push(`
+            <div class="editorial-callout-card">
+              <div class="editorial-callout-label">Konteks Produksi</div>
+              <p class="editorial-callout-body">${escapeHTML(module.case)}</p>
+            </div>
+          `);
+        }
+        if (module.practices && module.practices[0]) {
+          archCallouts.push(`
+            <div class="editorial-callout-card">
+              <div class="editorial-callout-label">Praktik Kunci</div>
+              <p class="editorial-callout-body">${formatScannableInline(module.practices[0])}</p>
+            </div>
+          `);
+        }
+
         return `
           <div class="stage-section-head">
             <span class="stage-number">03</span>
             <h3 class="stage-heading">Arsitektur &amp; Komparasi Trade-Off</h3>
           </div>
-          <div class="callout-block" style="background:var(--color-canvas); border-color:var(--color-border-ice);">
-            <div class="callout-head">Trade-off &amp; Hubungan Antar Ekosistem:</div>
-            <p style="font-size:14px; line-height:1.7; color:var(--color-ink-secondary);">
-              ${escapeHTML(module.compare || 'Di arsitektur modern, setiap framework atau pola memiliki perbandingan trade-off antara kesederhanaan, skalabilitas, dan biaya operasional.')}
-            </p>
+          <div class="editorial-block">
+            <div class="editorial-section-label">Trade-Off &amp; Hubungan Antar Ekosistem</div>
+            ${formatScannableText(compareText)}
           </div>
+          ${archCallouts.length ? `
+            <div class="editorial-callout-grid">
+              ${archCallouts.join('')}
+            </div>
+          ` : ''}
         `;
       }
 
@@ -714,11 +930,9 @@
 
       case 'practices': {
         const practices = (module.practices || []).map((p, i) => `
-          <li style="margin-bottom:10px; display:flex; align-items:flex-start; gap:10px;">
-            <span style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--color-brand-blue); background:var(--color-brand-blue-soft); padding:1px 6px; border-radius:3px; flex-shrink:0;">
-              #0${i + 1}
-            </span>
-            <span style="font-size:13px; line-height:1.6; color:var(--color-ink);">${escapeHTML(p)}</span>
+          <li class="scannable-item">
+            <span class="scannable-num">${i + 1}</span>
+            <span class="scannable-text">${formatScannableInline(p)}</span>
           </li>
         `).join('');
 
@@ -727,27 +941,54 @@
             <span class="stage-number">05</span>
             <h3 class="stage-heading">Best Practices &amp; Standar Industri</h3>
           </div>
-          <p style="font-size:13px; color:var(--color-muted); margin-bottom:16px;">
+          <p class="editorial-intro">
             Kebiasaan dan pola yang membedakan implementasi amatir dari rekayasa perangkat lunak tingkat senior:
           </p>
-          <ul style="list-style:none; padding:0;">
-            ${practices || '<li>Terapkan clean code, error handling yang aman, dan penulisan pengujian otomatis.</li>'}
-          </ul>
+          <ol class="scannable-list">
+            ${practices || `
+              <li class="scannable-item">
+                <span class="scannable-num">1</span>
+                <span class="scannable-text">Terapkan clean code, error handling yang aman, dan penulisan pengujian otomatis.</span>
+              </li>
+            `}
+          </ol>
         `;
       }
 
       case 'cases': {
+        const caseText = module.case || 'Studi kasus ini menggambarkan bagaimana teknologi diterapkan dalam memecahkan masalah skala besar, integritas data, atau proteksi sistem di dunia kerja riil.';
+        const caseCallouts = [];
+        if (module.compare) {
+          caseCallouts.push(`
+            <div class="editorial-callout-card">
+              <div class="editorial-callout-label">Trade-Off Arsitektur</div>
+              <p class="editorial-callout-body">${escapeHTML(module.compare)}</p>
+            </div>
+          `);
+        }
+        if (module.summary) {
+          caseCallouts.push(`
+            <div class="editorial-callout-card">
+              <div class="editorial-callout-label">Key Takeaway</div>
+              <p class="editorial-callout-body">${escapeHTML(module.summary)}</p>
+            </div>
+          `);
+        }
+
         return `
           <div class="stage-section-head">
             <span class="stage-number">06</span>
             <h3 class="stage-heading">Studi Kasus Dunia Nyata</h3>
           </div>
-          <div class="callout-block case-study">
-            <div class="callout-head">Skenario Produksi &amp; Trade-Off:</div>
-            <p class="callout-body">
-              ${escapeHTML(module.case || 'Studi kasus ini menggambarkan bagaimana teknologi diterapkan dalam memecahkan masalah skala besar, integritas data, atau proteksi sistem di dunia kerja riil.')}
-            </p>
+          <div class="editorial-block">
+            <div class="editorial-section-label">Skenario Produksi</div>
+            ${formatScannableText(caseText)}
           </div>
+          ${caseCallouts.length ? `
+            <div class="editorial-callout-grid">
+              ${caseCallouts.join('')}
+            </div>
+          ` : ''}
         `;
       }
 
@@ -940,92 +1181,107 @@
     const safeStepIndex = Math.min(Math.max(currentStepIndex, 0), LESSON_STEPS.length - 1);
     state.setLessonStep(moduleId, safeStepIndex);
 
-    const stepperTabsHTML = LESSON_STEPS.map((step, idx) => {
+    const stepPercent = Math.round(((safeStepIndex + 1) / LESSON_STEPS.length) * 100);
+    const modeLabel = getModeMeta(modMode).label;
+
+    const railStepsHTML = LESSON_STEPS.map((step, idx) => {
       const isActive = idx === safeStepIndex;
       const isVisited = idx < safeStepIndex;
       return `
-        <button class="step-tab-btn ${isActive ? 'active' : ''} ${isVisited ? 'visited' : ''}" 
+        <button class="reader-rail-step ${isActive ? 'is-active' : ''} ${isVisited ? 'is-visited' : ''}" 
                 data-step-tab="${idx}"
+                type="button"
                 aria-current="${isActive ? 'step' : 'false'}">
-          <span class="step-index-badge">${step.icon}</span>
-          <span>${escapeHTML(step.label)}</span>
+          <span class="reader-rail-dot" aria-hidden="true">${isVisited ? '✓' : ''}</span>
+          <span class="reader-rail-text">
+            <span class="reader-rail-title">${escapeHTML(step.label)}</span>
+            <span class="reader-rail-sub">${escapeHTML(step.short)}</span>
+          </span>
         </button>
       `;
     }).join('');
 
+    const siblingLinksHTML = trackModules.map((tm, i) => `
+      <a class="reader-sibling-link ${tm.id === moduleId ? 'is-current' : ''}" href="#/module/${tm.id}">
+        <span>${String(i + 1).padStart(2, '0')}. ${escapeHTML(tm.title)}</span>
+      </a>
+    `).join('');
+
     container.innerHTML = `
-      <div class="reader-wrapper">
-        <div class="reader-breadcrumb">
-          <span class="breadcrumb-back-btn" data-action="track" data-track-id="${escapeHTML(module.track)}">
-            ← Kembali ke Jalur ${escapeHTML(module.track)}
-          </span>
-          <span style="font-family:var(--font-mono); font-size:11px; font-weight:700;">
-            Modul ${trackIdx + 1} dari ${trackModules.length}
-          </span>
-        </div>
+      <div class="reader-split-shell">
+        <div class="reader-main-col">
+          <nav class="reader-crumb-line" aria-label="Breadcrumb">
+            <a href="#/${modMode === 'fullstack' ? '' : modMode}">${escapeHTML(modeLabel)}</a>
+            <span>/</span>
+            <a href="#/track/${encodeURIComponent(module.track)}">${escapeHTML(module.track)}</a>
+            <span>/</span>
+            <strong>Modul ${trackIdx + 1}</strong>
+          </nav>
 
-        <div class="lesson-hero-box playground-grid-bg">
-          <div class="lesson-eyebrow">
-            ${renderModePillBadge(modMode)}
-            <span>● ${escapeHTML(module.track)} · TINGKAT ${escapeHTML(module.level).toUpperCase()}</span>
-          </div>
-          <h1 class="lesson-main-title">${escapeHTML(module.title)}</h1>
-          <p class="lesson-main-summary">${escapeHTML(module.summary)}</p>
-
-          <div class="lesson-actions-bar">
-            <div class="lesson-meta-chips">
-              <span class="level-badge ${getLevelClass(module.level)}">${escapeHTML(module.level)}</span>
-              <span class="level-badge beginner">${(module.refs || []).length} Referensi</span>
-              <span class="level-badge ${isDone ? 'intermediate' : ''}" id="lessonStatusBadge">
-                ${isDone ? '✓ Sudah Selesai' : '○ Belum Selesai'}
-              </span>
-            </div>
-            <div class="lesson-tool-buttons">
-              ${getScenarioForModule(module) ? `<button class="btn btn-outline btn-sm" id="jumpSim3DBtn" title="Lihat Simulasi 3D Isometric Belakang Layar">🧊 Visual 3D</button>` : ''}
-              <button class="btn btn-outline btn-sm" id="toggleBookmarkBtn">
-                ${isSaved ? '★ Tersimpan' : '☆ Simpan Materi'}
+          <header class="reader-doc-head">
+            <h1 class="reader-doc-title">${escapeHTML(module.title)}</h1>
+            <p class="reader-doc-summary">${escapeHTML(module.summary)}</p>
+            <div class="reader-doc-actions">
+              ${getScenarioForModule(module) ? `<button class="btn btn-outline btn-sm" id="jumpSim3DBtn" type="button">Visual 3D</button>` : ''}
+              <button class="btn btn-outline btn-sm" id="toggleBookmarkBtn" type="button">
+                ${isSaved ? '★ Tersimpan' : '☆ Simpan'}
               </button>
-              <button class="btn ${isDone ? 'btn-outline' : 'btn-primary'} btn-sm" id="toggleDoneBtn">
-                ${isDone ? '✓ Tandai Belum Selesai' : 'Tandai Selesai'}
+              <button class="btn ${isDone ? 'btn-outline' : 'btn-primary'} btn-sm" id="toggleDoneBtn" type="button">
+                ${isDone ? '✓ Selesai' : 'Tandai Selesai'}
               </button>
             </div>
-          </div>
-        </div>
+          </header>
 
-        <div class="lesson-stepper-container">
-          <div class="lesson-stepper-track">
-            ${stepperTabsHTML}
-          </div>
-        </div>
-
-        <div class="lesson-stage-card">
           ${module.speakerNote ? `
             <div class="module-speaker-box ${state.isSpeakerMode() ? 'is-open' : ''}">
               <button class="module-speaker-toggle" id="moduleSpeakerToggleBtn" type="button">
-                <span>🎤 Catatan Pembicara (Cara Jelaskan ke Audiens)</span>
+                <span>Catatan Pembicara (Cara Jelaskan ke Audiens)</span>
                 <span>${state.isSpeakerMode() ? 'Sembunyikan' : 'Tampilkan'}</span>
               </button>
               ${state.isSpeakerMode() ? `<p class="module-speaker-text">${escapeHTML(module.speakerNote)}</p>` : ''}
             </div>
           ` : ''}
-          ${renderLessonStepContent(module, safeStepIndex)}
 
-          <div class="stepper-footer-bar">
-            <button class="btn btn-outline" id="prevStepBtn" ${safeStepIndex === 0 ? 'disabled' : ''}>
-              ← Langkah Sebelumnya
+          <div class="reader-stage-body">
+            ${renderLessonStepContent(module, safeStepIndex)}
+          </div>
+
+          <div class="reader-doc-footer">
+            <button class="btn btn-outline" id="prevStepBtn" type="button" ${safeStepIndex === 0 ? 'disabled' : ''}>
+              ← Sebelumnya
             </button>
-            <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
               ${safeStepIndex === LESSON_STEPS.length - 1 ? `
-                <button class="btn btn-primary" id="finishModuleBtn">
-                  ${isDone ? '✓ Materi Sudah Selesai' : 'Selesaikan Materi Ini'}
+                <button class="btn btn-outline" id="finishModuleBtn" type="button">
+                  ${isDone ? '✓ Sudah Selesai' : 'Selesaikan Modul'}
                 </button>
               ` : ''}
-              <button class="btn btn-primary" id="nextStepBtn">
-                ${safeStepIndex === LESSON_STEPS.length - 1 ? (trackIdx < trackModules.length - 1 ? 'Materi Berikutnya →' : 'Kembali ke Jalur →') : 'Lanjutkan →'}
+              <button class="btn btn-primary" id="nextStepBtn" type="button">
+                ${safeStepIndex === LESSON_STEPS.length - 1 ? (trackIdx < trackModules.length - 1 ? 'Modul Berikutnya →' : 'Kembali ke Jalur →') : 'Berikutnya →'}
               </button>
             </div>
           </div>
         </div>
+
+        <aside class="reader-outline-rail" aria-label="Sub-bagian Modul">
+          <div class="reader-rail-progress">
+            <div class="lp-progress-bar">
+              <div class="lp-progress-fill" style="width:${stepPercent}%"></div>
+            </div>
+            <span class="reader-rail-pct">${stepPercent}%</span>
+          </div>
+
+          <div class="reader-rail-list">
+            ${railStepsHTML}
+          </div>
+
+          <details class="reader-rail-siblings">
+            <summary>Modul di Jalur Ini (${trackModules.length})</summary>
+            <div class="reader-sibling-list">
+              ${siblingLinksHTML}
+            </div>
+          </details>
+        </aside>
       </div>
     `;
 
@@ -1239,6 +1495,7 @@
 
   function renderBookmarksPage(container, filterMode = 'all') {
     cleanupActiveSim();
+    cleanupPresentationKeys();
     const state = window.academyState;
     const modules = window.MODULES || [];
     let bookmarkedModules = modules.filter(m => state.isBookmarked(m.id));
@@ -1249,11 +1506,10 @@
     const cardsHTML = bookmarkedModules.length
       ? bookmarkedModules.map((m, i) => renderModuleCard(m, i, true)).join('')
       : `
-        <div style="grid-column: 1 / -1; background:var(--color-elevated); border:1px solid var(--color-border-ice); border-radius:var(--radius-md); padding:40px; text-align:center; box-shadow:var(--shadow-sm);">
-          <div style="font-size:32px; margin-bottom:12px; color:var(--color-brand-cyan);">☆</div>
-          <h4 style="font-family:var(--font-display); font-size:18px; font-weight:800; margin-bottom:8px; color:var(--color-ink);">Belum Ada Berkas Tersimpan</h4>
-          <p style="font-size:13px; color:var(--color-muted); max-width:420px; margin:0 auto 20px;">
-            Saat membaca modul di mode Fullstack, QA, atau SA, klik tombol "Simpan Materi" untuk menyimpan berkas penting agar mudah diakses kembali.
+        <div class="minimal-empty-box">
+          <h4 class="simple-card-title">Belum Ada Materi Tersimpan</h4>
+          <p class="simple-card-desc" style="margin:8px auto 20px;">
+            Saat membaca modul di mode mana pun, klik "Simpan Materi" agar mudah dibuka kembali di halaman ini.
           </p>
           <button class="btn btn-primary" data-action="home">Kembali ke Beranda</button>
         </div>
@@ -1263,28 +1519,26 @@
       <div class="reader-wrapper">
         <div class="reader-breadcrumb">
           <span class="breadcrumb-back-btn" data-action="home">← Kembali ke Beranda</span>
-          <span style="font-family:var(--font-mono); font-weight:700;">${bookmarkedModules.length} Berkas Tersimpan</span>
+          <span style="font-family:var(--font-mono); font-size:12px; color:var(--color-muted);">${bookmarkedModules.length} Tersimpan</span>
         </div>
 
-        <div class="lesson-hero-box playground-grid-bg">
-          <div class="lesson-eyebrow">
-            <span>●</span> ARSIP BERKAS PILIHAN LINTAS MODE
+        <section class="minimal-hero">
+          <h1 class="minimal-hero-title">Materi Tersimpan</h1>
+          <p class="minimal-hero-lead">Daftar modul yang kamu simpan dari seluruh mode Fullstack, QA, System Architect, dan FDE &amp; FDS.</p>
+        </section>
+
+        <div class="minimal-filter-bar">
+          <div class="roadmap-phase-strip" id="bookmarkFilterRow">
+            <button class="roadmap-phase-pill ${filterMode === 'all' ? 'active' : ''}" data-bm-filter="all">Semua</button>
+            <button class="roadmap-phase-pill ${filterMode === 'fullstack' ? 'active' : ''}" data-bm-filter="fullstack">Fullstack</button>
+            <button class="roadmap-phase-pill ${filterMode === 'qa' ? 'active' : ''}" data-bm-filter="qa">QA</button>
+            <button class="roadmap-phase-pill ${filterMode === 'sa' ? 'active' : ''}" data-bm-filter="sa">System Architect</button>
+            <button class="roadmap-phase-pill ${filterMode === 'fdefds' ? 'active' : ''}" data-bm-filter="fdefds">FDE &amp; FDS</button>
           </div>
-          <h1 class="lesson-main-title">Koleksi Belajarmu</h1>
-          <p class="lesson-main-summary">
-            Daftar modul yang kamu simpan dari seluruh jalur Fullstack, QA Engineer, dan System Architect.
-          </p>
         </div>
 
-        <div class="mode-filter-row" id="bookmarkFilterRow">
-          <button class="mode-filter-btn ${filterMode === 'all' ? 'active' : ''}" data-bm-filter="all">Semua Mode</button>
-          <button class="mode-filter-btn ${filterMode === 'fullstack' ? 'active' : ''}" data-bm-filter="fullstack">Fullstack</button>
-          <button class="mode-filter-btn ${filterMode === 'qa' ? 'active' : ''}" data-bm-filter="qa">QA Engineer</button>
-          <button class="mode-filter-btn ${filterMode === 'sa' ? 'active' : ''}" data-bm-filter="sa">System Architect</button>
-        </div>
-
-        <div class="section-cluster" style="margin-top:6px;">
-          <div class="bento-grid">
+        <div class="section-cluster">
+          <div class="simple-card-grid">
             ${cardsHTML}
           </div>
         </div>
@@ -1298,6 +1552,7 @@
 
   function renderSearchPage(container, query, filterMode = 'all') {
     cleanupActiveSim();
+    cleanupPresentationKeys();
     const { searchModules } = window.academySearch;
     const modeArg = filterMode === 'all' ? null : filterMode;
     const results = searchModules(query, null, null, modeArg);
@@ -1418,44 +1673,44 @@
     }
 
     const total = pres.slides.length;
-    const idx = Math.min(Math.max(Number(slideIdx) || 0, 0), total - 1);
-    const slide = pres.slides[idx];
-    const showNotes = state.isSpeakerMode();
+    let currentIdx = Math.min(Math.max(Number(slideIdx) || 0, 0), total - 1);
 
-    let bodyHTML = '';
-    if (slide.type === 'pitch') {
-      bodyHTML = `<div class="pitch-grid-3">${pres.pitch60.map(item => `
-        <div class="pitch-role-card accent-${item.accent}">
-          <div class="pitch-role-head">
-            <span class="pitch-role-code">${escapeHTML(item.role)}</span>
-            <span class="pitch-role-badge">${escapeHTML(item.badge)}</span>
+    function buildSlideBody(slide) {
+      if (slide.type === 'pitch') {
+        return `<div class="pitch-grid-3">${pres.pitch60.map(item => `
+          <div class="pitch-role-card">
+            <div class="pitch-role-head">
+              <span class="pitch-role-code">${escapeHTML(item.role)}</span>
+              <span class="pitch-role-badge">${escapeHTML(item.badge)}</span>
+            </div>
+            <div class="pitch-role-analogy">Analogi: <strong>${escapeHTML(item.analogy)}</strong></div>
+            <p class="pitch-role-lead">${escapeHTML(item.oneLiner)}</p>
+            <div class="pitch-role-guard"><strong>Larangan:</strong> ${escapeHTML(item.mustNotDo)}</div>
           </div>
-          <div class="pitch-role-analogy">Analogi: <strong>${escapeHTML(item.analogy)}</strong></div>
-          <p class="pitch-role-lead">${escapeHTML(item.oneLiner)}</p>
-          <div class="pitch-role-guard"><strong>Larangan:</strong> ${escapeHTML(item.mustNotDo)}</div>
-        </div>
-      `).join('')}</div>`;
-    } else if (slide.type === 'steps') {
-      bodyHTML = `<div class="slide-steps-grid accent-${slide.accent || 'blue'}">${slide.steps.map(st => `
-        <div class="slide-step-card">
-          <span class="slide-step-num">${escapeHTML(st.num)}</span>
-          <h3 class="slide-step-title">${escapeHTML(st.title)}</h3>
-          <p class="slide-step-desc">${escapeHTML(st.desc)}</p>
-        </div>
-      `).join('')}</div>`;
-    } else if (slide.type === 'triad') {
-      bodyHTML = `<div class="slide-triad-flow">${pres.triadSteps.map(s => `
-        <div class="slide-triad-node accent-${s.accent}">
-          <div class="slide-triad-top">
-            <span>0${s.step}</span>
-            <strong>${escapeHTML(s.actor)}</strong>
+        `).join('')}</div>`;
+      }
+      if (slide.type === 'steps') {
+        return `<div class="slide-steps-grid">${slide.steps.map(st => `
+          <div class="slide-step-card">
+            <span class="slide-step-num">${escapeHTML(st.num)}</span>
+            <h3 class="slide-step-title">${escapeHTML(st.title)}</h3>
+            <p class="slide-step-desc">${escapeHTML(st.desc)}</p>
           </div>
-          <h4>${escapeHTML(s.title)}</h4>
-          <p>${escapeHTML(s.artifact)}</p>
-        </div>
-      `).join('')}</div>`;
-    } else {
-      bodyHTML = `<div class="slide-bullets-list">${(slide.points || []).map(pt => `
+        `).join('')}</div>`;
+      }
+      if (slide.type === 'triad') {
+        return `<div class="slide-triad-flow">${pres.triadSteps.map(s => `
+          <div class="slide-triad-node">
+            <div class="slide-triad-top">
+              <span>0${s.step}</span>
+              <strong>${escapeHTML(s.actor)}</strong>
+            </div>
+            <h4>${escapeHTML(s.title)}</h4>
+            <p>${escapeHTML(s.artifact)}</p>
+          </div>
+        `).join('')}</div>`;
+      }
+      return `<div class="slide-bullets-list">${(slide.points || []).map(pt => `
         <div class="slide-bullet-card">
           <div class="slide-bullet-label">${escapeHTML(pt.label)}</div>
           <p class="slide-bullet-text">${escapeHTML(pt.text)}</p>
@@ -1463,65 +1718,106 @@
       `).join('')}</div>`;
     }
 
-    const dotsHTML = pres.slides.map((s, i) => `
-      <button class="slide-dot-btn ${i === idx ? 'active' : ''}" data-go-slide="${i}" aria-label="Slide ${i + 1}: ${escapeHTML(s.title)}">
-        ${i + 1}
-      </button>
-    `).join('');
-
+    // Mount shell ONCE so fullscreen element is NEVER destroyed when changing slides
     container.innerHTML = `
       <section class="presentation-shell" id="presentationDeckRoot" aria-label="Mode Presentasi Speaker">
-        <div class="presentation-topbar">
-          <div class="presentation-meta">
-            <a class="btn btn-outline btn-sm" href="#/fdefds">← Kembali ke Roadmap</a>
-            <span class="presentation-counter">Slide ${idx + 1} / ${total}</span>
+        <div class="presentation-inner">
+          <div class="presentation-topbar">
+            <div class="presentation-meta">
+              <a class="btn btn-outline btn-sm" href="#/fdefds" id="exitPresentationLink">← Kembali ke Roadmap</a>
+              <span class="presentation-counter" id="slideCounter">Slide 1 / ${total}</span>
+            </div>
+            <div class="presentation-controls">
+              <button class="btn btn-outline btn-sm" id="slideNotesToggleBtn" type="button">Catatan Speaker: OFF</button>
+              <button class="btn btn-outline btn-sm" id="slideFullscreenBtn" type="button">⛶ Layar Penuh</button>
+            </div>
           </div>
-          <div class="presentation-controls">
-            <button class="btn btn-outline btn-sm" id="slideNotesToggleBtn" type="button">
-              ${showNotes ? '🎤 Catatan Speaker: ON' : '🎤 Catatan Speaker: OFF'}
-            </button>
-            <button class="btn btn-outline btn-sm" id="slideFullscreenBtn" type="button">⛶ Layar Penuh</button>
+
+          <article class="presentation-stage-card" id="slideStageMount"></article>
+
+          <aside class="speaker-cue-banner presentation-cue" id="slideCueMount" aria-label="Catatan Pembicara" hidden></aside>
+
+          <div class="presentation-bottombar">
+            <button class="btn btn-outline" id="slidePrevBtn" type="button">← Sebelumnya</button>
+            <div class="slide-dots-row" id="slideDotsMount"></div>
+            <button class="btn btn-primary" id="slideNextBtn" type="button">Berikutnya →</button>
           </div>
-        </div>
-
-        <article class="presentation-stage-card">
-          <div class="slide-kicker">${escapeHTML(slide.kicker)}</div>
-          <h1 class="slide-title">${escapeHTML(slide.title)}</h1>
-          <p class="slide-subtitle">${escapeHTML(slide.subtitle)}</p>
-          <div class="slide-content-body">${bodyHTML}</div>
-        </article>
-
-        ${showNotes && slide.speakerNote ? `
-          <aside class="speaker-cue-banner presentation-cue" aria-label="Catatan Pembicara">
-            <strong>🎤 Cara Jelaskan ke Audiens:</strong> ${escapeHTML(slide.speakerNote)}
-          </aside>
-        ` : ''}
-
-        <div class="presentation-bottombar">
-          <button class="btn btn-outline" id="slidePrevBtn" ${idx === 0 ? 'disabled' : ''}>← Sebelumnya</button>
-          <div class="slide-dots-row">${dotsHTML}</div>
-          <button class="btn btn-primary" id="slideNextBtn" ${idx === total - 1 ? 'disabled' : ''}>Berikutnya →</button>
         </div>
       </section>
     `;
 
-    const goTo = (nextIdx) => {
-      if (nextIdx >= 0 && nextIdx < total) {
-        renderPresentation(container, nextIdx);
+    const rootEl = container.querySelector('#presentationDeckRoot');
+    const counterEl = container.querySelector('#slideCounter');
+    const stageEl = container.querySelector('#slideStageMount');
+    const cueEl = container.querySelector('#slideCueMount');
+    const dotsEl = container.querySelector('#slideDotsMount');
+    const prevBtn = container.querySelector('#slidePrevBtn');
+    const nextBtn = container.querySelector('#slideNextBtn');
+    const notesBtn = container.querySelector('#slideNotesToggleBtn');
+    const fsBtn = container.querySelector('#slideFullscreenBtn');
+
+    function updateSlideView() {
+      const slide = pres.slides[currentIdx];
+      const showNotes = state.isSpeakerMode();
+
+      if (counterEl) counterEl.textContent = `Slide ${currentIdx + 1} / ${total}`;
+      if (notesBtn) notesBtn.textContent = showNotes ? 'Catatan Speaker: ON' : 'Catatan Speaker: OFF';
+
+      if (stageEl) {
+        stageEl.innerHTML = `
+          <div class="slide-kicker">${escapeHTML(slide.kicker)}</div>
+          <h1 class="slide-title">${escapeHTML(slide.title)}</h1>
+          <p class="slide-subtitle">${escapeHTML(slide.subtitle)}</p>
+          <div class="slide-content-body">${buildSlideBody(slide)}</div>
+        `;
+        stageEl.scrollTop = 0;
       }
+
+      if (cueEl) {
+        if (showNotes && slide.speakerNote) {
+          cueEl.innerHTML = `<strong>Catatan Pembicara:</strong> ${escapeHTML(slide.speakerNote)}`;
+          cueEl.hidden = false;
+        } else {
+          cueEl.hidden = true;
+          cueEl.innerHTML = '';
+        }
+      }
+
+      if (dotsEl) {
+        dotsEl.innerHTML = pres.slides.map((s, i) => `
+          <button class="slide-dot-btn ${i === currentIdx ? 'active' : ''}" type="button" data-go-slide="${i}" aria-label="Slide ${i + 1}: ${escapeHTML(s.title)}">
+            ${i + 1}
+          </button>
+        `).join('');
+        dotsEl.querySelectorAll('[data-go-slide]').forEach(btn => {
+          btn.addEventListener('click', () => goTo(Number(btn.dataset.goSlide)));
+        });
+      }
+
+      if (prevBtn) prevBtn.disabled = currentIdx === 0;
+      if (nextBtn) nextBtn.disabled = currentIdx === total - 1;
+    }
+
+    function goTo(nextIdx) {
+      if (nextIdx >= 0 && nextIdx < total && nextIdx !== currentIdx) {
+        currentIdx = nextIdx;
+        updateSlideView();
+      }
+    }
+
+    prevBtn?.addEventListener('click', () => goTo(currentIdx - 1));
+    nextBtn?.addEventListener('click', () => goTo(currentIdx + 1));
+    notesBtn?.addEventListener('click', () => {
+      state.toggleSpeakerMode();
+      updateSlideView();
+    });
+
+    const syncFsLabel = () => {
+      if (!fsBtn) return;
+      fsBtn.textContent = document.fullscreenElement ? '✕ Keluar Layar Penuh' : '⛶ Layar Penuh';
     };
 
-    container.querySelector('#slidePrevBtn')?.addEventListener('click', () => goTo(idx - 1));
-    container.querySelector('#slideNextBtn')?.addEventListener('click', () => goTo(idx + 1));
-    container.querySelectorAll('[data-go-slide]').forEach(btn => {
-      btn.addEventListener('click', () => goTo(Number(btn.dataset.goSlide)));
-    });
-    container.querySelector('#slideNotesToggleBtn')?.addEventListener('click', () => {
-      state.toggleSpeakerMode();
-      renderPresentation(container, idx);
-    });
-    container.querySelector('#slideFullscreenBtn')?.addEventListener('click', () => {
-      const rootEl = container.querySelector('#presentationDeckRoot');
+    fsBtn?.addEventListener('click', () => {
       if (!document.fullscreenElement && rootEl && rootEl.requestFullscreen) {
         rootEl.requestFullscreen().catch(() => {});
       } else if (document.fullscreenElement && document.exitFullscreen) {
@@ -1529,17 +1825,21 @@
       }
     });
 
+    rootEl?.addEventListener('fullscreenchange', syncFsLabel);
+
     activePresentationKeyHandler = (e) => {
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault();
-        goTo(idx + 1);
+        goTo(currentIdx + 1);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        goTo(idx - 1);
+        goTo(currentIdx - 1);
       }
     };
     document.addEventListener('keydown', activePresentationKeyHandler);
+
+    updateSlideView();
   }
 
   window.academyUI = {
