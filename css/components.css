@@ -3296,3 +3296,1680 @@
   border-left: 3px solid var(--color-ink);
   background: var(--color-surface-soft);
 }
+
+
+/* ==========================================================================
+   ui-ux-fundamentals Polish Pass
+   Strict 8pt scale (8/16/24/32/48/64), 60-30-10, 60ch measure, 44px controls
+   ========================================================================== */
+
+/* Optical Button Proportions: 44px height, 2:1 horizontal-to-vertical padding */
+.btn {
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+/* Header Controls 40-44px comfort & clean alignment */
+.search-trigger-btn,
+.icon-action-btn,
+.header-progress-chip {
+  min-height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.icon-action-btn {
+  width: 40px;
+  height: 40px;
+}
+
+/* Confident Hero Scale (2.5x–3x over 16px body) & Laptop Fold Clarity */
+.minimal-hero {
+  padding: 8px 0 40px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.minimal-hero-title {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  margin-bottom: 16px;
+  max-width: 22ch;
+}
+
+.minimal-hero-lead {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  max-width: 58ch;
+  margin-bottom: 24px;
+}
+
+.minimal-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Generous 24-32px Padding & 48px Section Rhythm */
+.minimal-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 32px);
+  margin-bottom: 48px;
+}
+
+.minimal-panel-head {
+  margin-bottom: 24px;
+}
+
+.minimal-panel-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* 10% Focal Accent (#684AFF) reserved strictly for active Triad step */
+.minimal-step-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-ink-secondary);
+}
+
+.minimal-step-btn.active {
+  background: var(--color-brand-blue);
+  border-color: var(--color-brand-blue);
+  color: #ffffff;
+}
+
+.minimal-step-detail {
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-soft);
+}
+
+.minimal-step-detail-text {
+  max-width: 62ch;
+}
+
+/* Filter Strip — Calm 8pt Rhythm */
+.minimal-filter-bar {
+  margin-bottom: 32px;
+}
+
+.roadmap-phase-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.roadmap-phase-pill {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.roadmap-phase-pill.active {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-surface);
+}
+
+/* Section Clusters — 48px Rhythm Between Sections, 16px Inside */
+.section-cluster {
+  margin-bottom: 48px;
+}
+
+.section-cluster-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.cluster-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.cluster-meta {
+  font-size: 13px;
+  color: var(--color-subtle);
+  font-weight: 500;
+}
+
+/* Cards: 24px Padding, Clean 2-Column Desktop / 1-Column Mobile */
+.simple-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .simple-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.simple-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  gap: 10px;
+  min-width: 0;
+}
+
+.simple-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.simple-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.simple-card-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  max-width: 58ch;
+}
+
+.simple-card-foot {
+  margin-top: 8px;
+  padding-top: 16px;
+}
+
+/* Module Reader & Track Page Clean Flat Refinement */
+.lesson-hero-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 32px);
+  box-shadow: none;
+  margin-bottom: 24px;
+}
+
+.lesson-main-title {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+
+.lesson-main-summary {
+  max-width: 62ch;
+}
+
+.lesson-stepper-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.step-tab-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lesson-stage-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3.2vw, 36px);
+  box-shadow: none;
+}
+
+.lesson-stage-card p,
+.lesson-stage-card li {
+  max-width: 62ch;
+}
+
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  margin: 20px 0;
+}
+
+/* Mobile 375px Safety */
+@media (max-width: 640px) {
+  .minimal-hero {
+    padding: 4px 0 28px;
+    margin-bottom: 32px;
+  }
+
+  .minimal-hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .minimal-panel,
+  .simple-card,
+  .lesson-hero-box,
+  .lesson-stage-card {
+    padding: 20px;
+  }
+
+  .minimal-step-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .presentation-stage-card {
+    padding: 24px 20px;
+    min-height: 340px;
+  }
+}
+
+
+/* ==========================================================================
+   Zero-Shift Presentation Deck & Cross-Page Consistency Lock
+   ========================================================================== */
+
+.minimal-empty-box {
+  grid-column: 1 / -1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+/* Lock Slide Frame Height on Desktop/Tablet so Prev/Next Bar NEVER Jumps */
+.presentation-shell {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.presentation-stage-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  box-shadow: none;
+  height: 520px;
+  min-height: 520px;
+  max-height: 520px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.slide-title {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.slide-subtitle {
+  font-size: 15.5px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.presentation-cue {
+  min-height: 64px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .presentation-stage-card {
+    height: auto;
+    min-height: 380px;
+    max-height: none;
+    padding: 24px 20px;
+  }
+}
+
+
+/* Fullscreen Presentation Framing & Clean Slide Cards (Zero Decorative Stripes) */
+.presentation-inner {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.presentation-shell:fullscreen {
+  background: var(--color-canvas);
+  max-width: none;
+  width: 100vw;
+  height: 100vh;
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.presentation-shell:fullscreen .presentation-stage-card {
+  height: min(62vh, 560px);
+  min-height: min(62vh, 560px);
+  max-height: min(62vh, 560px);
+}
+
+.pitch-role-card,
+.slide-triad-node {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.slide-triad-node {
+  background: var(--color-surface-soft);
+  padding: 20px;
+}
+
+.presentation-cue[hidden] {
+  display: none;
+}
+
+
+/* ==========================================================================
+   Design Playground Editorial Learning Path System (Exact Visual Anatomy)
+   ========================================================================== */
+
+/* Top Learning Path Split Header */
+.lp-header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 32px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+@media (min-width: 900px) {
+  .lp-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+}
+
+.lp-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lp-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.lp-subtitle {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  max-width: 58ch;
+  margin-bottom: 6px;
+}
+
+.lp-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lp-filter-pills .roadmap-phase-pill {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--color-surface-soft);
+  border: 1px solid transparent;
+  color: var(--color-ink-secondary);
+}
+
+.lp-filter-pills .roadmap-phase-pill.active {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.lp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.lp-progress-box {
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lp-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+
+.lp-progress-meta strong {
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+}
+
+.lp-progress-bar {
+  width: 100%;
+  height: 5px;
+  background: var(--color-surface-soft);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.lp-progress-fill {
+  height: 100%;
+  background: var(--color-brand-blue);
+  border-radius: 9999px;
+  transition: width 0.25s ease;
+}
+
+.lp-primary-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-size: 14px;
+  font-weight: 700;
+  transition: opacity var(--transition-fast);
+}
+
+.lp-primary-pill-cta:hover {
+  opacity: 0.88;
+}
+
+/* Learning Path Section Blocks */
+.lp-section-block {
+  margin-bottom: 64px;
+}
+
+.lp-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .lp-section-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.lp-section-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-brand-blue);
+  margin-bottom: 6px;
+}
+
+.lp-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.lp-section-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.lp-section-link:hover {
+  color: var(--color-brand-blue);
+}
+
+/* 3-Column Editorial Learning Card Grid (scales cleanly to 4-col on wide desktops) */
+.lp-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 680px) {
+  .lp-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .lp-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1360px) {
+  .lp-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+.lp-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.lp-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 8px 24px rgba(10, 10, 10, 0.06);
+  transform: translateY(-2px);
+}
+
+.lp-card.is-upnext {
+  border-color: #c4b5fd;
+  box-shadow: 0 6px 24px rgba(104, 74, 255, 0.09);
+}
+
+/* Card Visual Thumbnail Area */
+.lp-card-thumb {
+  position: relative;
+  height: 152px;
+  margin: 10px 10px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #14161d;
+}
+
+.lp-thumb-top-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lp-thumb-tag {
+  background: rgba(10, 10, 10, 0.72);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.lp-pill-upnext {
+  background: var(--color-brand-blue);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.lp-pill-done {
+  background: var(--color-brand-lime);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.lp-pill-meta {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a0a0a;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.lp-thumb-graphic {
+  width: 100%;
+  height: 100%;
+  padding: 46px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lp-thumb-graphic.is-dark {
+  background: linear-gradient(145deg, #161822 0%, #0e1017 100%);
+  color: #ffffff;
+}
+
+.lp-thumb-graphic.is-dark-violet {
+  background: linear-gradient(145deg, #1a1829 0%, #11101b 100%);
+  color: #ffffff;
+}
+
+.lp-thumb-graphic.is-light {
+  background: #f4f4f6;
+  color: #0a0a0a;
+}
+
+.lp-thumb-headline {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.lp-thumb-accent {
+  color: #8b74ff;
+}
+
+.lp-thumb-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.lp-thumb-bar span {
+  display: block;
+  height: 100%;
+  background: #8b74ff;
+  border-radius: 9999px;
+}
+
+.lp-thumb-wire-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8px;
+}
+
+.lp-wire-main {
+  background: #111318;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 14px 10px;
+  border-radius: 8px;
+}
+
+.lp-wire-rail {
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  color: #525256;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 14px 8px;
+  border-radius: 8px;
+}
+
+.lp-wire-pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(139, 116, 255, 0.4);
+  background: rgba(104, 74, 255, 0.14);
+}
+
+.lp-wire-cta {
+  background: #684aff;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.lp-wire-chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #c4b5fd;
+}
+
+.lp-thumb-foot-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+}
+
+/* Card Body & Footer */
+.lp-card-body {
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.lp-card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-subtle);
+}
+
+.lp-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.lp-card-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lp-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.lp-topic-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-muted);
+}
+
+.lp-card-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* Companion Action Card (Matches Design Playground Soft-Violet Practice Card) */
+.lp-companion-card {
+  background: var(--color-brand-blue-soft);
+  border: 1px solid var(--color-brand-blue-border);
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lp-companion-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-brand-blue);
+}
+
+.lp-companion-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.lp-companion-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  margin-bottom: auto;
+}
+
+.lp-companion-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.lp-companion-btn-primary,
+.lp-companion-btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  width: 100%;
+  transition: opacity var(--transition-fast);
+}
+
+.lp-companion-btn-primary {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.lp-companion-btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.lp-companion-btn-primary:hover,
+.lp-companion-btn-secondary:hover {
+  opacity: 0.88;
+}
+
+
+/* ==========================================================================
+   Calm 2-Column Module Reader (Main Reading Canvas + Sticky Right Sub-Section Rail)
+   ========================================================================== */
+
+.reader-split-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .reader-split-shell {
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 56px;
+  }
+}
+
+.reader-main-col {
+  min-width: 0;
+  max-width: 720px;
+}
+
+.reader-crumb-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-subtle);
+  margin-bottom: 16px;
+}
+
+.reader-crumb-line a {
+  color: var(--color-muted);
+}
+
+.reader-crumb-line a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.reader-crumb-line strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.reader-doc-head {
+  margin-bottom: 28px;
+}
+
+.reader-doc-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  margin-bottom: 12px;
+}
+
+.reader-doc-summary {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--color-muted);
+  max-width: 60ch;
+  margin-bottom: 18px;
+}
+
+.reader-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reader-stage-body {
+  min-height: 320px;
+  padding-top: 8px;
+}
+
+.reader-stage-body p,
+.reader-stage-body li {
+  font-size: 15.5px;
+  line-height: 1.72;
+  max-width: 62ch;
+}
+
+.reader-doc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.reader-doc-footer .btn {
+  border-radius: 9999px;
+}
+
+/* Sticky Right Sub-Section Outline Rail */
+.reader-outline-rail {
+  order: -1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+@media (min-width: 960px) {
+  .reader-outline-rail {
+    order: 0;
+    position: sticky;
+    top: 88px;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+  }
+}
+
+.reader-rail-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.reader-rail-pct {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.reader-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reader-rail-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.reader-rail-step:hover {
+  background: var(--color-surface-soft);
+}
+
+.reader-rail-dot {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+  color: var(--color-muted);
+}
+
+.reader-rail-step.is-active .reader-rail-dot {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 4px var(--color-surface);
+  background: var(--color-ink);
+}
+
+.reader-rail-step.is-visited .reader-rail-dot {
+  border-color: var(--color-brand-lime);
+  background: var(--color-brand-lime);
+  color: #ffffff;
+}
+
+.reader-rail-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.reader-rail-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-muted);
+  line-height: 1.35;
+}
+
+.reader-rail-step.is-active .reader-rail-title {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.reader-rail-sub {
+  font-size: 11.5px;
+  color: var(--color-subtle);
+}
+
+.reader-rail-siblings {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.reader-rail-siblings summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reader-sibling-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.reader-sibling-link {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-muted);
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.reader-sibling-link:hover {
+  background: var(--color-surface-soft);
+  color: var(--color-ink);
+}
+
+.reader-sibling-link.is-current {
+  font-weight: 700;
+  color: var(--color-brand-blue);
+  background: var(--color-brand-blue-soft);
+}
+
+/* Update Up Next border & thumbnail accent to Engineering Academy Cobalt */
+.lp-card.is-upnext {
+  border-color: var(--color-brand-blue-border);
+  box-shadow: 0 6px 24px rgba(29, 78, 216, 0.08);
+}
+
+.lp-thumb-accent {
+  color: #60a5fa;
+}
+
+.lp-thumb-bar span,
+.lp-wire-cta {
+  background: #2563eb;
+}
+
+.lp-wire-pill-row {
+  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(37, 99, 235, 0.16);
+}
+
+.lp-wire-chip {
+  color: #bfdbfe;
+}
+
+
+/* ==========================================================================
+   Fix Dark Mode Thumbnails, Filter Pill Contrast & Balanced 2-Col Grids
+   ========================================================================== */
+
+/* Guarantee old sidebar never leaks into main flow */
+.catalog-sidebar {
+  display: none !important;
+}
+
+/* Balanced 2-column grid when a section has exactly 2 cards (no orphan gap!) */
+@media (min-width: 720px) {
+  .lp-card-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Clean, cohesive thumbnail tones in BOTH Light and Dark mode (never blinding white in dark!) */
+.lp-card-thumb {
+  height: 132px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.lp-thumb-graphic {
+  padding: 46px 16px 14px;
+}
+
+.lp-thumb-graphic.is-tone-a {
+  background: linear-gradient(145deg, #131824 0%, #0d111a 100%);
+  color: #f8fafc;
+}
+
+.lp-thumb-graphic.is-tone-b {
+  background: linear-gradient(145deg, #161d2e 0%, #101624 100%);
+  color: #f8fafc;
+}
+
+.lp-thumb-graphic.is-tone-c {
+  background: linear-gradient(145deg, #141a28 0%, #0e131e 100%);
+  color: #f8fafc;
+}
+
+.lp-thumb-headline {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+}
+
+.lp-thumb-nodes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #93c5fd;
+  opacity: 0.9;
+}
+
+.lp-pill-meta {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Fix Filter Pill & Count Badge Contrast in Dark & Light Mode */
+.lp-filter-pills .roadmap-phase-pill .phase-pill-count {
+  background: rgba(128, 128, 128, 0.18);
+  color: inherit;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-size: 11px;
+}
+
+.lp-filter-pills .roadmap-phase-pill.active .phase-pill-count {
+  background: rgba(128, 128, 128, 0.25);
+  color: inherit;
+}
+
+/* Dark mode companion card secondary button polish */
+body.dark .lp-companion-card {
+  background: #141c2f;
+  border-color: #263554;
+}
+
+body.dark .lp-companion-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+
+/* Clean 2-Row Hero Alignment & Single-Line Scrollable Filter Strip */
+.lp-header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 24px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.lp-header-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 860px) {
+  .lp-header-top {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+}
+
+.lp-subtitle {
+  margin-bottom: 0;
+  max-width: 66ch;
+}
+
+.lp-filter-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.lp-filter-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.lp-filter-pills .roadmap-phase-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+/* ==========================================================================
+   Editorial Scannable Module Reader (ui-ux-fundamentals 8pt Rhythm)
+   ========================================================================== */
+
+.editorial-lead {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--color-ink);
+  max-width: 60ch;
+  margin: 0 0 24px;
+}
+
+.editorial-intro {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-muted);
+  max-width: 60ch;
+  margin: 0 0 16px;
+}
+
+.editorial-block {
+  margin-bottom: 24px;
+}
+
+.editorial-section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  margin-bottom: 12px;
+}
+
+.scannable-paragraph {
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--color-ink-secondary);
+  max-width: 60ch;
+  margin: 0;
+}
+
+.scannable-paragraph strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.scannable-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scannable-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 60ch;
+}
+
+.scannable-num {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.scannable-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+  min-width: 0;
+}
+
+.scannable-text strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.concept-editorial-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.concept-editorial-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.concept-editorial-item:first-child {
+  padding-top: 8px;
+}
+
+.concept-editorial-item:last-child {
+  border-bottom: none;
+  padding-bottom: 8px;
+}
+
+.concept-editorial-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.concept-editorial-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brand-blue);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.concept-editorial-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.editorial-callout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+@media (min-width: 720px) {
+  .editorial-callout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.editorial-callout-card {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editorial-callout-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+
+.editorial-callout-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+  margin: 0;
+  max-width: 60ch;
+}
+
+.editorial-callout-body strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.editorial-refs-block {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.editorial-refs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editorial-ref-link {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+
+body.dark .editorial-callout-card {
+  background: var(--color-surface-soft);
+  border-color: var(--color-border-subtle);
+}
+
+body.dark .scannable-num {
+  background: var(--color-surface-soft);
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+
+@media (max-width: 640px) {
+  .editorial-callout-card {
+    padding: 20px;
+  }
+
+  .concept-editorial-item {
+    padding: 20px 0;
+  }
+}
+
+
+/* ==========================================================================
+   Fix Filter Strip Overflow, Poppins/Plus Jakarta Sans Hierarchy & 1-Card Rows
+   ========================================================================== */
+
+.main-stage,
+.lp-header,
+.lp-header-top,
+.lp-header-left {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lp-filter-pills {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0 6px;
+}
+
+/* Clear Title (Poppins Bold) vs Explanation (Plus Jakarta Sans Regular) Contrast */
+.lp-title,
+.lp-section-title,
+.lp-card-title,
+.reader-doc-title,
+.concept-editorial-title,
+.slide-title {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+}
+
+.lp-subtitle,
+.lp-card-desc,
+.reader-doc-summary,
+.scannable-text,
+.scannable-paragraph {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+/* Balanced Horizontal Feature Card when a section has exactly 1 card */
+.lp-card-grid.cols-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .lp-card-grid.cols-1 .lp-card {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: stretch;
+  }
+
+  .lp-card-grid.cols-1 .lp-card-thumb {
+    grid-row: 1 / -1;
+    height: auto;
+    min-height: 180px;
+    margin: 12px 0 12px 12px;
+  }
+
+  .lp-card-grid.cols-1 .lp-card-body {
+    padding: 22px 24px 16px;
+  }
+
+  .lp-card-grid.cols-1 .lp-card-foot {
+    padding: 14px 24px;
+  }
+}
