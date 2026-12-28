@@ -145,6 +145,15 @@ window.TRACKS = [
     "mode": "fullstack"
   },
   {
+    "id": "Rust Systems Programming",
+    "name": "Rust Systems Programming",
+    "category": "Backend Languages",
+    "desc": "Kuasai Rust dari rust-lang.org/learn: Cargo, Ownership, Borrowing & Lifetimes, Enums/Option/Result, Traits/Generics, hingga Fearless Concurrency & Async Tokio.",
+    "icon": "RS",
+    "outcome": "Mampu membangun layanan backend, CLI, dan modul performa tinggi yang memory-safe tanpa Garbage Collector.",
+    "mode": "fullstack"
+  },
+  {
     "id": "ASP.NET Core",
     "name": "ASP.NET Core",
     "category": "Backend Frameworks",
@@ -187,6 +196,15 @@ window.TRACKS = [
     "icon": "OPS",
     "desc": "Linux, Docker, CI/CD, deployment, configuration, monitoring, backup, dan incident response.",
     "outcome": "Mampu membawa aplikasi dari laptop ke staging/production dan mengoperasikannya.",
+    "mode": "fullstack"
+  },
+  {
+    "id": "DevOps & CLI Cheatsheet (Git, Linux, Docker, K8s)",
+    "name": "DevOps & CLI Cheatsheet",
+    "category": "Professional Engineering",
+    "icon": "CLI",
+    "desc": "Referensi praktis harian lintas stack: Git recovery & reflog, Linux chmod/grep/awk/systemd, Docker & K8s kubectl, Networking/HTTP/OWASP, serta SQL & Regex.",
+    "outcome": "Mampu mengeksekusi perintah CLI, debugging produksi, query SQL, dan validasi Regex secara cepat dan aman.",
     "mode": "fullstack"
   },
   {

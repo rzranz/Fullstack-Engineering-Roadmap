@@ -19,7 +19,7 @@
       if (!m.mode) m.mode = 'fullstack';
     });
 
-    const extraSets = [window.QA_MODULES, window.SA_MODULES, window.FDE_FDS_MODULES];
+    const extraSets = [window.QA_MODULES, window.SA_MODULES, window.FDE_FDS_MODULES, window.EXTRA_MODULES];
     extraSets.forEach(list => {
       if (Array.isArray(list)) {
         list.forEach(m => {
