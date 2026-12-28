@@ -1,185 +1,175 @@
 /* ==========================================================================
-   Design Tokens & Variables — iCraft Color Theme
-   Atmosphere: Luminous Ice-Blue Canvas, Glassmorphism, Ethereal Ambient Glows
-   Accents: Electric Royal Blue (#1D64EC), Vivid Cyan (#0EA5E9), Purple (#8B5CF6)
+   Design Tokens — Clean Minimalist Editorial Theme
+   Calm, flat, high-contrast surfaces. Zero gradients, zero glows, zero clutter.
    ========================================================================== */
 
 :root {
-  /* iCraft Radiant Canvas & Surfaces */
-  --color-canvas: #f0f6ff;
-  --color-canvas-gradient: radial-gradient(circle at 50% 0%, #dbeafe 0%, #ebf3fe 32%, #f4f8fe 65%, #f8fafd 100%);
+  /* Calm Neutral Canvas & Surfaces */
+  --color-canvas: #fafafa;
+  --color-canvas-gradient: #fafafa;
   --color-surface: #ffffff;
-  --color-surface-soft: #f4f8fd;
+  --color-surface-soft: #f4f4f5;
   --color-elevated: #ffffff;
-  --color-elevated-hover: #fcfdff;
-  
-  /* iCraft Deep Navy Ink & Typography (WCAG AA Reading Comfort) */
-  --color-ink: #0f172a;            /* Rich Obsidian Navy */
-  --color-ink-secondary: #1e293b;  /* Deep Slate */
-  --color-muted: #475569;          /* Readable Slate */
-  --color-muted-surface: #334155;
-  --color-subtle: #94a3b8;
+  --color-elevated-hover: #f9fafb;
+
+  /* Crisp Ink & Readable Secondary Text (WCAG AA) */
+  --color-ink: #111827;
+  --color-ink-secondary: #374151;
+  --color-muted: #525866;
+  --color-muted-surface: #374151;
+  --color-subtle: #6b7280;
   --color-on-dark: #ffffff;
-  --color-on-dark-muted: #cbd5e1;
-  --color-on-dark-subtle: #94a3b8;
+  --color-on-dark-muted: #d1d5db;
+  --color-on-dark-subtle: #9ca3af;
 
-  /* Architectural Hairline Borders (Crisp Cyan-Tinted Ice) */
-  --color-border-subtle: #e2e8f0;
-  --color-border-strong: #cbd5e1;
-  --color-border-ice: #bfdbfe;
-  --color-border-dark: #1e293b;
-  --color-border-dark-strong: #334155;
+  /* Quiet 1px Hairline Borders */
+  --color-border-subtle: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-border-ice: #e5e7eb;
+  --color-border-dark: #1f2937;
+  --color-border-dark-strong: #374151;
 
-  /* iCraft Brand Accents */
-  --color-brand-blue: #1d64ec;          /* iCraft Electric Royal Blue */
-  --color-brand-blue-hover: #1550c2;
+  /* Single Understated Primary Accent + Semantic Statuses */
+  --color-brand-blue: #2563eb;
+  --color-brand-blue-hover: #1d4ed8;
   --color-brand-blue-soft: #eff6ff;
   --color-brand-blue-border: #bfdbfe;
-  --color-brand-blue-glow: rgba(29, 100, 236, 0.28);
+  --color-brand-blue-glow: transparent;
 
-  --color-brand-cyan: #0284c7;          /* iCraft Cyan (#IC-MARKET) */
-  --color-brand-cyan-hover: #0369a1;
-  --color-brand-cyan-soft: #e0f2fe;
-  --color-brand-cyan-border: #bae6fd;
+  --color-brand-cyan: #2563eb;
+  --color-brand-cyan-hover: #1d4ed8;
+  --color-brand-cyan-soft: #f4f4f5;
+  --color-brand-cyan-border: #e5e7eb;
 
-  --color-brand-purple: #7c3aed;        /* iCraft Purple (#IC-GAMES) */
-  --color-brand-purple-hover: #6d28d9;
-  --color-brand-purple-soft: #f3e8ff;
-  --color-brand-purple-border: #ddd6fe;
+  --color-brand-purple: #4b5563;
+  --color-brand-purple-hover: #374151;
+  --color-brand-purple-soft: #f4f4f5;
+  --color-brand-purple-border: #e5e7eb;
 
-  --color-brand-amber: #d97706;         /* iCraft Amber (#BUY-COFFEE) */
-  --color-brand-amber-hover: #b45309;
-  --color-brand-amber-soft: #fef3c7;
+  --color-brand-amber: #b45309;
+  --color-brand-amber-hover: #92400e;
+  --color-brand-amber-soft: #fefce8;
   --color-brand-amber-border: #fde68a;
 
-  --color-brand-magenta: #c2185b;
-  --color-brand-lime: #059669;
+  --color-brand-magenta: #be185d;
+  --color-brand-lime: #047857;
   --color-brand-lime-bg: #ecfdf5;
   --color-brand-lime-border: #a7f3d0;
 
-  --color-brand-red: #e11d48;
-  --color-brand-red-soft: #fff1f2;
+  --color-brand-red: #dc2626;
+  --color-brand-red-soft: #fef2f2;
 
-  /* Folder Component Specific Tokens */
-  --color-folder-tab-bg: #e2eeff;
-  --color-folder-tab-border: #bfdbfe;
-  --color-folder-tab-text: #1d4ed8;
+  /* Clean Flat Card Tokens */
+  --color-folder-tab-bg: #f4f4f5;
+  --color-folder-tab-border: #e5e7eb;
+  --color-folder-tab-text: #374151;
   --color-folder-bg: #ffffff;
-  --color-folder-border: #cbd5e1;
-  --color-folder-shadow: 0 4px 18px -2px rgba(29, 100, 236, 0.07), 0 1px 3px rgba(0, 0, 0, 0.03);
-  --color-folder-shadow-hover: 0 14px 34px -4px rgba(29, 100, 236, 0.16), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --color-folder-border: #e5e7eb;
+  --color-folder-shadow: none;
+  --color-folder-shadow-hover: 0 4px 12px rgba(17, 24, 39, 0.06);
 
   /* Code Block Colors */
-  --color-code-bg: #0b1120;
-  --color-code-surface: #111827;
-  --color-code-text: #e2e8f0;
-  --color-code-keyword: #38bdf8;
+  --color-code-bg: #111827;
+  --color-code-surface: #1f2937;
+  --color-code-text: #f3f4f6;
+  --color-code-keyword: #93c5fd;
   --color-code-string: #86efac;
-  --color-code-comment: #64748b;
-  --color-code-function: #c084fc;
-  --color-code-number: #f472b6;
+  --color-code-comment: #9ca3af;
+  --color-code-function: #d8b4fe;
+  --color-code-number: #f9a8d4;
 
-  /* Typography Scales (Plus Jakarta Sans for calm body reading, Montserrat for display) */
+  /* Typography */
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-display: 'Montserrat', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* iCraft Luminous Shadows */
-  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 8px 24px -4px rgba(29, 100, 236, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
-  --shadow-lg: 0 16px 40px -6px rgba(29, 100, 236, 0.14), 0 4px 12px rgba(15, 23, 42, 0.04);
-  --shadow-glow: 0 10px 30px -4px rgba(29, 100, 236, 0.35);
-  --shadow-overlay: 0 24px 60px rgba(15, 23, 42, 0.25);
+  /* Subtle Elevation Only */
+  --shadow-sm: none;
+  --shadow-md: 0 2px 8px rgba(17, 24, 39, 0.05);
+  --shadow-lg: 0 8px 24px rgba(17, 24, 39, 0.08);
+  --shadow-glow: none;
+  --shadow-overlay: 0 16px 40px rgba(17, 24, 39, 0.16);
 
-  /* Radii */
+  /* Consistent Radii */
   --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
   --radius-full: 9999px;
 
-  /* Layout dimensions */
-  --header-height: 64px;
-  --sidebar-width: 290px;
-  --max-width: 1280px;
+  /* Layout */
+  --header-height: 60px;
+  --sidebar-width: 264px;
+  --max-width: 1200px;
 
-  /* Easing */
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-fast: 0.15s var(--ease-editorial);
-  --transition-normal: 0.25s var(--ease-editorial);
+  --transition-normal: 0.22s var(--ease-editorial);
 }
 
-/* iCraft Midnight Dark Mode Tokens */
+/* Clean Minimalist Dark Mode */
 body.dark {
-  --color-canvas: #090e17;
-  --color-canvas-gradient: radial-gradient(circle at 50% 0%, #172554 0%, #0d1527 40%, #090e17 100%);
-  --color-surface: #0f172a;
-  --color-surface-soft: #141f36;
-  --color-elevated: #111a2e;
-  --color-elevated-hover: #17233d;
+  --color-canvas: #0d1117;
+  --color-canvas-gradient: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-soft: #1f2630;
+  --color-elevated: #161b22;
+  --color-elevated-hover: #1c232d;
 
-  --color-ink: #f8fafc;
-  --color-ink-secondary: #cbd5e1;
-  --color-muted: #94a3b8;
-  --color-muted-surface: #cbd5e1;
-  --color-subtle: #64748b;
+  --color-ink: #f0f6fc;
+  --color-ink-secondary: #c9d1d9;
+  --color-muted: #9ca3af;
+  --color-muted-surface: #c9d1d9;
+  --color-subtle: #8b949e;
   --color-on-dark: #ffffff;
-  --color-on-dark-muted: #94a3b8;
+  --color-on-dark-muted: #9ca3af;
 
-  --color-border-subtle: #1e293b;
-  --color-border-strong: #334155;
-  --color-border-ice: #1d4ed8;
-  --color-border-dark: #0f172a;
-  --color-border-dark-strong: #1e293b;
+  --color-border-subtle: #262c36;
+  --color-border-strong: #374151;
+  --color-border-ice: #262c36;
+  --color-border-dark: #161b22;
+  --color-border-dark-strong: #30363d;
 
-  --color-brand-blue: #38bdf8;
-  --color-brand-blue-hover: #60a5fa;
+  --color-brand-blue: #60a5fa;
+  --color-brand-blue-hover: #93c5fd;
   --color-brand-blue-soft: #172554;
-  --color-brand-blue-border: #1e40af;
-  --color-brand-blue-glow: rgba(56, 189, 248, 0.25);
+  --color-brand-blue-border: #1e3a8a;
 
-  --color-brand-cyan-soft: #082f49;
-  --color-brand-cyan-border: #0369a1;
+  --color-brand-cyan: #60a5fa;
+  --color-brand-cyan-soft: #1f2630;
+  --color-brand-cyan-border: #30363d;
 
-  --color-brand-purple-soft: #2e1065;
-  --color-brand-purple-border: #581c87;
+  --color-brand-purple: #c9d1d9;
+  --color-brand-purple-soft: #1f2630;
+  --color-brand-purple-border: #30363d;
 
-  --color-brand-amber-soft: #451a03;
-  --color-brand-amber-border: #78350f;
+  --color-brand-amber-soft: #2c2108;
+  --color-brand-amber-border: #6b4e16;
 
+  --color-brand-lime: #34d399;
   --color-brand-lime-bg: #064e3b;
   --color-brand-lime-border: #047857;
-  --color-brand-lime: #6ee7b7;
 
-  --color-brand-red-soft: #4c0519;
+  --color-brand-red-soft: #3b1116;
 
-  --color-folder-tab-bg: #172554;
-  --color-folder-tab-border: #1e40af;
-  --color-folder-tab-text: #93c5fd;
-  --color-folder-bg: #111a2e;
-  --color-folder-border: #1e293b;
-  --color-folder-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.3);
-  --color-folder-shadow-hover: 0 14px 34px -4px rgba(56, 189, 248, 0.15);
+  --color-folder-tab-bg: #1f2630;
+  --color-folder-tab-border: #262c36;
+  --color-folder-tab-text: #c9d1d9;
+  --color-folder-bg: #161b22;
+  --color-folder-border: #262c36;
+  --color-folder-shadow: none;
+  --color-folder-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.3);
 
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 40px -6px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 10px 30px -4px rgba(56, 189, 248, 0.25);
+  --shadow-sm: none;
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-/* Background Grid Pattern with Subtle iCraft Mesh */
-.playground-grid-bg {
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(191, 219, 254, 0.35) 0%, transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='rgba(29,100,236,0.05)' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 24px 24px;
-}
-
+/* Remove decorative grid background noise completely */
+.playground-grid-bg,
 body.dark .playground-grid-bg {
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(29, 78, 216, 0.2) 0%, transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='rgba(56,189,248,0.04)' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 24px 24px;
+  background-image: none;
 }

@@ -2938,3 +2938,361 @@
     transform: none;
   }
 }
+
+
+/* ==========================================================================
+   Keep It Simple — Calm Minimalist Layout & Card System
+   ========================================================================== */
+
+/* Calm flat buttons without gradients or glow */
+.btn-primary {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border: 1px solid var(--color-ink);
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-outline {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: none;
+}
+
+.btn-outline:hover {
+  background: var(--color-surface-soft);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+/* Minimal Hero — Zero eyebrow pill, zero quote, zero meta-strip noise */
+.minimal-hero {
+  padding: 12px 0 28px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: 28px;
+}
+
+.minimal-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin-bottom: 12px;
+}
+
+.minimal-hero-lead {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--color-muted);
+  max-width: 64ch;
+  margin-bottom: 20px;
+}
+
+.minimal-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Minimal FDE & FDS Overview Panel (Single calm white card) */
+.minimal-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  margin-bottom: 28px;
+}
+
+.minimal-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.minimal-panel-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.minimal-speaker-note {
+  background: var(--color-brand-amber-soft);
+  border: 1px solid var(--color-brand-amber-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.minimal-role-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 780px) {
+  .minimal-role-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.minimal-role-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (min-width: 780px) {
+  .minimal-role-col + .minimal-role-col {
+    border-left: 1px solid var(--color-border-subtle);
+    padding-left: 24px;
+  }
+}
+
+.minimal-role-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.minimal-role-sub {
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.minimal-role-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+}
+
+.minimal-role-rule {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.minimal-triad-divider {
+  height: 1px;
+  background: var(--color-border-subtle);
+  margin: 22px 0;
+}
+
+.minimal-triad-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 10px;
+}
+
+.minimal-step-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.minimal-step-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-soft);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.minimal-step-btn:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+
+.minimal-step-btn.active {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.minimal-step-detail {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-soft);
+}
+
+.minimal-step-detail-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+.minimal-step-detail-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+}
+
+/* Minimal Filter Strip */
+.minimal-filter-bar {
+  margin-bottom: 24px;
+}
+
+.roadmap-phase-pill {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-ink-secondary);
+  box-shadow: none;
+  min-height: 38px;
+}
+
+.roadmap-phase-pill.active {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-surface);
+  box-shadow: none;
+}
+
+/* Clean Flat Roadmap Cards (No folder tabs, no emojis, no stacked chips) */
+.simple-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .simple-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.simple-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.simple-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.simple-card.is-completed {
+  border-color: var(--color-brand-lime-border);
+}
+
+.simple-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.simple-card-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--color-ink);
+}
+
+.simple-card-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.simple-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 13px;
+}
+
+.simple-status {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.simple-status.done {
+  color: var(--color-brand-lime);
+  font-weight: 700;
+}
+
+.simple-card-cta {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* Simplify Section Headers & Sidebar Cards */
+.section-cluster-head {
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.cluster-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.sidebar-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: none;
+}
+
+.header-progress-chip,
+.search-trigger-btn,
+.icon-action-btn {
+  box-shadow: none;
+  border-color: var(--color-border-subtle);
+}
+
+.progress-dot {
+  box-shadow: none;
+  background: var(--color-brand-lime);
+}
+
+/* Keep Presentation Slides ultra-clean & calm */
+.presentation-stage-card {
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: none;
+}
+
+.slide-bullet-card {
+  border-left: 3px solid var(--color-ink);
+  background: var(--color-surface-soft);
+}

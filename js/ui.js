@@ -109,7 +109,7 @@
       directoryLabel: 'FULLSTACK ROADMAP DIRECTORY',
       directoryDesc: 'Pilih salah satu dari 29 jalur kurikulum Full-Stack dari fondasi web hingga edge security.',
       kicker: 'FULL-STACK ENGINEERING ACADEMY / 29 JALUR · 156 MODUL · PRODUCTION GRADE',
-      heading: 'FROM WEB FUNDAMENTALS<br>TO DISTRIBUTED ARCHITECTURE.',
+      heading: 'Full-Stack Engineering Roadmap',
       quote: '“From Clean Code to Enterprise Scalability & Edge Security”',
       lead: 'Kurikulum komprehensif terarah untuk mendalami rekayasa perangkat lunak modern: fondasi browser, request lifecycle, framework frontend (Vue/Nuxt/React/Next), arsitektur backend multi-bahasa (Go/Java/C#), edge security (Cloudflare/Turnstile), AI/RAG, hingga payment & reliability engineering.',
       meta: [
@@ -133,7 +133,7 @@
       directoryLabel: 'QA ENGINEER BLUEPRINT DIRECTORY',
       directoryDesc: '5 Fase terstruktur (8 Jalur · 30 Modul): SDLC/STLC, DevTools, Postman, Playwright, Web Vitals, k6 & Studi Kasus Nyata OpenMRS/Java/CLI.',
       kicker: 'QA SOFTWARE ENGINEER ROADMAP / 5 FASE · 8 JALUR · 30 MODUL',
-      heading: 'FROM FUNDAMENTAL QA<br>TO AUTOMATED QUALITY GATE.',
+      heading: 'QA Software Engineer Roadmap',
       quote: '“From SDLC, DevTools & Postman to Playwright, Java Selenium, Web Vitals & k6 Trend”',
       lead: 'Panduan lengkap QA Software Engineer dari nol hingga studi kasus proyek nyata: SDLC/STLC, EP/BVA, DevTools, Postman & Newman, Playwright POM, Java RestAssured + Selenium 4 POM + Apache POI DDT + CDP 9223, Web Vitals (Lighthouse & k6/browser), k6 Custom Trend 1.000 VUs, serta Command Runner lokal.',
       meta: [
@@ -159,7 +159,7 @@
       directoryLabel: 'SYSTEM DESIGN BLUEPRINT DIRECTORY',
       directoryDesc: '6 jalur menyeluruh: 9 Modul Inti, 5 Pilar Handling, 9 Studi Kasus Trade-Off & Simulasi.',
       kicker: 'SYSTEM DESIGN & ARCHITECTURE / 6 JALUR · 14 MODUL · 9 TRADE-OFF CASES',
-      heading: 'FROM NETWORK PROTOCOLS<br>TO DISTRIBUTED RESILIENCE.',
+      heading: 'System Design &amp; Architecture',
       quote: '“From L4/L7 & Storage Internals to Consensus, Outbox CDC & Chaos Handling”',
       lead: 'Master Blueprint System Design dari lapisan jaringan (TCP/QUIC/Anycast), skalabilitas & Load Balancing, mesin penyimpanan (B-Tree vs LSM-Tree & Quorum), caching, CAP/PACELC & Fencing Tokens, Kafka Outbox CDC, Circuit Breaker & Observability, kerangka 4-langkah + 8 kasus klasik, 5 pilar handling produksi, hingga spesifikasi simulasi kausal.',
       meta: [
@@ -185,7 +185,7 @@
       directoryLabel: 'FDE & FDS ROADMAP DIRECTORY',
       directoryDesc: '6 Jalur · 16 Modul: Forward Deployed Engineer (Builder), Forward Deployed Systems (Arsitek & Delivery), Triad Playbook & Mode Presentasi Speaker.',
       kicker: 'FDE & FDS TRIAD ACADEMY / 6 JALUR · 16 MODUL · SPEAKER READY',
-      heading: 'FORWARD DEPLOYED<br>ENGINEER &amp; SYSTEMS.',
+      heading: 'Forward Deployed Engineer &amp; Systems',
       quote: '“FDS Merancang & Mengawal Delivery, FDE Membangun di Lapangan, QA Memverifikasi Independen”',
       lead: 'Panduan ringkas, visual, dan siap presentasi untuk menguasai peran FDE (Builder Lapangan: Prototyping, API/Webhook/MCP, Forensics), FDS (Arsitek & Delivery: FDS Spec, Mermaid, Anti-Duplicate, Re-Open, UAT), serta kolaborasi Triad bersama QA.',
       meta: [
@@ -247,45 +247,27 @@
     `).join('');
   }
 
-  // --- Folder Card Components ---
+  // --- Clean Minimalist Card Components ---
 
   function renderModuleCard(module, index, showModeBadge = false) {
     const state = window.academyState;
     const isDone = state.isCompleted(module.id);
-    const levelClass = getLevelClass(module.level);
-    const concepts = (module.concepts || []).slice(0, 3).map(([title]) => 
-      `<span class="folder-chip-item">${escapeHTML(title)}</span>`
-    ).join('');
 
     return `
-      <article class="folder-card ${isDone ? 'is-completed' : ''}" 
+      <article class="simple-card ${isDone ? 'is-completed' : ''}" 
                tabindex="0" 
                role="button" 
                data-open-module="${module.id}" 
                aria-label="Buka materi ${escapeHTML(module.title)}">
-        <div class="folder-tab-header">
-          <div class="folder-tab">
-            <span class="folder-tab-icon">📁</span>
-            <span>DIR · M${String(index + 1).padStart(2, '0')}</span>
-          </div>
-          <div class="folder-tab-filler" style="gap:5px;">
-            ${showModeBadge ? renderModePillBadge(module.mode) : ''}
-            <span class="level-badge ${levelClass}">${escapeHTML(module.level)}</span>
-          </div>
+        <div class="simple-card-meta">
+          <span>${String(index + 1).padStart(2, '0')} · ${escapeHTML(module.level)}</span>
+          ${showModeBadge ? renderModePillBadge(module.mode) : ''}
         </div>
-
-        <div class="folder-body">
-          <h4 class="folder-title">${escapeHTML(module.title)}</h4>
-          <p class="folder-summary">${escapeHTML(module.summary)}</p>
-          <div class="folder-chips">
-            ${concepts}
-          </div>
-          <div class="folder-footer">
-            <span class="folder-status ${isDone ? 'done' : 'todo'}">
-              ${isDone ? '✓ Selesai dipelajari' : '○ Belum dipelajari'}
-            </span>
-            <span class="folder-footer-action">Buka Materi →</span>
-          </div>
+        <h4 class="simple-card-title">${escapeHTML(module.title)}</h4>
+        <p class="simple-card-desc">${escapeHTML(module.summary)}</p>
+        <div class="simple-card-foot">
+          <span class="simple-status ${isDone ? 'done' : ''}">${isDone ? '✓ Selesai' : 'Belum dipelajari'}</span>
+          <span class="simple-card-cta">Baca →</span>
         </div>
       </article>
     `;
@@ -294,32 +276,23 @@
   function renderTrackCard(track, index) {
     const state = window.academyState;
     const counts = state.getTrackStats(track.id);
+    const isDone = counts.total > 0 && counts.completed === counts.total;
 
     return `
-      <article class="folder-card ${counts.total > 0 && counts.completed === counts.total ? 'is-completed' : ''}" 
+      <article class="simple-card ${isDone ? 'is-completed' : ''}" 
                tabindex="0" 
                role="button" 
                data-open-track="${escapeHTML(track.id)}" 
                aria-label="Buka jalur ${escapeHTML(track.name)}">
-        <div class="folder-tab-header">
-          <div class="folder-tab">
-            <span class="folder-tab-icon">${escapeHTML(track.icon || '❖')}</span>
-            <span>TRACK · ${String(index + 1).padStart(2, '0')}</span>
-          </div>
-          <div class="folder-tab-filler">
-            <span class="level-badge beginner">${counts.total} MODUL</span>
-          </div>
+        <div class="simple-card-meta">
+          <span>Jalur ${String(index + 1).padStart(2, '0')}</span>
+          <span>${counts.total} Modul</span>
         </div>
-
-        <div class="folder-body">
-          <h4 class="folder-title">${escapeHTML(track.name)}</h4>
-          <p class="folder-summary">${escapeHTML(track.desc)}</p>
-          <div class="folder-footer">
-            <span style="font-size:11px; color:var(--color-muted); font-weight:600;">
-              ${counts.completed}/${counts.total} Selesai (${counts.percent}%)
-            </span>
-            <span class="folder-footer-action">Buka Jalur →</span>
-          </div>
+        <h4 class="simple-card-title">${escapeHTML(track.name)}</h4>
+        <p class="simple-card-desc">${escapeHTML(track.desc)}</p>
+        <div class="simple-card-foot">
+          <span class="simple-status ${isDone ? 'done' : ''}">${counts.completed}/${counts.total} Selesai</span>
+          <span class="simple-card-cta">Buka →</span>
         </div>
       </article>
     `;
@@ -399,13 +372,10 @@
       return `
         <div class="section-cluster">
           <div class="section-cluster-head">
-            <h3 class="cluster-title">
-              <span style="width:8px; height:8px; border-radius:50%; background:var(--color-brand-blue); box-shadow:0 0 8px var(--color-brand-blue);"></span>
-              ${escapeHTML(category)}
-            </h3>
-            <span class="cluster-meta">${groupTracks.length} Jalur Kurikulum</span>
+            <h3 class="cluster-title">${escapeHTML(category)}</h3>
+            <span class="cluster-meta">${groupTracks.length} Jalur</span>
           </div>
-          <div class="bento-grid">
+          <div class="simple-card-grid">
             ${cardsHTML}
           </div>
         </div>
@@ -447,142 +417,78 @@
 
     const fdeFdsOverviewHTML = mode === 'fdefds' && window.FDE_FDS_PRESENTATION ? (() => {
       const pres = window.FDE_FDS_PRESENTATION;
-      const pitchCards = pres.pitch60.map(item => `
-        <article class="pitch-role-card accent-${item.accent}">
-          <div class="pitch-role-head">
-            <span class="pitch-role-code">${escapeHTML(item.role)}</span>
-            <span class="pitch-role-badge">${escapeHTML(item.badge)}</span>
-          </div>
-          <div class="pitch-role-analogy">Analogi: <strong>${escapeHTML(item.analogy)}</strong></div>
-          <p class="pitch-role-lead">${escapeHTML(item.oneLiner)}</p>
-          <ul class="pitch-role-list">
-            ${item.owns.map(o => `<li>${escapeHTML(o)}</li>`).join('')}
-          </ul>
-          <div class="pitch-role-guard">
-            <strong>Larangan Keras:</strong> ${escapeHTML(item.mustNotDo)}
-          </div>
-        </article>
+      const pitchCols = pres.pitch60.map(item => `
+        <div class="minimal-role-col">
+          <div class="minimal-role-title">${escapeHTML(item.role)} <span class="minimal-role-sub">· ${escapeHTML(item.badge)}</span></div>
+          <p class="minimal-role-desc">${escapeHTML(item.oneLiner)}</p>
+          <p class="minimal-role-rule"><strong>Batas:</strong> ${escapeHTML(item.mustNotDo)}</p>
+        </div>
       `).join('');
 
       const activeStepObj = pres.triadSteps.find(s => s.step === activeTriadStep) || pres.triadSteps[0];
       const triadBtns = pres.triadSteps.map(s => `
-        <button class="triad-step-pill ${s.step === activeStepObj.step ? 'active' : ''} accent-${s.accent}" data-triad-step="${s.step}">
-          <span class="triad-step-num">0${s.step}</span>
-          <span class="triad-step-actor">${escapeHTML(s.actor)}</span>
-          <span class="triad-step-short">${escapeHTML(s.title)}</span>
+        <button class="minimal-step-btn ${s.step === activeStepObj.step ? 'active' : ''}" data-triad-step="${s.step}">
+          <span>${s.step}. ${escapeHTML(s.actor)}</span>
         </button>
       `).join('');
 
       return `
-        <section class="speaker-pitch-section" aria-label="Ringkasan 60 Detik FDE vs FDS vs QA">
-          <div class="speaker-section-head">
-            <div>
-              <span class="methodology-kicker">Pitch 60 Detik · Mudah Dijelaskan ke Audiens</span>
-              <h2 class="methodology-title">Beda FDS, FDE, dan QA Sekilas Pandang</h2>
-            </div>
-            <div class="speaker-head-actions">
-              <button class="btn btn-outline btn-sm" id="homeSpeakerToggleBtn">
-                ${state.isSpeakerMode() ? '🎤 Catatan Speaker: ON' : '🎤 Catatan Speaker: OFF'}
-              </button>
-              <a class="btn btn-primary btn-sm" href="#/present">Buka 7 Slide Presentasi →</a>
-            </div>
+        <section class="minimal-panel" aria-label="Ringkasan Singkat FDE dan FDS">
+          <div class="minimal-panel-head">
+            <h2 class="minimal-panel-title">Ringkasan Peran (60 Detik)</h2>
+            <button class="btn btn-outline btn-sm" id="homeSpeakerToggleBtn">
+              ${state.isSpeakerMode() ? 'Catatan Speaker: ON' : 'Catatan Speaker: OFF'}
+            </button>
           </div>
           ${state.isSpeakerMode() ? `
-            <div class="speaker-cue-banner">
-              <strong>Catatan Pembicara:</strong> Mulai penjelasan Anda dari 3 kartu analogi ini (Arsitek vs Builder vs Inspektor) sebelum masuk ke modul. Audiens akan langsung paham pembagian tugas dalam kurang dari 1 menit.
+            <div class="minimal-speaker-note">
+              <strong>Catatan Speaker:</strong> Jelaskan 3 peran ini secara singkat (FDS = Arsitek, FDE = Builder, QA = Penguji) sebelum membuka daftar jalur di bawah.
             </div>
           ` : ''}
-          <div class="pitch-grid-3">${pitchCards}</div>
-        </section>
+          <div class="minimal-role-grid">${pitchCols}</div>
 
-        <section class="triad-interactive-section" aria-label="Demo Interaktif Alur Triad">
-          <div class="speaker-section-head">
-            <div>
-              <span class="methodology-kicker">Demo Interaktif Live Stage</span>
-              <h2 class="methodology-title">Klik Langkah 1–5 untuk Memaparkan Alur Triad</h2>
+          <div class="minimal-triad-divider"></div>
+
+          <div class="minimal-triad-wrap">
+            <div class="minimal-triad-label">Alur Kerja Triad (klik langkah untuk melihat detail):</div>
+            <div class="minimal-step-bar">${triadBtns}</div>
+            <div class="minimal-step-detail">
+              <div class="minimal-step-detail-title">${activeStepObj.step}. ${escapeHTML(activeStepObj.actor)} — ${escapeHTML(activeStepObj.title)}</div>
+              <p class="minimal-step-detail-text">${escapeHTML(activeStepObj.action)} <strong>Artefak:</strong> ${escapeHTML(activeStepObj.artifact)}.</p>
             </div>
-          </div>
-          <div class="triad-stepper-row">${triadBtns}</div>
-          <div class="triad-focus-panel accent-${activeStepObj.accent}">
-            <div class="triad-focus-top">
-              <span class="triad-focus-tag">Langkah 0${activeStepObj.step} · Aktor: ${escapeHTML(activeStepObj.actor)}</span>
-              <span class="triad-focus-artifact">Artefak: <strong>${escapeHTML(activeStepObj.artifact)}</strong></span>
-            </div>
-            <h3 class="triad-focus-title">${escapeHTML(activeStepObj.title)}</h3>
-            <p class="triad-focus-desc">${escapeHTML(activeStepObj.action)}</p>
-            <div class="triad-focus-guard"><strong>Guardrail:</strong> ${escapeHTML(activeStepObj.guardrail)}</div>
           </div>
         </section>
       `;
     })() : '';
 
     container.innerHTML = `
-      <!-- Hero Section (Design Playground Layout + iCraft Luminous Glow) -->
-      <section class="hero-editorial-section playground-grid-bg">
-        <div class="hero-kicker-badge">
-          <span class="hero-badge-dot"></span>
-          <span>${escapeHTML(cfg.kicker)}</span>
-        </div>
-
-        <h1 class="hero-main-heading">${cfg.heading}</h1>
-
-        <span class="hero-quote-accent">${cfg.quote}</span>
-
-        <p class="hero-lead-text">${escapeHTML(cfg.lead)}</p>
-
-        <div class="hero-action-buttons">
+      <!-- Clean Minimalist Hero -->
+      <section class="minimal-hero">
+        <h1 class="minimal-hero-title">${cfg.heading}</h1>
+        <p class="minimal-hero-lead">${escapeHTML(cfg.lead)}</p>
+        <div class="minimal-hero-actions">
           <button class="btn btn-primary" id="startLearningBtn" data-open-module="${nextModule?.id || 'w01'}">
-            Mulai Belajar ${escapeHTML(cfg.label)} →
-          </button>
-          <button class="btn btn-outline" id="browseTracksBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-brand-blue);"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            Jelajahi Kurikulum
+            Mulai Belajar
           </button>
           ${thirdButtonHTML}
         </div>
-
-        <div class="hero-meta-strip">
-          ${metaHTML}
-        </div>
       </section>
 
-      <!-- FDE & FDS 60-Second Pitch & Interactive Triad Stepper -->
+      <!-- FDE & FDS Compact Overview -->
       ${fdeFdsOverviewHTML}
-
-      <!-- 4-Stage Methodology Section -->
-      <section class="methodology-section">
-        <div class="methodology-header">
-          <div>
-            <div class="methodology-kicker">Metodologi Pembelajaran</div>
-            <h2 class="methodology-title">${escapeHTML(cfg.methodologyTitle)}</h2>
-          </div>
-          <p class="methodology-subcopy">${escapeHTML(cfg.methodologySub)}</p>
-        </div>
-
-        <div class="stages-grid">
-          ${stagesHTML}
-        </div>
-      </section>
 
       <!-- Interactive Isometric 3D Causal System Design Studio (SA Mode) -->
       ${mode === 'sa' ? '<div id="saIso3DSimMount"></div>' : ''}
 
-      <!-- Interactive Phase Roadmap Filter & Practice Targets (Tidak Pusing & Terstruktur) -->
-      <section class="roadmap-navigator-card" aria-label="Filter Peta Jalan Kurikulum">
-        <div class="roadmap-nav-top">
-          <div class="roadmap-nav-title">
-            <span style="width:8px; height:8px; border-radius:50%; background:var(--color-brand-blue); box-shadow:0 0 8px var(--color-brand-blue);"></span>
-            <span>Peta Pemetaan Fase Kurikulum (${escapeHTML(cfg.label)})</span>
-          </div>
-          <span class="roadmap-nav-hint">Klik salah satu fase untuk fokus tanpa merasa kewalahan</span>
-        </div>
+      <!-- Clean Phase Filter Bar -->
+      <section class="minimal-filter-bar" aria-label="Filter Fase Kurikulum">
         <div class="roadmap-phase-strip">
           ${phasePillsHTML}
         </div>
         ${qaPracticeTargetsHTML}
       </section>
 
-      <!-- Learning Path Clusters (Folder-Shaped Cards) -->
+      <!-- Clean Learning Path List -->
       <div id="tracksDirectory">
         ${clustersHTML}
       </div>
