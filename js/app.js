@@ -57,6 +57,7 @@
     if (subtitleEl) {
       if (mode === 'qa') subtitleEl.textContent = 'Senior QA & Automation';
       else if (mode === 'sa') subtitleEl.textContent = 'System Design & Architecture';
+      else if (mode === 'fdefds') subtitleEl.textContent = 'FDE & FDS Triad Playbook';
       else subtitleEl.textContent = 'From Fundamentals to Architecture';
     }
 
@@ -87,6 +88,15 @@
       syncModeUI('sa');
       updateNavHighlight('home');
       ui.renderHome(mainStage, 'sa');
+    } else if (parts[0] === 'fdefds') {
+      syncModeUI('fdefds');
+      updateNavHighlight('home');
+      ui.renderHome(mainStage, 'fdefds');
+    } else if (parts[0] === 'present') {
+      syncModeUI('fdefds');
+      updateNavHighlight('present');
+      const slideIdx = parts[1] !== undefined ? Math.max(0, Number(parts[1]) - 1) : 0;
+      ui.renderPresentation(mainStage, slideIdx);
     } else if (parts[0] === 'track' && parts[1]) {
       const trackId = decodeURIComponent(parts[1]);
       const track = (window.TRACKS || []).find(t => t.id === trackId);
@@ -136,7 +146,7 @@
   function updateProgressUI() {
     const mode = state.getMode();
     const stats = state.getProgressStats(null, mode);
-    const shortMode = mode === 'qa' ? 'QA' : (mode === 'sa' ? 'SA' : 'FS');
+    const shortMode = mode === 'qa' ? 'QA' : (mode === 'sa' ? 'SA' : (mode === 'fdefds' ? 'FDE/FDS' : 'FS'));
     if (headerProgressText) {
       headerProgressText.textContent = `${shortMode}: ${stats.completed}/${stats.total}`;
     }
@@ -208,8 +218,8 @@
       searchModalInput.value = '';
       const totalModules = (window.MODULES || []).length;
       const modalCountEl = document.getElementById('searchModalTotalCount');
-      if (modalCountEl) modalCountEl.textContent = `${totalModules} Modul Terindeks (FS + QA + SA)`;
-      searchModalResults.innerHTML = '<div style="padding:24px; text-align:center; color:var(--color-muted); font-size:12px;">Ketik kata kunci untuk mencari materi di Fullstack, QA, maupun System Design (mis: Playwright, LCP, k6, Fencing, Outbox, REST)...</div>';
+      if (modalCountEl) modalCountEl.textContent = `${totalModules} Modul Terindeks (FS + QA + SA + FDE/FDS)`;
+      searchModalResults.innerHTML = '<div style="padding:24px; text-align:center; color:var(--color-muted); font-size:13px;">Ketik kata kunci untuk mencari materi di Fullstack, QA, SA, maupun FDE &amp; FDS (mis: Playwright, Outbox, MCP, Re-Open, Triad)...</div>';
       setTimeout(() => searchModalInput.focus(), 50);
       document.body.style.overflow = 'hidden';
     }
@@ -357,6 +367,7 @@
         const modeHomeHash = currentMode === 'fullstack' ? '#/' : `#/${currentMode}`;
 
         if (action === 'home') navigate(modeHomeHash);
+        if (action === 'present') navigate('#/present');
         if (action === 'mode-home') {
           const m = actionEl.dataset.mode || 'fullstack';
           navigate(m === 'fullstack' ? '#/' : `#/${m}`);

@@ -88,8 +88,19 @@
   const selectedCategoryByMode = {
     fullstack: 'all',
     qa: 'all',
-    sa: 'all'
+    sa: 'all',
+    fdefds: 'all'
   };
+
+  let activeTriadStep = 1;
+  let activePresentationKeyHandler = null;
+
+  function cleanupPresentationKeys() {
+    if (activePresentationKeyHandler) {
+      document.removeEventListener('keydown', activePresentationKeyHandler);
+      activePresentationKeyHandler = null;
+    }
+  }
 
   const MODE_CONFIG = {
     fullstack: {
@@ -167,6 +178,32 @@
       ],
       quickActionModuleId: 'sam14',
       quickActionLabel: 'Topologi Simulasi Kausal'
+    },
+    fdefds: {
+      id: 'fdefds',
+      label: 'FDE & FDS',
+      directoryLabel: 'FDE & FDS ROADMAP DIRECTORY',
+      directoryDesc: '6 Jalur · 16 Modul: Forward Deployed Engineer (Builder), Forward Deployed Systems (Arsitek & Delivery), Triad Playbook & Mode Presentasi Speaker.',
+      kicker: 'FDE & FDS TRIAD ACADEMY / 6 JALUR · 16 MODUL · SPEAKER READY',
+      heading: 'FORWARD DEPLOYED<br>ENGINEER &amp; SYSTEMS.',
+      quote: '“FDS Merancang & Mengawal Delivery, FDE Membangun di Lapangan, QA Memverifikasi Independen”',
+      lead: 'Panduan ringkas, visual, dan siap presentasi untuk menguasai peran FDE (Builder Lapangan: Prototyping, API/Webhook/MCP, Forensics), FDS (Arsitek & Delivery: FDS Spec, Mermaid, Anti-Duplicate, Re-Open, UAT), serta kolaborasi Triad bersama QA.',
+      meta: [
+        { label: 'Struktur Belajar', value: 'Jalur FDE + Jalur FDS + Triad' },
+        { label: 'Cakupan Materi', value: '6 Jalur · 16 Modul Ringkas' },
+        { label: 'Fitur Speaker', value: 'Pitch 60 Detik · 7 Slide Presentasi' },
+        { label: 'Tata Kelola', value: 'Tool-Agnostic (Plane/Jira/Taiga)' }
+      ],
+      methodologyTitle: 'DISCOVER → ARCHITECT → BUILD → VERIFY → DELIVER',
+      methodologySub: 'Setiap tahap memiliki pemilik jelas dan batas kewenangan tegas agar kecepatan lapangan tetap berjalan seiring dengan mutu independen.',
+      stages: [
+        { num: 'Stage 01', pill: 'FDS SPEC', title: 'Discovery & FDS', desc: 'Terjemahkan masalah klien menjadi FDS, diagram Mermaid, dan Task Ticket yang memenuhi DoR.' },
+        { num: 'Stage 02', pill: 'FDE BUILD', title: 'Prototipe & Integrasi', desc: 'Bangun kode bersih (KISS/YAGNI), Webhook idempotent, Bot/MCP aman, lalu jalankan sanity check.' },
+        { num: 'Stage 03', pill: 'QA GATE', title: 'Verifikasi Independen', desc: 'Uji SIT/UAT/regresi berbasis bukti nyata. FDE dan FDS dilarang self-certify QA Passed.' },
+        { num: 'Stage 04', pill: 'DELIVERY', title: 'UAT & Anti-Duplicate', desc: 'Kawal UAT + runbook klien jika lolos, atau jalankan protokol Re-Open non-destruktif jika gagal.', dark: true }
+      ],
+      quickActionHash: '#/present',
+      quickActionLabel: 'Buka Mode Presentasi (7 Slide)'
     }
   };
 
@@ -183,7 +220,7 @@
 
   function renderModePillBadge(mode) {
     const m = mode || 'fullstack';
-    const label = m === 'qa' ? 'QA' : (m === 'sa' ? 'SA' : 'FULLSTACK');
+    const label = m === 'qa' ? 'QA' : (m === 'sa' ? 'SA' : (m === 'fdefds' ? 'FDE/FDS' : 'FULLSTACK'));
     return `<span class="mode-pill-badge ${m}">${label}</span>`;
   }
 
@@ -292,6 +329,7 @@
 
   function renderHome(container, modeOverride = null) {
     cleanupActiveSim();
+    cleanupPresentationKeys();
     const state = window.academyState;
     const mode = modeOverride || state.getMode();
     const cfg = getModeMeta(mode);
@@ -392,7 +430,12 @@
       </div>
     `).join('');
 
-    const thirdButtonHTML = cfg.quickActionModuleId
+    const thirdButtonHTML = cfg.quickActionHash
+      ? `<a class="btn btn-outline" href="${cfg.quickActionHash}">
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-brand-blue);"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+           ${escapeHTML(cfg.quickActionLabel)}
+         </a>`
+      : cfg.quickActionModuleId
       ? `<button class="btn btn-outline" data-open-module="${cfg.quickActionModuleId}">
            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-brand-purple);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
            ${escapeHTML(cfg.quickActionLabel)}
@@ -401,6 +444,77 @@
            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-brand-cyan);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
            Cari Cepat (⌘K)
          </button>`;
+
+    const fdeFdsOverviewHTML = mode === 'fdefds' && window.FDE_FDS_PRESENTATION ? (() => {
+      const pres = window.FDE_FDS_PRESENTATION;
+      const pitchCards = pres.pitch60.map(item => `
+        <article class="pitch-role-card accent-${item.accent}">
+          <div class="pitch-role-head">
+            <span class="pitch-role-code">${escapeHTML(item.role)}</span>
+            <span class="pitch-role-badge">${escapeHTML(item.badge)}</span>
+          </div>
+          <div class="pitch-role-analogy">Analogi: <strong>${escapeHTML(item.analogy)}</strong></div>
+          <p class="pitch-role-lead">${escapeHTML(item.oneLiner)}</p>
+          <ul class="pitch-role-list">
+            ${item.owns.map(o => `<li>${escapeHTML(o)}</li>`).join('')}
+          </ul>
+          <div class="pitch-role-guard">
+            <strong>Larangan Keras:</strong> ${escapeHTML(item.mustNotDo)}
+          </div>
+        </article>
+      `).join('');
+
+      const activeStepObj = pres.triadSteps.find(s => s.step === activeTriadStep) || pres.triadSteps[0];
+      const triadBtns = pres.triadSteps.map(s => `
+        <button class="triad-step-pill ${s.step === activeStepObj.step ? 'active' : ''} accent-${s.accent}" data-triad-step="${s.step}">
+          <span class="triad-step-num">0${s.step}</span>
+          <span class="triad-step-actor">${escapeHTML(s.actor)}</span>
+          <span class="triad-step-short">${escapeHTML(s.title)}</span>
+        </button>
+      `).join('');
+
+      return `
+        <section class="speaker-pitch-section" aria-label="Ringkasan 60 Detik FDE vs FDS vs QA">
+          <div class="speaker-section-head">
+            <div>
+              <span class="methodology-kicker">Pitch 60 Detik · Mudah Dijelaskan ke Audiens</span>
+              <h2 class="methodology-title">Beda FDS, FDE, dan QA Sekilas Pandang</h2>
+            </div>
+            <div class="speaker-head-actions">
+              <button class="btn btn-outline btn-sm" id="homeSpeakerToggleBtn">
+                ${state.isSpeakerMode() ? '🎤 Catatan Speaker: ON' : '🎤 Catatan Speaker: OFF'}
+              </button>
+              <a class="btn btn-primary btn-sm" href="#/present">Buka 7 Slide Presentasi →</a>
+            </div>
+          </div>
+          ${state.isSpeakerMode() ? `
+            <div class="speaker-cue-banner">
+              <strong>Catatan Pembicara:</strong> Mulai penjelasan Anda dari 3 kartu analogi ini (Arsitek vs Builder vs Inspektor) sebelum masuk ke modul. Audiens akan langsung paham pembagian tugas dalam kurang dari 1 menit.
+            </div>
+          ` : ''}
+          <div class="pitch-grid-3">${pitchCards}</div>
+        </section>
+
+        <section class="triad-interactive-section" aria-label="Demo Interaktif Alur Triad">
+          <div class="speaker-section-head">
+            <div>
+              <span class="methodology-kicker">Demo Interaktif Live Stage</span>
+              <h2 class="methodology-title">Klik Langkah 1–5 untuk Memaparkan Alur Triad</h2>
+            </div>
+          </div>
+          <div class="triad-stepper-row">${triadBtns}</div>
+          <div class="triad-focus-panel accent-${activeStepObj.accent}">
+            <div class="triad-focus-top">
+              <span class="triad-focus-tag">Langkah 0${activeStepObj.step} · Aktor: ${escapeHTML(activeStepObj.actor)}</span>
+              <span class="triad-focus-artifact">Artefak: <strong>${escapeHTML(activeStepObj.artifact)}</strong></span>
+            </div>
+            <h3 class="triad-focus-title">${escapeHTML(activeStepObj.title)}</h3>
+            <p class="triad-focus-desc">${escapeHTML(activeStepObj.action)}</p>
+            <div class="triad-focus-guard"><strong>Guardrail:</strong> ${escapeHTML(activeStepObj.guardrail)}</div>
+          </div>
+        </section>
+      `;
+    })() : '';
 
     container.innerHTML = `
       <!-- Hero Section (Design Playground Layout + iCraft Luminous Glow) -->
@@ -431,6 +545,9 @@
           ${metaHTML}
         </div>
       </section>
+
+      <!-- FDE & FDS 60-Second Pitch & Interactive Triad Stepper -->
+      ${fdeFdsOverviewHTML}
 
       <!-- 4-Stage Methodology Section -->
       <section class="methodology-section">
@@ -477,6 +594,21 @@
         renderHome(container, mode);
       });
     });
+
+    container.querySelectorAll('[data-triad-step]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTriadStep = Number(btn.dataset.triadStep) || 1;
+        renderHome(container, mode);
+      });
+    });
+
+    const homeSpeakerBtn = container.querySelector('#homeSpeakerToggleBtn');
+    if (homeSpeakerBtn) {
+      homeSpeakerBtn.addEventListener('click', () => {
+        state.toggleSpeakerMode();
+        renderHome(container, mode);
+      });
+    }
 
     const browseBtn = container.querySelector('#browseTracksBtn');
     if (browseBtn) {
@@ -883,6 +1015,7 @@
 
   function renderModule(container, moduleId, requestedStep = null) {
     cleanupActiveSim();
+    cleanupPresentationKeys();
     const modules = window.MODULES || [];
     const module = modules.find(m => m.id === moduleId);
     if (!module) return renderHome(container);
@@ -960,6 +1093,15 @@
         </div>
 
         <div class="lesson-stage-card">
+          ${module.speakerNote ? `
+            <div class="module-speaker-box ${state.isSpeakerMode() ? 'is-open' : ''}">
+              <button class="module-speaker-toggle" id="moduleSpeakerToggleBtn" type="button">
+                <span>🎤 Catatan Pembicara (Cara Jelaskan ke Audiens)</span>
+                <span>${state.isSpeakerMode() ? 'Sembunyikan' : 'Tampilkan'}</span>
+              </button>
+              ${state.isSpeakerMode() ? `<p class="module-speaker-text">${escapeHTML(module.speakerNote)}</p>` : ''}
+            </div>
+          ` : ''}
           ${renderLessonStepContent(module, safeStepIndex)}
 
           <div class="stepper-footer-bar">
@@ -1011,6 +1153,14 @@
         } else {
           renderTrack(container, module.track);
         }
+      });
+    }
+
+    const modSpeakerBtn = container.querySelector('#moduleSpeakerToggleBtn');
+    if (modSpeakerBtn) {
+      modSpeakerBtn.addEventListener('click', () => {
+        state.toggleSpeakerMode();
+        renderModule(container, moduleId, safeStepIndex);
       });
     }
 
@@ -1352,10 +1502,145 @@
     sidebarContainer.innerHTML = html;
   }
 
+  function renderPresentation(container, slideIdx = 0) {
+    cleanupActiveSim();
+    cleanupPresentationKeys();
+    const state = window.academyState;
+    const pres = window.FDE_FDS_PRESENTATION;
+    if (!pres || !Array.isArray(pres.slides) || !pres.slides.length) {
+      return renderHome(container, 'fdefds');
+    }
+
+    const total = pres.slides.length;
+    const idx = Math.min(Math.max(Number(slideIdx) || 0, 0), total - 1);
+    const slide = pres.slides[idx];
+    const showNotes = state.isSpeakerMode();
+
+    let bodyHTML = '';
+    if (slide.type === 'pitch') {
+      bodyHTML = `<div class="pitch-grid-3">${pres.pitch60.map(item => `
+        <div class="pitch-role-card accent-${item.accent}">
+          <div class="pitch-role-head">
+            <span class="pitch-role-code">${escapeHTML(item.role)}</span>
+            <span class="pitch-role-badge">${escapeHTML(item.badge)}</span>
+          </div>
+          <div class="pitch-role-analogy">Analogi: <strong>${escapeHTML(item.analogy)}</strong></div>
+          <p class="pitch-role-lead">${escapeHTML(item.oneLiner)}</p>
+          <div class="pitch-role-guard"><strong>Larangan:</strong> ${escapeHTML(item.mustNotDo)}</div>
+        </div>
+      `).join('')}</div>`;
+    } else if (slide.type === 'steps') {
+      bodyHTML = `<div class="slide-steps-grid accent-${slide.accent || 'blue'}">${slide.steps.map(st => `
+        <div class="slide-step-card">
+          <span class="slide-step-num">${escapeHTML(st.num)}</span>
+          <h3 class="slide-step-title">${escapeHTML(st.title)}</h3>
+          <p class="slide-step-desc">${escapeHTML(st.desc)}</p>
+        </div>
+      `).join('')}</div>`;
+    } else if (slide.type === 'triad') {
+      bodyHTML = `<div class="slide-triad-flow">${pres.triadSteps.map(s => `
+        <div class="slide-triad-node accent-${s.accent}">
+          <div class="slide-triad-top">
+            <span>0${s.step}</span>
+            <strong>${escapeHTML(s.actor)}</strong>
+          </div>
+          <h4>${escapeHTML(s.title)}</h4>
+          <p>${escapeHTML(s.artifact)}</p>
+        </div>
+      `).join('')}</div>`;
+    } else {
+      bodyHTML = `<div class="slide-bullets-list">${(slide.points || []).map(pt => `
+        <div class="slide-bullet-card">
+          <div class="slide-bullet-label">${escapeHTML(pt.label)}</div>
+          <p class="slide-bullet-text">${escapeHTML(pt.text)}</p>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    const dotsHTML = pres.slides.map((s, i) => `
+      <button class="slide-dot-btn ${i === idx ? 'active' : ''}" data-go-slide="${i}" aria-label="Slide ${i + 1}: ${escapeHTML(s.title)}">
+        ${i + 1}
+      </button>
+    `).join('');
+
+    container.innerHTML = `
+      <section class="presentation-shell" id="presentationDeckRoot" aria-label="Mode Presentasi Speaker">
+        <div class="presentation-topbar">
+          <div class="presentation-meta">
+            <a class="btn btn-outline btn-sm" href="#/fdefds">← Kembali ke Roadmap</a>
+            <span class="presentation-counter">Slide ${idx + 1} / ${total}</span>
+          </div>
+          <div class="presentation-controls">
+            <button class="btn btn-outline btn-sm" id="slideNotesToggleBtn" type="button">
+              ${showNotes ? '🎤 Catatan Speaker: ON' : '🎤 Catatan Speaker: OFF'}
+            </button>
+            <button class="btn btn-outline btn-sm" id="slideFullscreenBtn" type="button">⛶ Layar Penuh</button>
+          </div>
+        </div>
+
+        <article class="presentation-stage-card">
+          <div class="slide-kicker">${escapeHTML(slide.kicker)}</div>
+          <h1 class="slide-title">${escapeHTML(slide.title)}</h1>
+          <p class="slide-subtitle">${escapeHTML(slide.subtitle)}</p>
+          <div class="slide-content-body">${bodyHTML}</div>
+        </article>
+
+        ${showNotes && slide.speakerNote ? `
+          <aside class="speaker-cue-banner presentation-cue" aria-label="Catatan Pembicara">
+            <strong>🎤 Cara Jelaskan ke Audiens:</strong> ${escapeHTML(slide.speakerNote)}
+          </aside>
+        ` : ''}
+
+        <div class="presentation-bottombar">
+          <button class="btn btn-outline" id="slidePrevBtn" ${idx === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+          <div class="slide-dots-row">${dotsHTML}</div>
+          <button class="btn btn-primary" id="slideNextBtn" ${idx === total - 1 ? 'disabled' : ''}>Berikutnya →</button>
+        </div>
+      </section>
+    `;
+
+    const goTo = (nextIdx) => {
+      if (nextIdx >= 0 && nextIdx < total) {
+        renderPresentation(container, nextIdx);
+      }
+    };
+
+    container.querySelector('#slidePrevBtn')?.addEventListener('click', () => goTo(idx - 1));
+    container.querySelector('#slideNextBtn')?.addEventListener('click', () => goTo(idx + 1));
+    container.querySelectorAll('[data-go-slide]').forEach(btn => {
+      btn.addEventListener('click', () => goTo(Number(btn.dataset.goSlide)));
+    });
+    container.querySelector('#slideNotesToggleBtn')?.addEventListener('click', () => {
+      state.toggleSpeakerMode();
+      renderPresentation(container, idx);
+    });
+    container.querySelector('#slideFullscreenBtn')?.addEventListener('click', () => {
+      const rootEl = container.querySelector('#presentationDeckRoot');
+      if (!document.fullscreenElement && rootEl && rootEl.requestFullscreen) {
+        rootEl.requestFullscreen().catch(() => {});
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    activePresentationKeyHandler = (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        goTo(idx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(idx - 1);
+      }
+    };
+    document.addEventListener('keydown', activePresentationKeyHandler);
+  }
+
   window.academyUI = {
     renderHome,
     renderTrack,
     renderModule,
+    renderPresentation,
     renderBookmarksPage,
     renderSearchPage,
     renderSidebar,

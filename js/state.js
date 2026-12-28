@@ -8,7 +8,7 @@
 
   const STORAGE_KEY = 'engineering-academy.v6';
   const LEGACY_STORAGE_KEYS = ['engineering-academy.v5', 'engineering-academy.v4', 'engineering-academy.v2'];
-  const VALID_MODES = ['fullstack', 'qa', 'sa'];
+  const VALID_MODES = ['fullstack', 'qa', 'sa', 'fdefds'];
 
   function normalizeModulesRegistry() {
     if (!Array.isArray(window.MODULES)) {
@@ -19,7 +19,7 @@
       if (!m.mode) m.mode = 'fullstack';
     });
 
-    const extraSets = [window.QA_MODULES, window.SA_MODULES];
+    const extraSets = [window.QA_MODULES, window.SA_MODULES, window.FDE_FDS_MODULES];
     extraSets.forEach(list => {
       if (Array.isArray(list)) {
         list.forEach(m => {
@@ -66,7 +66,8 @@
         labPassed: parsed.labPassed && typeof parsed.labPassed === 'object' ? parsed.labPassed : {},
         current: typeof parsed.current === 'string' ? parsed.current : null,
         theme: parsed.theme === 'dark' ? 'dark' : 'light',
-        activeMode: mode
+        activeMode: mode,
+        speakerMode: Boolean(parsed.speakerMode)
       };
     }
 
@@ -80,7 +81,8 @@
         labPassed: this.data.labPassed,
         current: this.data.current,
         theme: this.data.theme,
-        activeMode: this.data.activeMode
+        activeMode: this.data.activeMode,
+        speakerMode: Boolean(this.data.speakerMode)
       };
     }
 
@@ -211,6 +213,16 @@
       this.data.theme = this.data.theme === 'dark' ? 'light' : 'dark';
       this.save();
       return this.data.theme;
+    }
+
+    isSpeakerMode() {
+      return Boolean(this.data.speakerMode);
+    }
+
+    toggleSpeakerMode() {
+      this.data.speakerMode = !this.data.speakerMode;
+      this.save();
+      return this.data.speakerMode;
     }
 
     getProgressStats(modules, modeFilter = null) {

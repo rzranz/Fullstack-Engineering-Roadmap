@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f0f6ff">
-  <meta name="description" content="Full-Stack, Senior QA Engineering, dan System Design (SA) Academy: Kurikulum komprehensif dengan mode pembelajaran terpisah untuk Fullstack, QA Automation & Performance, serta System Architecture.">
-  <title>Engineering Academy — Fullstack, Senior QA &amp; System Architect</title>
+  <meta name="description" content="Engineering Academy: Kurikulum komprehensif & ramah baca untuk Fullstack, QA Engineer, System Architect, serta FDE & FDS lengkap dengan Mode Presentasi Speaker.">
+  <title>Engineering Academy — Fullstack, QA, System Architect &amp; FDE/FDS</title>
 
   <!-- Google Fonts: Montserrat, Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
         </div>
       </a>
 
-      <!-- Desktop Separated Mode Switcher (Fullstack | QA | SA) -->
+      <!-- Desktop Separated Mode Switcher (Fullstack | QA | SA | FDE & FDS) -->
       <div class="mode-switcher" role="tablist" aria-label="Pilih Mode Pembelajaran">
         <button class="mode-tab active" role="tab" aria-selected="true" data-mode="fullstack">
           <span class="mode-tab-dot"></span> Fullstack
@@ -47,12 +47,18 @@
         <button class="mode-tab" role="tab" aria-selected="false" data-mode="sa">
           <span class="mode-tab-dot"></span> System Architect
         </button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="fdefds">
+          <span class="mode-tab-dot"></span> FDE &amp; FDS
+        </button>
       </div>
 
       <!-- Quick Links (Large Desktop) -->
       <nav class="header-nav" aria-label="Navigasi Cepat">
         <button class="header-nav-btn active" data-action="home">
           <span>Beranda</span>
+        </button>
+        <button class="header-nav-btn" data-action="present" title="Mode Presentasi Slide untuk Speaker">
+          <span>Presentasi</span>
         </button>
         <button class="header-nav-btn" data-action="bookmarks">
           <span>Tersimpan</span>
@@ -98,6 +104,9 @@
     <button class="mode-tab" role="tab" aria-selected="false" data-mode="sa">
       <span class="mode-tab-dot"></span> System Architect
     </button>
+    <button class="mode-tab" role="tab" aria-selected="false" data-mode="fdefds">
+      <span class="mode-tab-dot"></span> FDE &amp; FDS
+    </button>
   </div>
 
   <!-- App Shell with Sidebar Catalog & Main Content Stage -->
@@ -130,13 +139,13 @@
         <div>
           <div class="footer-kicker-badge">
             <span style="width:7px; height:7px; border-radius:50%; background:#38bdf8;"></span>
-            <span>FULLSTACK · QA ENGINEER · SYSTEM ARCHITECT</span>
+            <span>FULLSTACK · QA · SYSTEM ARCHITECT · FDE &amp; FDS</span>
           </div>
           <h2 class="footer-title">ENGINEERING ACADEMY</h2>
           <p class="footer-desc">
-            Platform pembelajaran terpadu dengan 3 jalur mode terpisah untuk belajar mandiri maupun publik:
-            Fullstack Development (156 Modul), QA Software Engineer (30 Modul · 5 Fase), serta
-            System Design &amp; Architecture Handling (14 Modul + 11 Simulasi 3D Kausal).
+            Platform pembelajaran terpadu dengan 4 jalur mode terpisah untuk belajar mandiri maupun presentasi publik:
+            Fullstack Development (156 Modul), QA Software Engineer (30 Modul), System Design &amp; Architecture (14 Modul + 11 Simulasi 3D),
+            serta FDE &amp; FDS Triad Playbook (16 Modul + Mode Presentasi Speaker).
           </p>
         </div>
 
@@ -146,9 +155,8 @@
             <li><a href="#/">Mode Fullstack (29 Jalur · 156 Modul)</a></li>
             <li><a href="#/qa">Mode QA Engineer (5 Fase · 30 Modul)</a></li>
             <li><a href="#/sa">Mode System Architect (6 Jalur · 14 Modul)</a></li>
-            <li><a href="#/module/qam25">Studi Kasus Pribadi GITS QA (Fase 5)</a></li>
-            <li><a href="#/module/sam13">5 Pilar Operasional Handling SA</a></li>
-            <li><a href="#/module/sam14">Simulasi Kausal Flash Sale</a></li>
+            <li><a href="#/fdefds">Mode FDE &amp; FDS (6 Jalur · 16 Modul)</a></li>
+            <li><a href="#/present">Mode Presentasi Speaker (7 Slide)</a></li>
           </ul>
         </div>
 
@@ -190,6 +198,7 @@
     <div class="mobile-drawer-body">
       <div class="mobile-drawer-quick">
         <button class="btn btn-outline btn-sm" data-action="home">Beranda Mode</button>
+        <button class="btn btn-outline btn-sm" data-action="present">Presentasi</button>
         <button class="btn btn-outline btn-sm" data-action="bookmarks">Tersimpan</button>
       </div>
       <div id="mobileCatalogSidebar">
@@ -221,6 +230,7 @@
   <script src="js/data/modules.js"></script>
   <script src="js/data/modules-qa.js"></script>
   <script src="js/data/modules-sa.js"></script>
+  <script src="js/data/modules-fde-fds.js"></script>
   <script src="js/state.js"></script>
   <script src="js/search.js"></script>
   <script src="js/visuals.js"></script>
