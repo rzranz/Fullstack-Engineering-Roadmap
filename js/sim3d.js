@@ -624,6 +624,16 @@
             <div class="sim-node-inspector" id="simInspector" hidden></div>
           </div>
 
+          <!-- Compact Visual Asset Legend -->
+          <div class="sim-asset-legend" aria-label="Legenda Bentuk Aset 3D" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:7px 12px;margin:-6px 0 12px;border-radius:8px;background:var(--color-surface-soft);border:1px solid var(--color-border-subtle);font-size:11px;font-weight:600;color:var(--color-ink-muted, var(--color-muted));">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="10" height="7" rx="1.2" fill="#0ea5e9" stroke="#0284c7" stroke-width="1"/><path d="M1.5 11.5h13l-1 2h-11l-1-2z" fill="#64748b"/></svg><span><strong style="color:var(--color-ink, inherit);">Laptop</strong> = Client/User</span></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="1.5" width="9" height="13" rx="1.4" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1"/><line x1="5.5" y1="4.5" x2="10.5" y2="4.5" stroke="#e0f2fe" stroke-width="1.2"/><line x1="5.5" y1="7.5" x2="10.5" y2="7.5" stroke="#e0f2fe" stroke-width="1.2"/><line x1="5.5" y1="10.5" x2="10.5" y2="10.5" stroke="#e0f2fe" stroke-width="1.2"/></svg><span><strong style="color:var(--color-ink, inherit);">Tower</strong> = Server/API</span></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="2.2" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1"/><path d="M3 4v8c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V4" fill="#2563eb" stroke="#1d4ed8" stroke-width="1"/><path d="M3 8c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2" stroke="#93c5fd" stroke-width="1"/></svg><span><strong style="color:var(--color-ink, inherit);">Silinder</strong> = Database</span></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="#ec4899" stroke="#9d174d" stroke-width="1"/><rect x="5.5" y="5.5" width="5" height="5" rx="0.6" fill="#0f172a"/><path d="M6 1.5v2M10 1.5v2M6 12.5v2M10 12.5v2M1.5 6h2M1.5 10h2M12.5 6h2M12.5 10h2" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round"/></svg><span><strong style="color:var(--color-ink, inherit);">Chip</strong> = Redis Cache</span></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5L13.5 3.8v4.2c0 3.2-2.4 5.4-5.5 6.5-3.1-1.1-5.5-3.3-5.5-6.5V3.8L8 1.5z" fill="#8b5cf6" stroke="#5b21b6" stroke-width="1"/><path d="M5.8 8l1.6 1.6L10.6 6.2" stroke="#ecfdf5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong style="color:var(--color-ink, inherit);">Gerbang</strong> = Limiter/Breaker</span></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="4.5" width="13" height="7" rx="3.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1"/><rect x="4" y="6.6" width="2.4" height="2.8" rx="0.6" fill="#38bdf8"/><rect x="7.2" y="6.6" width="2.4" height="2.8" rx="0.6" fill="#34d399"/><rect x="10.4" y="6.6" width="2.2" height="2.8" rx="0.6" fill="#fbbf24"/></svg><span><strong style="color:var(--color-ink, inherit);">Pipa</strong> = Queue/Kafka</span></span>
+          </div>
+
           <!-- Live Queuing Telemetry HUD -->
           <div class="sim-telemetry-grid">
             <div class="sim-metric-box">
@@ -1326,6 +1336,44 @@
 
     // --- Orthographic Isometric 3D Rendering ---
 
+    getCanvasTheme() {
+      const isDark = document.body.classList.contains('dark');
+      if (isDark) {
+        return {
+          isDark: true,
+          bgInner: '#0f1a36',
+          bgOuter: '#060c1d',
+          gridLine: 'rgba(56, 189, 248, 0.085)',
+          gridAxis: 'rgba(56, 189, 248, 0.16)',
+          shadowCore: 'rgba(2, 6, 23, 0.56)',
+          shadowMid: 'rgba(2, 6, 23, 0.24)',
+          edgeNormal: 'rgba(56, 189, 248, 0.34)',
+          edgeFallback: 'rgba(16, 185, 129, 0.52)',
+          edgeDanger: 'rgba(239, 68, 68, 0.56)',
+          labelBg: 'rgba(11, 19, 43, 0.92)',
+          labelText: '#f8fafc',
+          labelHoverStroke: '#ffffff',
+          packetStroke: 'rgba(255, 255, 255, 0.65)'
+        };
+      }
+      return {
+        isDark: false,
+        bgInner: '#ffffff',
+        bgOuter: '#e8eef7',
+        gridLine: 'rgba(15, 23, 42, 0.075)',
+        gridAxis: 'rgba(2, 132, 199, 0.16)',
+        shadowCore: 'rgba(15, 23, 42, 0.22)',
+        shadowMid: 'rgba(15, 23, 42, 0.09)',
+        edgeNormal: 'rgba(2, 132, 199, 0.42)',
+        edgeFallback: 'rgba(5, 150, 105, 0.55)',
+        edgeDanger: 'rgba(220, 38, 38, 0.55)',
+        labelBg: 'rgba(255, 255, 255, 0.94)',
+        labelText: '#0f172a',
+        labelHoverStroke: '#0284c7',
+        packetStroke: 'rgba(15, 23, 42, 0.38)'
+      };
+    }
+
     isoProject(wx, wy, wz) {
       const scale = Math.min(this.viewW / 18.5, this.viewH / 9.2);
       const cx = this.viewW * 0.5;
@@ -1337,20 +1385,43 @@
       };
     }
 
+    drawGroundShadow(wx, wz, radiusX = 0.95, radiusZ = 0.9) {
+      const ctx = this.ctx;
+      const theme = this._theme || this.getCanvasTheme();
+      const c = this.isoProject(wx, 0, wz);
+      const rx = Math.max(10, radiusX * c.scale * 1.15);
+      const ry = Math.max(5, radiusZ * c.scale * 0.56);
+
+      ctx.save();
+      ctx.translate(c.x + 2, c.y + 4);
+      ctx.scale(1, ry / rx);
+      const grad = ctx.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
+      grad.addColorStop(0, theme.shadowCore);
+      grad.addColorStop(0.58, theme.shadowMid);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     drawIsoFloorGrid() {
       const ctx = this.ctx;
+      const theme = this._theme || this.getCanvasTheme();
       ctx.save();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
       ctx.lineWidth = 1;
 
       for (let x = -8; x <= 8; x += 1.5) {
         const p1 = this.isoProject(x, 0, -5);
         const p2 = this.isoProject(x, 0, 5);
+        ctx.strokeStyle = Math.abs(x) < 0.01 ? theme.gridAxis : theme.gridLine;
         ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
       }
       for (let z = -5; z <= 5; z += 1.5) {
         const p1 = this.isoProject(-8, 0, z);
         const p2 = this.isoProject(8, 0, z);
+        ctx.strokeStyle = Math.abs(z) < 0.01 ? theme.gridAxis : theme.gridLine;
         ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
       }
       ctx.restore();
@@ -1358,22 +1429,24 @@
 
     drawEdges(topo) {
       const ctx = this.ctx;
+      const theme = this._theme || this.getCanvasTheme();
       for (const edge of topo.edges) {
         const nFrom = topo.nodes.find(n => n.id === edge.from);
         const nTo = topo.nodes.find(n => n.id === edge.to);
         if (!nFrom || !nTo) continue;
 
-        const p1 = this.isoProject(nFrom.pos[0], 0.15, nFrom.pos[2]);
-        const p2 = this.isoProject(nTo.pos[0], 0.15, nTo.pos[2]);
+        const p1 = this.isoProject(nFrom.pos[0], 0.14, nFrom.pos[2]);
+        const p2 = this.isoProject(nTo.pos[0], 0.14, nTo.pos[2]);
 
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
         ctx.strokeStyle = edge.mode === 'fallback_path'
-          ? 'rgba(16, 185, 129, 0.4)'
-          : ((edge.mode === 'lossy_dual_write' && this.networkGlitch) || edge.mode === 'stale_token_check' ? 'rgba(239, 68, 68, 0.45)' : 'rgba(56, 189, 248, 0.25)');
-        ctx.lineWidth = 3;
+          ? theme.edgeFallback
+          : ((edge.mode === 'lossy_dual_write' && this.networkGlitch) || edge.mode === 'stale_token_check' ? theme.edgeDanger : theme.edgeNormal);
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
         if (edge.mode === 'fallback_path' || edge.mode === 'lossy_dual_write' || edge.mode === 'stale_token_check') {
           ctx.setLineDash([6, 5]);
         }
@@ -1382,7 +1455,7 @@
       }
     }
 
-    drawIsoBox(wx, wy, wz, w, h, d, colors) {
+    drawIsoBox(wx, wy, wz, w, h, d, colors, castShadow = false) {
       const ctx = this.ctx;
       const hw = w / 2;
       const hd = d / 2;
@@ -1401,15 +1474,21 @@
       ];
 
       ctx.save();
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-      ctx.beginPath();
-      ctx.moveTo(pBot[0].x + 4, pBot[0].y + 4);
-      ctx.lineTo(pBot[1].x + 4, pBot[1].y + 4);
-      ctx.lineTo(pBot[2].x + 4, pBot[2].y + 4);
-      ctx.lineTo(pBot[3].x + 4, pBot[3].y + 4);
-      ctx.closePath();
-      ctx.fill();
+      if (castShadow) {
+        const theme = this._theme || this.getCanvasTheme();
+        ctx.fillStyle = theme.shadowMid;
+        ctx.beginPath();
+        ctx.moveTo(pBot[0].x + 3, pBot[0].y + 3);
+        ctx.lineTo(pBot[1].x + 3, pBot[1].y + 3);
+        ctx.lineTo(pBot[2].x + 3, pBot[2].y + 3);
+        ctx.lineTo(pBot[3].x + 3, pBot[3].y + 3);
+        ctx.closePath();
+        ctx.fill();
+      }
 
+      ctx.lineJoin = 'round';
+
+      // Front-left face (+z)
       ctx.fillStyle = colors.left;
       ctx.beginPath();
       ctx.moveTo(pTop[3].x, pTop[3].y);
@@ -1422,6 +1501,7 @@
       ctx.lineWidth = 1;
       ctx.stroke();
 
+      // Front-right face (+x)
       ctx.fillStyle = colors.right;
       ctx.beginPath();
       ctx.moveTo(pTop[2].x, pTop[2].y);
@@ -1432,6 +1512,7 @@
       ctx.fill();
       ctx.stroke();
 
+      // Top face (+y)
       ctx.fillStyle = colors.top;
       ctx.beginPath();
       ctx.moveTo(pTop[0].x, pTop[0].y);
@@ -1446,405 +1527,631 @@
       return pTop[0];
     }
 
+    // 3D Database Drum: stacked platter tiers + specular cylindrical sheen
     drawIsoCylinder(wx, wy, wz, radius, height, colors, st) {
       const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, radius * 1.45, radius * 1.45);
+
       const centerBot = this.isoProject(wx, wy, wz);
       const centerTop = this.isoProject(wx, wy + height, wz);
-      const rx = radius * centerBot.scale * 1.15;
-      const ry = rx * 0.52;
+      const rx = radius * centerBot.scale * 1.16;
+      const ry = rx * 0.50;
 
       ctx.save();
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
-      ctx.beginPath();
-      ctx.ellipse(centerBot.x + 4, centerBot.y + 5, rx * 1.04, ry * 1.04, 0, 0, Math.PI * 2);
-      ctx.fill();
 
-      const grad = ctx.createLinearGradient(centerBot.x - rx, 0, centerBot.x + rx, 0);
-      grad.addColorStop(0, colors.left);
-      grad.addColorStop(0.55, colors.right);
-      grad.addColorStop(1, colors.left);
+      // Main cylindrical body with subtle horizontal specular sheen
+      const bodyGrad = ctx.createLinearGradient(centerBot.x - rx, 0, centerBot.x + rx, 0);
+      bodyGrad.addColorStop(0, colors.left);
+      bodyGrad.addColorStop(0.28, colors.right);
+      bodyGrad.addColorStop(0.48, colors.top);
+      bodyGrad.addColorStop(0.75, colors.right);
+      bodyGrad.addColorStop(1, colors.left);
 
-      ctx.fillStyle = grad;
+      ctx.fillStyle = bodyGrad;
       ctx.beginPath();
       ctx.ellipse(centerBot.x, centerBot.y, rx, ry, 0, 0, Math.PI);
       ctx.lineTo(centerTop.x - rx, centerTop.y);
       ctx.lineTo(centerTop.x + rx, centerTop.y);
       ctx.closePath();
       ctx.fill();
+
+      // Subtle vertical highlight sheen band
+      const sheenGrad = ctx.createLinearGradient(centerBot.x - rx * 0.55, 0, centerBot.x + rx * 0.15, 0);
+      sheenGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      sheenGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.24)');
+      sheenGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = sheenGrad;
+      ctx.fill();
+
       ctx.strokeStyle = colors.stroke;
-      ctx.lineWidth = 1.1;
+      ctx.lineWidth = 1.15;
       ctx.stroke();
 
-      // Two prominent stacked platter grooves so beginners immediately recognize a Database Drum
-      for (const frac of [0.34, 0.67]) {
+      // Two crisp stacked platter tier seams (creates 3 unmistakable database platters)
+      for (const frac of [0.33, 0.66]) {
         const ring = this.isoProject(wx, wy + height * frac, wz);
         ctx.beginPath();
-        ctx.ellipse(ring.x, ring.y, rx, ry, 0, 0, Math.PI);
-        ctx.strokeStyle = 'rgba(9, 17, 36, 0.58)';
-        ctx.lineWidth = 2.6;
+        ctx.ellipse(ring.x, ring.y, rx, ry, 0, 0.04, Math.PI - 0.04);
+        ctx.strokeStyle = 'rgba(9, 17, 36, 0.65)';
+        ctx.lineWidth = 3.0;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.ellipse(ring.x, ring.y + 2, rx * 0.98, ry * 0.96, 0, 0, Math.PI);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
-        ctx.lineWidth = 1;
+        ctx.ellipse(ring.x, ring.y + 2.1, rx * 0.985, ry * 0.96, 0, 0.08, Math.PI - 0.08);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+        ctx.lineWidth = 1.1;
         ctx.stroke();
       }
 
-      // Top elliptical cap + inner platter ring
-      ctx.fillStyle = colors.top;
+      // Per-tier glowing status LEDs along the front curve
+      for (let i = 0; i < 3; i++) {
+        const frac = 0.17 + i * 0.33;
+        const blink = Math.sin(this.animTime * (st.status === 'OVERLOAD' ? 11 : 4) + i * 1.4) > -0.35;
+        const led = this.isoProject(wx + radius * 0.25, wy + height * frac, wz + radius * 0.86);
+        ctx.fillStyle = blink ? colors.led : 'rgba(255, 255, 255, 0.32)';
+        ctx.shadowColor = colors.led;
+        ctx.shadowBlur = blink ? 6 : 0;
+        ctx.beginPath();
+        ctx.arc(led.x, led.y, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+
+      // Top elliptical platter cap with subtle metallic gradient
+      const topGrad = ctx.createLinearGradient(centerTop.x - rx, centerTop.y - ry, centerTop.x + rx, centerTop.y + ry);
+      topGrad.addColorStop(0, colors.top);
+      topGrad.addColorStop(1, colors.right);
+      ctx.fillStyle = topGrad;
       ctx.beginPath();
       ctx.ellipse(centerTop.x, centerTop.y, rx, ry, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = colors.stroke;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.ellipse(centerTop.x, centerTop.y, rx * 0.62, ry * 0.62, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      // Status LED on front-top rim
-      const ledPos = this.isoProject(wx, wy + height * 0.84, wz + radius * 0.85);
-      ctx.fillStyle = colors.led;
-      ctx.shadowColor = colors.led;
-      ctx.shadowBlur = 7;
-      ctx.beginPath();
-      ctx.arc(ledPos.x, ledPos.y, 3.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    // 1. traffic_source: 3D Isometric Laptop / Monitor Workstation + User Icon Badge
-    drawClientWorkstation(wx, wy, wz, colors, st) {
-      const ctx = this.ctx;
-      const baseColors = { top: '#1e293b', left: '#0f172a', right: '#334155', stroke: colors.stroke };
-
-      // Keyboard / desk base pad
-      this.drawIsoBox(wx, wy, wz, 1.42, 0.14, 1.05, baseColors);
-      // Monitor stand neck
-      this.drawIsoBox(wx - 0.18, wy + 0.14, wz - 0.18, 0.28, 0.32, 0.28, baseColors);
-      // Monitor chassis
-      this.drawIsoBox(wx - 0.18, wy + 0.44, wz - 0.18, 1.28, 0.86, 0.24, colors);
-
-      // Glowing display screen face (front-left face of the monitor)
-      const sTL = this.isoProject(wx - 0.18 - 0.54, wy + 1.22, wz - 0.18 + 0.13);
-      const sTR = this.isoProject(wx - 0.18 + 0.54, wy + 1.22, wz - 0.18 + 0.13);
-      const sBR = this.isoProject(wx - 0.18 + 0.54, wy + 0.52, wz - 0.18 + 0.13);
-      const sBL = this.isoProject(wx - 0.18 - 0.54, wy + 0.52, wz - 0.18 + 0.13);
-
-      ctx.save();
-      ctx.fillStyle = '#071426';
-      ctx.beginPath();
-      ctx.moveTo(sTL.x, sTL.y);
-      ctx.lineTo(sTR.x, sTR.y);
-      ctx.lineTo(sBR.x, sBR.y);
-      ctx.lineTo(sBL.x, sBL.y);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = colors.led;
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      // Subtle glowing UI bars on screen
-      ctx.strokeStyle = colors.led;
-      ctx.globalAlpha = 0.78;
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 3; i++) {
-        const f = 0.28 + i * 0.24;
-        const lx = sTL.x + (sBL.x - sTL.x) * f;
-        const ly = sTL.y + (sBL.y - sTL.y) * f;
-        const rx = sTR.x + (sBR.x - sTR.x) * f;
-        const ry = sTR.y + (sBR.y - sTR.y) * f;
-        const barLen = i === 0 ? 0.55 : (i === 1 ? 0.82 : 0.68);
-        ctx.beginPath();
-        ctx.moveTo(lx + (rx - lx) * 0.12, ly + (ry - ly) * 0.12);
-        ctx.lineTo(lx + (rx - lx) * barLen, ly + (ry - ly) * barLen);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-      // Small keyboard key strip on base
-      const k1 = this.isoProject(wx - 0.48, wy + 0.15, wz + 0.12);
-      const k2 = this.isoProject(wx + 0.48, wy + 0.15, wz + 0.12);
-      const k3 = this.isoProject(wx + 0.48, wy + 0.15, wz + 0.42);
-      const k4 = this.isoProject(wx - 0.48, wy + 0.15, wz + 0.42);
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+      // Concentric platter spindle rings
       ctx.beginPath();
-      ctx.moveTo(k1.x, k1.y); ctx.lineTo(k2.x, k2.y); ctx.lineTo(k3.x, k3.y); ctx.lineTo(k4.x, k4.y);
+      ctx.ellipse(centerTop.x, centerTop.y, rx * 0.66, ry * 0.66, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(centerTop.x, centerTop.y, rx * 0.24, ry * 0.24, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // 1. traffic_source: Sleek 3D Isometric Laptop/Workstation (angled lid + bright UI + 3 window dots + keyboard deck + user avatar)
+    drawClientWorkstation(wx, wy, wz, colors, st) {
+      const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 1.12, 0.96);
+
+      const deckColors = { top: '#cbd5e1', left: '#475569', right: '#64748b', stroke: '#334155' };
+
+      // Sleek aluminum keyboard deck base
+      this.drawIsoBox(wx + 0.04, wy, wz + 0.12, 1.46, 0.11, 0.98, deckColors);
+
+      ctx.save();
+      // Keyboard well + 3 rows of crisp key strips
+      const kb1 = this.isoProject(wx - 0.56, wy + 0.115, wz - 0.24);
+      const kb2 = this.isoProject(wx + 0.64, wy + 0.115, wz - 0.24);
+      const kb3 = this.isoProject(wx + 0.64, wy + 0.115, wz + 0.22);
+      const kb4 = this.isoProject(wx - 0.56, wy + 0.115, wz + 0.22);
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(kb1.x, kb1.y); ctx.lineTo(kb2.x, kb2.y); ctx.lineTo(kb3.x, kb3.y); ctx.lineTo(kb4.x, kb4.y);
       ctx.closePath();
       ctx.fill();
 
-      // User Icon Badge floating slightly above monitor
-      const badge = this.isoProject(wx - 0.1, wy + 1.54, wz - 0.1);
-      ctx.fillStyle = '#0f172a';
-      ctx.strokeStyle = colors.led;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+      ctx.lineWidth = 1.2;
+      for (let r = 0; r < 3; r++) {
+        const zRow = wz - 0.15 + r * 0.14;
+        const rL = this.isoProject(wx - 0.48, wy + 0.12, zRow);
+        const rR = this.isoProject(wx + 0.56, wy + 0.12, zRow);
+        ctx.beginPath(); ctx.moveTo(rL.x, rL.y); ctx.lineTo(rR.x, rR.y); ctx.stroke();
+      }
+
+      // Subtle trackpad in front of keyboard
+      const tp1 = this.isoProject(wx - 0.18, wy + 0.115, wz + 0.30);
+      const tp2 = this.isoProject(wx + 0.26, wy + 0.115, wz + 0.30);
+      const tp3 = this.isoProject(wx + 0.26, wy + 0.115, wz + 0.50);
+      const tp4 = this.isoProject(wx - 0.18, wy + 0.115, wz + 0.50);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+      ctx.lineWidth = 0.8;
       ctx.beginPath();
-      ctx.arc(badge.x, badge.y, 9.5, 0, Math.PI * 2);
+      ctx.moveTo(tp1.x, tp1.y); ctx.lineTo(tp2.x, tp2.y); ctx.lineTo(tp3.x, tp3.y); ctx.lineTo(tp4.x, tp4.y);
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // User head & shoulders silhouette
+      // Angled 3D Laptop Lid (tilted gently backward along -z)
+      const xL = wx - 0.68, xR = wx + 0.76;
+      const yBot = wy + 0.11, yTop = wy + 1.08;
+      const zBot = wz - 0.35, zTop = wz - 0.56;
+      const thick = 0.08;
+
+      const fTL = this.isoProject(xL, yTop, zTop);
+      const fTR = this.isoProject(xR, yTop, zTop);
+      const fBR = this.isoProject(xR, yBot, zBot);
+      const fBL = this.isoProject(xL, yBot, zBot);
+
+      const bTL = this.isoProject(xL, yTop, zTop - thick);
+      const bTR = this.isoProject(xR, yTop, zTop - thick);
+      const bBR = this.isoProject(xR, yBot, zBot - thick);
+
+      // Lid top bevel thickness
+      ctx.fillStyle = colors.top;
+      ctx.strokeStyle = colors.stroke;
+      ctx.lineWidth = 1;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(bTL.x, bTL.y); ctx.lineTo(bTR.x, bTR.y); ctx.lineTo(fTR.x, fTR.y); ctx.lineTo(fTL.x, fTL.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Lid right bevel thickness
+      ctx.fillStyle = colors.right;
+      ctx.beginPath();
+      ctx.moveTo(fTR.x, fTR.y); ctx.lineTo(bTR.x, bTR.y); ctx.lineTo(bBR.x, bBR.y); ctx.lineTo(fBR.x, fBR.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Front bezel frame
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(fTL.x, fTL.y); ctx.lineTo(fTR.x, fTR.y); ctx.lineTo(fBR.x, fBR.y); ctx.lineTo(fBL.x, fBL.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = colors.stroke;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      // Bright UI display screen inset
+      const lerp2D = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      const bilerp = (u, v) => {
+        const top = lerp2D(fTL, fTR, u);
+        const bot = lerp2D(fBL, fBR, u);
+        return lerp2D(top, bot, v);
+      };
+
+      const scTL = bilerp(0.06, 0.08);
+      const scTR = bilerp(0.94, 0.08);
+      const scBR = bilerp(0.94, 0.90);
+      const scBL = bilerp(0.06, 0.90);
+
+      const scrGrad = ctx.createLinearGradient(scTL.x, scTL.y, scBR.x, scBR.y);
+      scrGrad.addColorStop(0, '#0ea5e9');
+      scrGrad.addColorStop(0.28, '#0c4a6e');
+      scrGrad.addColorStop(1, '#082f49');
+      ctx.fillStyle = scrGrad;
+      ctx.beginPath();
+      ctx.moveTo(scTL.x, scTL.y); ctx.lineTo(scTR.x, scTR.y); ctx.lineTo(scBR.x, scBR.y); ctx.lineTo(scBL.x, scBL.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // 3 crisp mini window dots (red / amber / emerald) in top-left of screen
+      const dotColors = ['#fb7185', '#fbbf24', '#34d399'];
+      for (let d = 0; d < 3; d++) {
+        const dp = bilerp(0.14 + d * 0.08, 0.19);
+        ctx.fillStyle = dotColors[d];
+        ctx.beginPath();
+        ctx.arc(dp.x, dp.y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Crisp UI content bars on the bright display
+      const uiBars = [
+        { v: 0.40, u1: 0.14, u2: 0.62, col: '#e0f2fe' },
+        { v: 0.57, u1: 0.14, u2: 0.84, col: '#7dd3fc' },
+        { v: 0.74, u1: 0.14, u2: 0.52, col: colors.led }
+      ];
+      ctx.lineCap = 'round';
+      for (const bar of uiBars) {
+        const pA = bilerp(bar.u1, bar.v);
+        const pB = bilerp(bar.u2, bar.v);
+        ctx.strokeStyle = bar.col;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+      }
+
+      // Subtle User Avatar Icon badge at top-right of laptop lid
+      const badge = this.isoProject(wx + 0.56, wy + 1.24, wz - 0.52);
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = colors.top;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(badge.x, badge.y, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Head & shoulders silhouette
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath();
-      ctx.arc(badge.x, badge.y - 2.6, 2.7, 0, Math.PI * 2);
+      ctx.arc(badge.x, badge.y - 2.3, 2.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(badge.x, badge.y + 4.8, 4.8, Math.PI, 0);
+      ctx.arc(badge.x, badge.y + 4.4, 4.4, Math.PI, 0);
       ctx.fill();
       ctx.restore();
     }
 
-    // 2. stateless_compute / external_api: 3D Server Rack Tower with 3 Blade Slots + Blinking LEDs
+    // 2. stateless_compute / external_api: 3D Server Tower (beveled chassis, 4 blade bays + glowing LEDs, top intake vents)
     drawServerRack(wx, wy, wz, colors, st) {
       const ctx = this.ctx;
-      const w = 1.24, h = 1.72, d = 1.24;
-      const hw = w / 2, hd = d / 2;
+      this.drawGroundShadow(wx, wz, 0.96, 0.96);
 
+      const w = 1.22, h = 1.66, d = 1.22;
+      const hw = w / 2, hd = d / 2;
+      const metalDark = { top: '#334155', left: '#0f172a', right: '#1e293b', stroke: colors.stroke };
+
+      // Grounded dark metallic plinth
+      this.drawIsoBox(wx, wy, wz, w + 0.08, 0.11, d + 0.08, metalDark);
       // Main tall isometric server chassis
-      this.drawIsoBox(wx, wy, wz, w, h, d, colors);
+      this.drawIsoBox(wx, wy + 0.11, wz, w, h, d, colors);
+      // Beveled top cap
+      this.drawIsoBox(wx, wy + 0.11 + h, wz, w + 0.04, 0.08, d + 0.04, {
+        top: colors.top, left: colors.right, right: colors.left, stroke: colors.stroke
+      });
 
       ctx.save();
-      // Draw 3 horizontal server blade slots on the front-left face (+z)
-      for (let i = 0; i < 3; i++) {
-        const yBot = wy + 0.22 + i * 0.48;
-        const yTop = yBot + 0.32;
+      // Top intake vents (4 crisp parallel louvered slots on top face)
+      const topY = wy + 0.11 + h + 0.085;
+      ctx.strokeStyle = 'rgba(9, 17, 36, 0.52)';
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = 'round';
+      for (let v = 0; v < 4; v++) {
+        const zOff = -0.36 + v * 0.24;
+        const v1 = this.isoProject(wx - 0.42, topY, wz + zOff);
+        const v2 = this.isoProject(wx + 0.42, topY, wz + zOff);
+        ctx.beginPath(); ctx.moveTo(v1.x, v1.y); ctx.lineTo(v2.x, v2.y); ctx.stroke();
+      }
 
-        const p1 = this.isoProject(wx - hw + 0.1, yTop, wz + hd + 0.01);
-        const p2 = this.isoProject(wx + hw - 0.1, yTop, wz + hd + 0.01);
-        const p3 = this.isoProject(wx + hw - 0.1, yBot, wz + hd + 0.01);
-        const p4 = this.isoProject(wx - hw + 0.1, yBot, wz + hd + 0.01);
+      // 4 distinct horizontal server blade bays on the front-left face (+z)
+      for (let i = 0; i < 4; i++) {
+        const yBot = wy + 0.21 + i * 0.37;
+        const yTop = yBot + 0.27;
+        const yMid = (yBot + yTop) * 0.5;
 
-        ctx.fillStyle = 'rgba(9, 17, 36, 0.72)';
+        const p1 = this.isoProject(wx - hw + 0.09, yTop, wz + hd + 0.01);
+        const p2 = this.isoProject(wx + hw - 0.09, yTop, wz + hd + 0.01);
+        const p3 = this.isoProject(wx + hw - 0.09, yBot, wz + hd + 0.01);
+        const p4 = this.isoProject(wx - hw + 0.09, yBot, wz + hd + 0.01);
+
+        ctx.fillStyle = 'rgba(9, 17, 36, 0.80)';
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
         ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 0.85;
         ctx.stroke();
 
-        // Blinking status LED dots on each blade
-        const blink = Math.sin(this.animTime * (st.status === 'OVERLOAD' ? 12 : 4.5) + i * 1.7) > -0.25;
-        const led1 = this.isoProject(wx + hw - 0.24, (yBot + yTop) * 0.5, wz + hd + 0.02);
-        const led2 = this.isoProject(wx + hw - 0.42, (yBot + yTop) * 0.5, wz + hd + 0.02);
+        // Blade drive bay handle bar on left side
+        const h1 = this.isoProject(wx - hw + 0.18, yMid, wz + hd + 0.015);
+        const h2 = this.isoProject(wx + 0.04, yMid, wz + hd + 0.015);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.48)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(h1.x, h1.y); ctx.lineTo(h2.x, h2.y); ctx.stroke();
 
-        ctx.fillStyle = blink ? colors.led : 'rgba(255, 255, 255, 0.22)';
+        // Crisp glowing LEDs on right side of each bay
+        const blink = Math.sin(this.animTime * (st.status === 'OVERLOAD' ? 12 : 4.5) + i * 1.6) > -0.25;
+        const led1 = this.isoProject(wx + hw - 0.21, yMid, wz + hd + 0.02);
+        const led2 = this.isoProject(wx + hw - 0.36, yMid, wz + hd + 0.02);
+
+        ctx.fillStyle = blink ? colors.led : 'rgba(255, 255, 255, 0.24)';
         ctx.shadowColor = colors.led;
-        ctx.shadowBlur = blink ? 6 : 0;
+        ctx.shadowBlur = blink ? 7 : 0;
         ctx.beginPath();
-        ctx.arc(led1.x, led1.y, 2.5, 0, Math.PI * 2);
+        ctx.arc(led1.x, led1.y, 2.3, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.shadowBlur = 0;
-        ctx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+        ctx.fillStyle = '#38bdf8';
         ctx.beginPath();
-        ctx.arc(led2.x, led2.y, 1.8, 0, Math.PI * 2);
+        ctx.arc(led2.x, led2.y, 1.5, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Subtle side ventilation grille on front-right face (+x)
-      for (let i = 0; i < 4; i++) {
-        const yLine = wy + 0.28 + i * 0.34;
+      // Side ventilation grille on front-right face (+x)
+      for (let i = 0; i < 5; i++) {
+        const yLine = wy + 0.30 + i * 0.28;
         const v1 = this.isoProject(wx + hw + 0.01, yLine, wz - hd + 0.18);
         const v2 = this.isoProject(wx + hw + 0.01, yLine, wz + hd - 0.18);
-        ctx.strokeStyle = 'rgba(9, 17, 36, 0.45)';
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(9, 17, 36, 0.44)';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(v1.x, v1.y); ctx.lineTo(v2.x, v2.y);
         ctx.stroke();
       }
 
-      // External API cloud/globe ring emblem on top face
+      // External API cloud/globe badge on top
       if (st.node.role === 'external_api') {
-        const topC = this.isoProject(wx, wy + h + 0.02, wz);
-        ctx.strokeStyle = '#f8fafc';
+        const topC = this.isoProject(wx, topY + 0.14, wz);
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = colors.stroke;
         ctx.lineWidth = 1.3;
         ctx.beginPath();
-        ctx.ellipse(topC.x, topC.y, 9, 5, 0, 0, Math.PI * 2);
+        ctx.ellipse(topC.x, topC.y, 10, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
         ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(topC.x - 9, topC.y); ctx.lineTo(topC.x + 9, topC.y);
+        ctx.moveTo(topC.x - 10, topC.y); ctx.lineTo(topC.x + 10, topC.y);
         ctx.stroke();
       }
 
       ctx.restore();
     }
 
-    // 3. memory_lock: 3D Fast Memory Chip (Flat IC Package + Metallic Pins + Glowing RAM Bar)
+    // 3. memory_lock: 3D Silicon RAM/Cache Chip (gold/silver IC pins on both sides, dark die cap, bright RAM bar)
     drawMemoryChip(wx, wy, wz, colors, st) {
       const ctx = this.ctx;
-      const w = 1.48, h = 0.54, d = 1.48;
+      this.drawGroundShadow(wx, wz, 1.18, 1.18);
+
+      const w = 1.44, h = 0.42, d = 1.44;
       const hw = w / 2, hd = d / 2;
 
       ctx.save();
-      // Metallic IC pins protruding from front-left (+z) and front-right (+x) bottom edges
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 2.6;
-      for (let i = 0; i < 4; i++) {
-        const off = -0.45 + i * 0.3;
-        // Front-left pins
-        const pIn1 = this.isoProject(wx + off, wy + 0.16, wz + hd);
-        const pOut1 = this.isoProject(wx + off, wy + 0.02, wz + hd + 0.24);
-        ctx.beginPath(); ctx.moveTo(pIn1.x, pIn1.y); ctx.lineTo(pOut1.x, pOut1.y); ctx.stroke();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
 
-        // Front-right pins
-        const pIn2 = this.isoProject(wx + hw, wy + 0.16, wz + off);
-        const pOut2 = this.isoProject(wx + hw + 0.24, wy + 0.02, wz + off);
-        ctx.beginPath(); ctx.moveTo(pIn2.x, pIn2.y); ctx.lineTo(pOut2.x, pOut2.y); ctx.stroke();
+      // Distinct metallic gold/silver IC gull-wing pins protruding cleanly on BOTH visible sides (+z and +x)
+      for (let i = 0; i < 5; i++) {
+        const off = -0.48 + i * 0.24;
+
+        // Front-left pins (+z)
+        const zIn = this.isoProject(wx + off, wy + 0.20, wz + hd - 0.02);
+        const zKnee = this.isoProject(wx + off, wy + 0.20, wz + hd + 0.14);
+        const zTip = this.isoProject(wx + off, wy + 0.02, wz + hd + 0.24);
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 3.8;
+        ctx.beginPath(); ctx.moveTo(zIn.x, zIn.y); ctx.lineTo(zKnee.x, zKnee.y); ctx.lineTo(zTip.x, zTip.y); ctx.stroke();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.1;
+        ctx.beginPath(); ctx.moveTo(zIn.x, zIn.y); ctx.lineTo(zKnee.x, zKnee.y); ctx.lineTo(zTip.x, zTip.y); ctx.stroke();
+
+        // Front-right pins (+x)
+        const xIn = this.isoProject(wx + hw - 0.02, wy + 0.20, wz + off);
+        const xKnee = this.isoProject(wx + hw + 0.14, wy + 0.20, wz + off);
+        const xTip = this.isoProject(wx + hw + 0.24, wy + 0.02, wz + off);
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 3.8;
+        ctx.beginPath(); ctx.moveTo(xIn.x, xIn.y); ctx.lineTo(xKnee.x, xKnee.y); ctx.lineTo(xTip.x, xTip.y); ctx.stroke();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2.1;
+        ctx.beginPath(); ctx.moveTo(xIn.x, xIn.y); ctx.lineTo(xKnee.x, xKnee.y); ctx.lineTo(xTip.x, xTip.y); ctx.stroke();
       }
       ctx.restore();
 
-      // Main sleek chip body elevated slightly above pins
+      // Main IC package body elevated slightly above pins
       this.drawIsoBox(wx, wy + 0.14, wz, w, h, d, colors);
 
-      // Etched inner silicon die & glowing RAM utilization bar on top face
+      // Raised dark silicon die cap on top
+      this.drawIsoBox(wx, wy + 0.56, wz, 0.94, 0.11, 0.94, {
+        top: '#1e293b', left: '#091124', right: '#0f172a', stroke: 'rgba(226, 232, 240, 0.45)'
+      });
+
       ctx.save();
-      const d1 = this.isoProject(wx - 0.44, wy + 0.69, wz - 0.44);
-      const d2 = this.isoProject(wx + 0.44, wy + 0.69, wz - 0.44);
-      const d3 = this.isoProject(wx + 0.44, wy + 0.69, wz + 0.44);
-      const d4 = this.isoProject(wx - 0.44, wy + 0.69, wz + 0.44);
-
-      ctx.fillStyle = 'rgba(9, 17, 36, 0.55)';
+      // Gold Pin-1 orientation dot on top corner of die
+      const pin1 = this.isoProject(wx - 0.34, wy + 0.68, wz + 0.34);
+      ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
-      ctx.moveTo(d1.x, d1.y); ctx.lineTo(d2.x, d2.y); ctx.lineTo(d3.x, d3.y); ctx.lineTo(d4.x, d4.y);
-      ctx.closePath();
+      ctx.arc(pin1.x, pin1.y, 2.2, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
 
-      // Glowing RAM indicator bar along top center
-      const fillFrac = Math.max(0.28, Math.min(1, st.loadRatio > 0 ? st.loadRatio : 0.45));
-      const bStart = this.isoProject(wx - 0.32, wy + 0.70, wz);
-      const bEnd = this.isoProject(wx - 0.32 + 0.64 * fillFrac, wy + 0.70, wz);
+      // Dark track + bright glowing RAM utilization bar across the die cap
+      const tStart = this.isoProject(wx - 0.34, wy + 0.68, wz - 0.04);
+      const tEnd = this.isoProject(wx + 0.34, wy + 0.68, wz - 0.04);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.lineWidth = 5.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(tStart.x, tStart.y); ctx.lineTo(tEnd.x, tEnd.y); ctx.stroke();
+
+      const fillFrac = Math.max(0.28, Math.min(1, st.loadRatio > 0 ? st.loadRatio : 0.48));
+      const bEnd = this.isoProject(wx - 0.34 + 0.68 * fillFrac, wy + 0.68, wz - 0.04);
       ctx.strokeStyle = colors.led;
       ctx.shadowColor = colors.led;
-      ctx.shadowBlur = 8;
-      ctx.lineWidth = 4;
-      ctx.lineCap = 'round';
+      ctx.shadowBlur = 9;
+      ctx.lineWidth = 4.2;
       ctx.beginPath();
-      ctx.moveTo(bStart.x, bStart.y);
+      ctx.moveTo(tStart.x, tStart.y);
       ctx.lineTo(bEnd.x, bEnd.y);
       ctx.stroke();
       ctx.restore();
     }
 
-    // 4. rate_limiter / circuit_breaker: 3D Security Shield / Traffic Gate with Barrier Beam
+    // 4. rate_limiter / circuit_breaker: 3D Traffic/Shield Gate (twin pillars, shield crest, status energy barrier)
     drawSecurityGate(wx, wy, wz, colors, st) {
       const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 0.85, 1.18);
+
       const isBlocked = st.status === 'FAIL-FAST' || st.status === 'OVERLOAD' || (st.node.role === 'circuit_breaker' && this.breakerState === 'OPEN');
+      const isWarn = !isBlocked && (st.status === 'WARNING' || (st.node.role === 'circuit_breaker' && this.breakerState === 'HALF_OPEN'));
+      const beamColor = isBlocked ? '#ef4444' : (isWarn ? '#f59e0b' : '#10b981');
+      const beamFill = isBlocked ? 'rgba(239, 68, 68, 0.34)' : (isWarn ? 'rgba(245, 158, 11, 0.28)' : 'rgba(16, 185, 129, 0.24)');
+      const footColors = { top: '#334155', left: '#0f172a', right: '#1e293b', stroke: colors.stroke };
 
-      // Back pillar (-z)
-      this.drawIsoBox(wx, wy, wz - 0.56, 0.36, 1.48, 0.34, colors);
+      // Back pillar footing + solid column (-z)
+      this.drawIsoBox(wx, wy, wz - 0.58, 0.48, 0.14, 0.44, footColors);
+      this.drawIsoBox(wx, wy + 0.14, wz - 0.58, 0.36, 1.38, 0.34, colors);
 
-      // Energy status barrier beam between pillars
-      const bTL = this.isoProject(wx, wy + 1.32, wz - 0.4);
-      const bTR = this.isoProject(wx, wy + 1.32, wz + 0.4);
-      const bBR = this.isoProject(wx, wy + 0.12, wz + 0.4);
-      const bBL = this.isoProject(wx, wy + 0.12, wz - 0.4);
+      // Glowing energy barrier curtain between twin pillars
+      const bTL = this.isoProject(wx, wy + 1.42, wz - 0.41);
+      const bTR = this.isoProject(wx, wy + 1.42, wz + 0.41);
+      const bBR = this.isoProject(wx, wy + 0.12, wz + 0.41);
+      const bBL = this.isoProject(wx, wy + 0.12, wz - 0.41);
 
       ctx.save();
-      ctx.fillStyle = isBlocked ? 'rgba(239, 68, 68, 0.42)' : 'rgba(16, 185, 129, 0.26)';
+      const pulse = 0.78 + 0.22 * Math.sin(this.animTime * (isBlocked ? 10 : 4));
+      ctx.globalAlpha = pulse;
+      ctx.fillStyle = beamFill;
       ctx.beginPath();
       ctx.moveTo(bTL.x, bTL.y); ctx.lineTo(bTR.x, bTR.y); ctx.lineTo(bBR.x, bBR.y); ctx.lineTo(bBL.x, bBL.y);
       ctx.closePath();
       ctx.fill();
 
-      // Horizontal glowing laser/barrier bars
-      ctx.strokeStyle = isBlocked ? '#f87171' : colors.led;
-      ctx.shadowColor = isBlocked ? '#ef4444' : colors.led;
-      ctx.shadowBlur = 7;
-      ctx.lineWidth = isBlocked ? 2.4 : 1.5;
-      for (const fy of [0.35, 0.72, 1.08]) {
-        const l1 = this.isoProject(wx, wy + fy, wz - 0.4);
-        const l2 = this.isoProject(wx, wy + fy, wz + 0.4);
+      // 3 crisp glowing horizontal laser barrier beams
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = beamColor;
+      ctx.shadowColor = beamColor;
+      ctx.shadowBlur = 9;
+      ctx.lineWidth = isBlocked ? 2.6 : 1.9;
+      for (const fy of [0.36, 0.78, 1.18]) {
+        const l1 = this.isoProject(wx, wy + fy, wz - 0.41);
+        const l2 = this.isoProject(wx, wy + fy, wz + 0.41);
         ctx.beginPath(); ctx.moveTo(l1.x, l1.y); ctx.lineTo(l2.x, l2.y); ctx.stroke();
       }
       ctx.restore();
 
-      // Front pillar (+z)
-      this.drawIsoBox(wx, wy, wz + 0.56, 0.36, 1.48, 0.34, colors);
-      // Top archway lintel spanning both pillars
-      this.drawIsoBox(wx, wy + 1.46, wz, 0.42, 0.24, 1.52, colors);
+      // Front pillar footing + solid column (+z)
+      this.drawIsoBox(wx, wy, wz + 0.58, 0.48, 0.14, 0.44, footColors);
+      this.drawIsoBox(wx, wy + 0.14, wz + 0.58, 0.36, 1.38, 0.34, colors);
 
-      // Shield badge centered on archway top
-      const sh = this.isoProject(wx, wy + 1.72, wz);
+      // Solid archway top lintel spanning both pillars
+      this.drawIsoBox(wx, wy + 1.50, wz, 0.46, 0.24, 1.58, colors);
+
+      // Crisp 2-tone Shield Crest mounted on top center of archway
+      const sh = this.isoProject(wx, wy + 1.84, wz);
       ctx.save();
       ctx.fillStyle = '#0f172a';
-      ctx.strokeStyle = isBlocked ? '#f87171' : colors.led;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = beamColor;
+      ctx.lineWidth = 1.9;
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.moveTo(sh.x, sh.y - 8);
-      ctx.lineTo(sh.x + 7.5, sh.y - 4.5);
-      ctx.lineTo(sh.x + 6, sh.y + 3.5);
-      ctx.lineTo(sh.x, sh.y + 8.5);
-      ctx.lineTo(sh.x - 6, sh.y + 3.5);
-      ctx.lineTo(sh.x - 7.5, sh.y - 4.5);
+      ctx.moveTo(sh.x, sh.y - 10);
+      ctx.lineTo(sh.x + 8.5, sh.y - 6);
+      ctx.lineTo(sh.x + 7, sh.y + 3.5);
+      ctx.lineTo(sh.x, sh.y + 9.5);
+      ctx.lineTo(sh.x - 7, sh.y + 3.5);
+      ctx.lineTo(sh.x - 8.5, sh.y - 6);
       ctx.closePath();
       ctx.fill();
+      ctx.stroke();
+
+      // Inner shield emblem (X when blocked, check when passing)
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      if (isBlocked) {
+        ctx.moveTo(sh.x - 3.2, sh.y - 2.6); ctx.lineTo(sh.x + 3.2, sh.y + 3.4);
+        ctx.moveTo(sh.x + 3.2, sh.y - 2.6); ctx.lineTo(sh.x - 3.2, sh.y + 3.4);
+      } else {
+        ctx.moveTo(sh.x - 3.6, sh.y + 0.5); ctx.lineTo(sh.x - 1, sh.y + 3.2); ctx.lineTo(sh.x + 3.8, sh.y - 2.6);
+      }
       ctx.stroke();
       ctx.restore();
     }
 
-    // 5. load_leveler / coalescer: 3D Message Pipeline / Conveyor Drum with Moving Slot Bars
+    // 5. load_leveler / coalescer: 3D Kafka/Queue Conveyor Pipe (cylinder pipe + cutout window + animated colored message blocks)
     drawMessagePipeline(wx, wy, wz, colors, st) {
       const ctx = this.ctx;
-      const baseColors = { top: '#1e293b', left: '#0f172a', right: '#334155', stroke: colors.stroke };
+      this.drawGroundShadow(wx, wz, 1.24, 0.86);
 
-      // Support cradle legs
-      this.drawIsoBox(wx - 0.48, wy, wz, 0.26, 0.32, 0.96, baseColors);
-      this.drawIsoBox(wx + 0.48, wy, wz, 0.26, 0.32, 0.96, baseColors);
+      const cradleColors = { top: '#334155', left: '#0f172a', right: '#1e293b', stroke: colors.stroke };
 
-      // Horizontal channeled pipeline body
-      this.drawIsoBox(wx, wy + 0.28, wz, 1.62, 0.82, 0.92, colors);
+      // Twin support cradles under cylinder pipe
+      this.drawIsoBox(wx - 0.54, wy, wz, 0.24, 0.34, 0.86, cradleColors);
+      this.drawIsoBox(wx + 0.54, wy, wz, 0.24, 0.34, 0.86, cradleColors);
+
+      const pipeY = wy + 0.68;
+      const pL = this.isoProject(wx - 0.82, pipeY, wz);
+      const pR = this.isoProject(wx + 0.82, pipeY, wz);
+      const rx = 0.24 * pL.scale;
+      const ry = 0.42 * pL.scale;
 
       ctx.save();
-      // Left & right pipe flange rims
-      const leftEnd = this.isoProject(wx - 0.81, wy + 0.69, wz);
-      const rightEnd = this.isoProject(wx + 0.81, wy + 0.69, wz);
-      ctx.fillStyle = '#091124';
-      ctx.strokeStyle = colors.stroke;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.ellipse(rightEnd.x, rightEnd.y, 7.5, 11.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      // Compute cylinder axis angle so top & bottom edges connect cleanly
+      const dx = pR.x - pL.x;
+      const dy = pR.y - pL.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      const rad = ry * 0.92;
 
-      // Translucent inspection window on front face (+z) with animated moving message slot bars
-      const w1 = this.isoProject(wx - 0.64, wy + 0.96, wz + 0.47);
-      const w2 = this.isoProject(wx + 0.64, wy + 0.96, wz + 0.47);
-      const w3 = this.isoProject(wx + 0.64, wy + 0.44, wz + 0.47);
-      const w4 = this.isoProject(wx - 0.64, wy + 0.44, wz + 0.47);
+      // Cylindrical pipe body with vertical specular gradient sheen
+      const pipeGrad = ctx.createLinearGradient(
+        pL.x - nx * rad, pL.y - ny * rad,
+        pL.x + nx * rad, pL.y + ny * rad
+      );
+      pipeGrad.addColorStop(0, colors.left);
+      pipeGrad.addColorStop(0.28, colors.top);
+      pipeGrad.addColorStop(0.65, colors.right);
+      pipeGrad.addColorStop(1, colors.left);
 
-      ctx.fillStyle = 'rgba(9, 17, 36, 0.78)';
+      ctx.fillStyle = pipeGrad;
       ctx.beginPath();
-      ctx.moveTo(w1.x, w1.y); ctx.lineTo(w2.x, w2.y); ctx.lineTo(w3.x, w3.y); ctx.lineTo(w4.x, w4.y);
+      ctx.moveTo(pL.x - nx * rad, pL.y - ny * rad);
+      ctx.lineTo(pR.x - nx * rad, pR.y - ny * rad);
+      ctx.ellipse(pR.x, pR.y, rx, rad, 0, -Math.PI / 2, Math.PI / 2);
+      ctx.lineTo(pL.x + nx * rad, pL.y + ny * rad);
+      ctx.ellipse(pL.x, pL.y, rx, rad, 0, Math.PI / 2, -Math.PI / 2);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = colors.stroke;
+      ctx.lineWidth = 1.15;
       ctx.stroke();
 
-      // Moving conveyor slot bars inside the window
-      const flowSpeed = st.status === 'OVERLOAD' ? 0.35 : 0.85;
-      for (let i = 0; i < 4; i++) {
-        const prog = ((this.animTime * flowSpeed) + i * 0.25) % 1;
-        const bx = wx - 0.56 + prog * 1.12;
-        const bTop = this.isoProject(bx, wy + 0.88, wz + 0.48);
-        const bBot = this.isoProject(bx, wy + 0.52, wz + 0.48);
-        ctx.strokeStyle = colors.led;
-        ctx.shadowColor = colors.led;
-        ctx.shadowBlur = 5;
-        ctx.lineWidth = 3.2;
+      // Right hollow pipe flange bore
+      ctx.fillStyle = colors.right;
+      ctx.beginPath();
+      ctx.ellipse(pR.x, pR.y, rx * 1.12, rad * 1.06, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = colors.stroke;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#071022';
+      ctx.beginPath();
+      ctx.ellipse(pR.x, pR.y, rx * 0.68, rad * 0.68, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cutout inspection window along the front of the cylinder
+      const winHalfH = rad * 0.46;
+      const wStart = { x: pL.x + dx * 0.14, y: pL.y + dy * 0.14 };
+      const wEnd = { x: pL.x + dx * 0.84, y: pL.y + dy * 0.84 };
+
+      ctx.beginPath();
+      ctx.moveTo(wStart.x - nx * winHalfH, wStart.y - ny * winHalfH);
+      ctx.lineTo(wEnd.x - nx * winHalfH, wEnd.y - ny * winHalfH);
+      ctx.lineTo(wEnd.x + nx * winHalfH, wEnd.y + ny * winHalfH);
+      ctx.lineTo(wStart.x + nx * winHalfH, wStart.y + ny * winHalfH);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(7, 16, 34, 0.86)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Clip inside cutout window and slide animated colored message blocks
+      ctx.clip();
+      const flowSpeed = st.status === 'OVERLOAD' ? 0.32 : 0.78;
+      const msgPalette = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa'];
+      for (let i = 0; i < 5; i++) {
+        const prog = ((this.animTime * flowSpeed) + i * 0.20) % 1;
+        const t = -0.05 + prog * 1.10;
+        const cx = wStart.x + (wEnd.x - wStart.x) * t;
+        const cy = wStart.y + (wEnd.y - wStart.y) * t;
+        const bw = (wEnd.x - wStart.x) * 0.13;
+        const bh = (wEnd.y - wStart.y) * 0.13;
+        const hSpan = winHalfH * 0.64;
+
+        ctx.fillStyle = st.status === 'OVERLOAD' ? '#fb7185' : msgPalette[i % msgPalette.length];
         ctx.beginPath();
-        ctx.moveTo(bTop.x, bTop.y);
-        ctx.lineTo(bBot.x, bBot.y);
-        ctx.stroke();
+        ctx.moveTo(cx - bw * 0.5 - nx * hSpan, cy - bh * 0.5 - ny * hSpan);
+        ctx.lineTo(cx + bw * 0.5 - nx * hSpan, cy + bh * 0.5 - ny * hSpan);
+        ctx.lineTo(cx + bw * 0.5 + nx * hSpan, cy + bh * 0.5 + ny * hSpan);
+        ctx.lineTo(cx - bw * 0.5 + nx * hSpan, cy - bh * 0.5 + ny * hSpan);
+        ctx.closePath();
+        ctx.fill();
       }
       ctx.restore();
     }
@@ -1852,6 +2159,8 @@
     // 6. fallback_service: 3D Compact Backup Node with Checkmark Badge
     drawFallbackNode(wx, wy, wz, colors, st) {
       const ctx = this.ctx;
+      this.drawGroundShadow(wx, wz, 0.90, 0.90);
+
       // Compact main chassis + top accent cap
       this.drawIsoBox(wx, wy, wz, 1.16, 0.84, 1.16, colors);
       this.drawIsoBox(wx, wy + 0.84, wz, 0.96, 0.16, 0.96, {
@@ -1859,11 +2168,11 @@
       });
 
       // Crisp circular Checkmark Badge on top
-      const topC = this.isoProject(wx, wy + 1.04, wz);
+      const topC = this.isoProject(wx, wy + 1.06, wz);
       ctx.save();
       ctx.fillStyle = '#064e3b';
       ctx.strokeStyle = colors.led;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.7;
       ctx.beginPath();
       ctx.arc(topC.x, topC.y, 9, 0, Math.PI * 2);
       ctx.fill();
@@ -1898,21 +2207,21 @@
         return { top: '#facc15', left: '#854d0e', right: '#ca8a04', stroke: '#fef08a', led: '#facc15' };
       }
 
-      // Healthy state (load <= 80%): distinct role identity + emerald healthy LED accent
+      // Healthy state (load <= 80%): distinct role identity + crisp contrast in Light & Dark Mode
       switch (role) {
-        case 'traffic_source': return { top: '#38bdf8', left: '#0369a1', right: '#0284c7', stroke: '#bae6fd', led: '#10b981' };
+        case 'traffic_source': return { top: '#38bdf8', left: '#0369a1', right: '#0284c7', stroke: '#7dd3fc', led: '#10b981' };
         case 'rate_limiter':
-        case 'circuit_breaker': return { top: '#8b5cf6', left: '#4c1d95', right: '#6d28d9', stroke: '#ddd6fe', led: '#10b981' };
-        case 'memory_lock': return { top: '#ec4899', left: '#831843', right: '#be185d', stroke: '#fbcfe8', led: '#10b981' };
+        case 'circuit_breaker': return { top: '#8b5cf6', left: '#4c1d95', right: '#6d28d9', stroke: '#c4b5fd', led: '#10b981' };
+        case 'memory_lock': return { top: '#ec4899', left: '#831843', right: '#be185d', stroke: '#f9a8d4', led: '#10b981' };
         case 'load_leveler':
-        case 'coalescer': return { top: '#a855f7', left: '#581c87', right: '#7e22ce', stroke: '#e9d5ff', led: '#10b981' };
-        case 'acid_storage': return { top: '#2563eb', left: '#1e3a8a', right: '#1d4ed8', stroke: '#93c5fd', led: '#10b981' };
-        case 'fallback_service': return { top: '#10b981', left: '#064e3b', right: '#047857', stroke: '#a7f3d0', led: '#34d399' };
+        case 'coalescer': return { top: '#a855f7', left: '#581c87', right: '#7e22ce', stroke: '#d8b4fe', led: '#10b981' };
+        case 'acid_storage': return { top: '#3b82f6', left: '#1e3a8a', right: '#1d4ed8', stroke: '#93c5fd', led: '#10b981' };
+        case 'fallback_service': return { top: '#10b981', left: '#064e3b', right: '#047857', stroke: '#6ee7b7', led: '#34d399' };
         case 'external_api':
           return this.taxDegraded
             ? { top: '#ef4444', left: '#7f1d1d', right: '#991b1b', stroke: '#fca5a5', led: '#ef4444' }
-            : { top: '#06b6d4', left: '#164e63', right: '#0e7490', stroke: '#a5f3fc', led: '#10b981' };
-        default: return { top: '#3b82f6', left: '#1e3a8a', right: '#1d4ed8', stroke: '#bfdbfe', led: '#10b981' };
+            : { top: '#06b6d4', left: '#164e63', right: '#0e7490', stroke: '#67e8f9', led: '#10b981' };
+        default: return { top: '#3b82f6', left: '#1e3a8a', right: '#1d4ed8', stroke: '#93c5fd', led: '#10b981' };
       }
     }
 
@@ -1929,12 +2238,13 @@
         const qy = layer * 0.32;
         this.drawIsoBox(qx, qy, qz, 0.25, 0.26, 0.25, {
           top: '#fb7185', left: '#9f1239', right: '#e11d48', stroke: '#fecdd3'
-        });
+        }, layer === 0);
       }
     }
 
     drawPackets(topo) {
       const ctx = this.ctx;
+      const theme = this._theme || this.getCanvasTheme();
       for (const p of this.packets) {
         const nFrom = topo.nodes.find(n => n.id === p.fromId);
         const nTo = topo.nodes.find(n => n.id === p.toId);
@@ -1947,19 +2257,28 @@
 
         ctx.save();
         ctx.shadowColor = p.color;
-        ctx.shadowBlur = p.coalesced ? 14 : 8;
+        ctx.shadowBlur = p.coalesced ? 14 : (theme.isDark ? 8 : 5);
         ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, p.size, 0, Math.PI * 2);
         ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = theme.packetStroke;
+        ctx.lineWidth = 1;
+        ctx.stroke();
         ctx.restore();
       }
     }
 
     drawNodeLabel(st, topProj) {
       const ctx = this.ctx;
+      const theme = this._theme || this.getCanvasTheme();
       const loadPct = Math.round(st.loadRatio * 100);
-      const badgeColor = st.status === 'OVERLOAD' ? '#ef4444' : (st.status === 'FAIL-FAST' || st.status === 'COALESCING' ? '#f59e0b' : '#0ea5e9');
+      const badgeColor = st.status === 'OVERLOAD'
+        ? '#ef4444'
+        : (st.status === 'FAIL-FAST' || st.status === 'COALESCING'
+          ? '#d97706'
+          : (theme.isDark ? '#38bdf8' : '#0284c7'));
 
       ctx.save();
       ctx.font = '700 10.5px Montserrat, sans-serif';
@@ -1970,15 +2289,23 @@
       const boxX = topProj.x - textW / 2;
       const boxY = topProj.y - 44;
 
-      ctx.fillStyle = 'rgba(11, 19, 43, 0.88)';
-      ctx.strokeStyle = this.hoveredNodeId === st.node.id ? '#ffffff' : badgeColor;
-      ctx.lineWidth = this.hoveredNodeId === st.node.id ? 1.8 : 1;
+      if (!theme.isDark) {
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.14)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 2;
+      }
+
+      ctx.fillStyle = theme.labelBg;
+      ctx.strokeStyle = this.hoveredNodeId === st.node.id ? theme.labelHoverStroke : badgeColor;
+      ctx.lineWidth = this.hoveredNodeId === st.node.id ? 1.8 : 1.1;
       drawRoundRect(ctx, boxX, boxY, textW, 34, 6);
       ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
       ctx.stroke();
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = theme.labelText;
       ctx.fillText(labelText, topProj.x, boxY + 13);
 
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
@@ -1993,8 +2320,16 @@
       if (!ctx || !this.viewW) return;
 
       const topo = this.getCurrentTopology();
+      const theme = this.getCanvasTheme();
+      this._theme = theme;
 
-      ctx.fillStyle = '#091124';
+      const bgGrad = ctx.createRadialGradient(
+        this.viewW * 0.5, this.viewH * 0.48, this.viewW * 0.08,
+        this.viewW * 0.5, this.viewH * 0.5, this.viewW * 0.72
+      );
+      bgGrad.addColorStop(0, theme.bgInner);
+      bgGrad.addColorStop(1, theme.bgOuter);
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, this.viewW, this.viewH);
 
       this.drawIsoFloorGrid();
